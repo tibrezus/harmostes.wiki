@@ -1,0 +1,301 @@
+# Node Type Reference
+
+This page documents every node type available in graph-native workflows
+(`spec.graph.nodes[].type`). For the graph model and edge conditions, see
+[Graph-Native Workflows](./Graph-Native-Workflows).
+
+Each node type has a config schema (the `config` field on the node). Configs
+are raw JSON — type-specific validation happens at execution time.
+
+---
+
+## Summary
+
+| Type | Execution Class | Deterministic | Description |
+|---|---|---|---|
+| [`plugin`](#plugin) | Workload | yes | Run a legacy phase plugin (prepare/gate/deploy) |
+| [`agent`](#agent) | Workload | **no** | Run the LLM agent with a gate feedback loop |
+| [`gate`](#gate) | Workload | yes | Run a gate plugin (exit 0 = green) |
+| [`branch`](#branch) | Pure orchestration | yes | Evaluate a template condition |
+| [`dapr-state-get`](#dapr-state-get) | Workload | yes | Read a key from a Dapr state store |
+| [`dapr-state-set`](#dapr-state-set) | Workload | yes | Write a key to a Dapr state store |
+| [`dapr-publish`](#dapr-publish) | Workload | yes | Publish a message to a Dapr pub/sub topic |
+| [`vela-app`](#vela-app) | K8s API | yes | Create/update/delete/wait a KubeVela Application CR |
+| [`flux-reconcile`](#flux-reconcile) | K8s API | yes | Trigger Flux reconciliation of a resource |
+
+> `http-call` and `human-gate` are planned but not yet implemented.
+
+---
+
+## plugin
+
+Runs a legacy phase plugin as a subprocess. The plugin contract (env vars, exit
+codes, JSON output) is documented in [Plugins](./Plugins).
+
+```yaml
+- id: prepare
+  type: plugin
+  config:
+    name: rig-emit
+    args: ["--language=go"]
+    configMap: harmostes-plugins     # optional: override lookup source
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | yes | Plugin name (looked up in built-ins or ConfigMap) |
+| `args` | []string | no | Positional args passed to the plugin |
+| `configMap` | string | no | ConfigMap to resolve the plugin from |
+
+The plugin receives the standard env vars (`HARMOSTES_WORKFLOW`,
+`HARMOSTES_SOURCE_URL`, `HARMOSTES_WORKDIR`, etc.) plus the workflow context
+injected via `WithWorkflowContext`.
+
+---
+
+## agent
+
+Runs the LLM agent — the **non-deterministic** node. This is the only node type
+whose claims start at trust class `observed` (not authoritative until validated).
+
+```yaml
+- id: agent
+  type: agent
+  config:
+    model: litellm/zai/glm-4.7
+    skill: /skills/wiki/SKILL.md
+    task: "Update the architecture docs to match the code."
+    tools: [read, bash, edit, grep]
+    gate:
+      plugin: { name: wiki-lint }
+    maxFixes: 3
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `model` | string | yes | LLM model identifier |
+| `skill` | string | yes | Path to the SKILL.md file |
+| `task` | string | yes | Inline task text OR a TaskResolver reference |
+| `tools` | []string | no | Tool allowlist (default: all tools) |
+| `gate` | [GateNodeConfig](#gate-config) | no | Validation gate. If absent, agent runs once with no feedback loop. |
+| `maxFixes` | int | no | Max gate-retry iterations (default: 3) |
+
+When the `gate` is present, the agent runs in a warm session: it does the task,
+commits, the gate validates, and on failure the gate's stderr is fed back to the
+**same session** (the agent keeps its context). This repeats up to `maxFixes`
+times.
+
+---
+
+## gate
+
+Runs a gate plugin. Exit 0 = green (success), nonzero = failed. The gate's
+stderr becomes the feedback message.
+
+An optional `validates` field declares the claim scope this gate
+deterministically confirms. On green, the kernel promotes matching `observed`
+claims to `validated` (see [ADR-0004](./ADR-0004-node-result-envelope-and-claims)).
+
+```yaml
+- id: validate
+  type: gate
+  config:
+    plugin:
+      name: wiki-lint
+    validates:
+      - surfaceKind: repository
+        pattern: "rezuscloud/llm-wiki"
+```
+
+**Config schema (GateNodeConfig):**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `plugin` | [PluginNodeConfig](#plugin) | yes | The gate plugin |
+| `validates` | []ValidationScope | no | Claim scopes this gate promotes on green |
+
+---
+
+## branch
+
+A pure orchestration node that evaluates a Go `text/template` condition against
+its inputs. If the rendered output is `"true"` (case-insensitive), the branch
+outputs `changed=true`.
+
+```yaml
+- id: check-changed
+  type: branch
+  config:
+    condition: "{{ eq (index .inputs \"prepare\").outputs.changed \"true\" }}"
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `condition` | string | yes | Go text/template expression. Renders to `true`/`false`. |
+
+Downstream edges use `when: changed` to traverse only when the branch returns
+true.
+
+---
+
+## dapr-state-get
+
+Reads a key from a Dapr state store. A missing key is not an error — the output
+value is an empty string.
+
+```yaml
+- id: get-last-hash
+  type: dapr-state-get
+  config:
+    store: harmostes-state
+    key: "{{ .Workflow }}:source-hash"
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `store` | string | yes | Dapr state store component name |
+| `key` | string | yes | State key (supports template expressions) |
+
+---
+
+## dapr-state-set
+
+Writes a key to a Dapr state store.
+
+```yaml
+- id: save-hash
+  type: dapr-state-set
+  config:
+    store: harmostes-state
+    key: "{{ .Workflow }}:source-hash"
+    value: "{{ nodes.prepare.outputs.hash }}"
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `store` | string | yes | Dapr state store component name |
+| `key` | string | yes | State key (supports template expressions) |
+| `value` | string | yes | Value to write (supports template expressions) |
+
+---
+
+## dapr-publish
+
+Publishes a JSON message to a Dapr pub/sub topic.
+
+```yaml
+- id: notify
+  type: dapr-publish
+  config:
+    pubsub: harmostes-pubsub
+    topic: workflow.completed
+    payload: '{"workflow":"{{ .Workflow }}","status":"{{ .Status }}"}'
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `pubsub` | string | yes | Dapr pub/sub component name |
+| `topic` | string | yes | Topic name |
+| `payload` | string | yes | JSON payload (supports template expressions) |
+
+---
+
+## vela-app
+
+A **Kubernetes API node** — creates, updates, deletes, or waits on a KubeVela
+Application CR. No pod is launched; the kernel acts directly against the API
+server (Declarative Cluster Intent per [ADR-0002](./ADR-0002-execution-classes)).
+
+```yaml
+- id: deploy
+  type: vela-app
+  config:
+    action: apply
+    name: my-app
+    namespace: production
+    application:
+      components:
+        - name: api
+          type: webservice
+          properties:
+            image: ghcr.io/myorg/api:latest
+            port: 8080
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `action` | string | yes | `apply` \| `delete` \| `wait` |
+| `name` | string | yes | Application name |
+| `namespace` | string | no | Target namespace (default: workflow namespace) |
+| `application` | object | yes | Raw KubeVela Application spec (components, traits, policies — no metadata) |
+| `timeout` | string | no | For `wait` action (e.g. `600s`) |
+
+> **RBAC:** The `vela-app` node type requires `worker.deployRBAC.enabled: true`
+> in the Helm chart (cluster-wide access to KubeVela Application CRs). In the UI,
+> it is restricted to `ops` or `admin` groups by default.
+
+---
+
+## flux-reconcile
+
+A **Kubernetes API node** — triggers Flux reconciliation of a resource by
+annotating it with `fluxcd.io/reconcileAt`, then optionally polls until
+`Ready=True`.
+
+```yaml
+- id: reconcile
+  type: flux-reconcile
+  config:
+    resource: helmrelease/my-app
+    namespace: production
+    wait: true
+    timeout: 600s
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `resource` | string | yes | `kind/name` (e.g. `helmrelease/my-service`) |
+| `namespace` | string | no | Target namespace (default: workflow namespace) |
+| `wait` | bool | no | Poll until Ready=True |
+| `timeout` | string | no | e.g. `600s` (default: `300s`) |
+
+> **RBAC:** Same as `vela-app` — requires `worker.deployRBAC.enabled: true`.
+
+---
+
+## Adding a new node type
+
+Node types are extensible. To add a new one:
+
+1. Implement the `NodeExecutor` interface (`Type() string`, `Deterministic() bool`,
+   `Execute(ctx, node, env) (NodeResult, error)`).
+2. Register it in the `DefaultRegistry()` function in `internal/graph/node.go`.
+3. Add a config struct in `internal/graph/config.go`.
+
+No framework-wide changes needed — the executor discovers node types from the
+registry at runtime.
+
+---
+
+## See also
+
+- [Graph-Native Workflows](./Graph-Native-Workflows) — graph model and edges
+- [Workflow CRD Reference](./Workflow-CRD-Reference) — the declarative form
+- [ADR-0002](./ADR-0002-execution-classes) — execution classes decision
+- [Plugins](./Plugins) — the plugin contract (for `plugin` and `gate` nodes)
