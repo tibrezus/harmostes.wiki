@@ -90,8 +90,10 @@ A Go HTTP server providing a web interface for workflow management:
 - **Workflow list** — grouped by gate archetype, showing status and last run.
 - **Workflow detail** — run history, log viewer, action buttons (trigger,
   toggle, delete).
-- **Canvas** — a visual graph editor (Cytoscape.js) for inspecting and editing
-  graph-native workflows.
+- **Canvas** — a visual graph editor (React Flow) for inspecting and creating
+  workflows. For declarative workflows, the canvas is read-only (shows the
+  compiled graph). For graph-native workflows, the canvas is editable. New
+  workflows can be created directly on the canvas via `/workflows/new/canvas`.
 - **Token management** — per-user git token secrets (write-only).
 - **Live events** — SSE stream of lifecycle events from Dapr pub/sub.
 
