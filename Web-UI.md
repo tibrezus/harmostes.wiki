@@ -41,9 +41,11 @@ fork-resolved, passthrough). Each card shows:
 
 - **Run history** — recent Job runs with status and duration.
 - **Log viewer** — streaming worker logs for a selected run.
-- **Canvas** — a visual graph editor (Cytoscape.js) showing the workflow's node
+- **Canvas** — a visual graph editor (React Flow) showing the workflow's node
   graph. For declarative workflows, the canvas is read-only (shows the compiled
-  graph). For graph-native workflows, the canvas is editable.
+  graph). For graph-native workflows, the canvas is editable. New graph-native
+  workflows can be created directly on the canvas via
+  `/workflows/new/canvas`.
 - **Action buttons** — trigger an immediate run, enable/disable, or delete.
 
 ### Token management
@@ -170,7 +172,11 @@ The UI's auth middleware:
 
 ## Creating workflows from the UI
 
-The workflow creation form is **gate-centric**:
+There are two ways to create a new workflow:
+
+### Option 1: Form-based (gate-centric)
+
+Click **"+ New Workflow"** on the workflow list page:
 
 1. **Select a gate** — cards showing the gate's structure (prepare → agent →
    gate → deploy) and which plugins it uses.
@@ -179,10 +185,33 @@ The workflow creation form is **gate-centric**:
    Lint" pre-fills `rig-emit` (prepare), `wiki-lint` (gate), `git-push` (deploy),
    and the `/skills/wiki/SKILL.md` skill.
 
-The created Workflow CR is applied directly to the cluster with the current
-user's `harmostes.dev/owner` label.
+This creates a **declarative** workflow (prepare → agent → deploy).
 
-### Gate catalog
+### Option 2: Canvas editor (graph-native)
+
+Click **"⊞ Canvas Editor"** on the workflow list page to open the full
+visual graph editor:
+
+1. **Enter a workflow name** and **source details** (repo URL, branch,
+   language) in the top bar.
+2. **Drag node types** from the left palette onto the canvas (plugin, agent,
+   gate, branch, dapr-state-get/set, dapr-publish, vela-app, flux-reconcile).
+3. **Connect nodes** by dragging between their handles to create edges. Set
+   edge conditions (green, failed, changed, always) in the right-side config
+   panel.
+4. **Configure each node** — click a node to edit its config (name, args,
+   model, skill, gate, etc.) in the right panel.
+5. **Save** — creates a new graph-native Workflow CR (`POST /api/workflows`).
+
+This creates a **graph-native** workflow with `spec.graph` set. The canvas is
+then editable for future modifications via `PUT /api/workflows/{name}/graph`.
+
+The canvas editor is shared with the Pipeline editor (deprecated CRD) — same
+node palette, drag-and-drop, edge drawing, and config panel. See
+[Graph-Native Workflows](./Graph-Native-Workflows) and
+[Node Type Reference](./Node-Type-Reference) for the graph model and node types.
+
+### Gate catalog (form-based creation)
 
 | Gate | Prepare | Gate | Deploy | Skill |
 |---|---|---|---|---|
@@ -216,6 +245,7 @@ access):
 | Method | Path | Description |
 |---|---|---|
 | GET | `/api/workflows` | List workflows (filtered by owner) |
+| POST | `/api/workflows` | Create a new graph-native workflow (canvas) |
 | GET | `/api/workflows/{name}/graph` | Get the workflow's graph (compiled or native) |
 | GET | `/api/gates` | List the gate catalog |
 | POST | `/api/workflows/{name}/trigger` | Trigger an immediate run |
