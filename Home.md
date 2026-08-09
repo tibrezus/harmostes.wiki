@@ -37,6 +37,7 @@ in the repository. Bolded terms throughout this wiki are defined there.
 | Page | What it covers |
 |---|---|
 | [**Webhook Triggers**](./Webhook-Triggers) | Event-driven triggers (eliminate the 5-minute poll delay) |
+| [**Event-Driven Worker Pool**](./Event-Driven-Worker-Pool) | Dapr pub/sub worker pool — replaces Job-per-run, eliminates pod bloat |
 | [**Observability**](./Observability) | OTel traces, metrics, logs, SigNoz integration |
 | [**Deployment**](./Deployment) | Helm chart values, GitOps (Flux), atomic release model |
 | [**Web UI & Multi-Tenancy**](./Web-UI) | The web interface, Authentik SSO, per-user isolation |
