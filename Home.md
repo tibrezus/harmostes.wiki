@@ -36,6 +36,7 @@ in the repository. Bolded terms throughout this wiki are defined there.
 
 | Page | What it covers |
 |---|---|
+| [**Managing Workflows**](./Managing-Workflows) | **Start here** — create, deploy, trigger, monitor, and remove workflows (step-by-step) |
 | [**Webhook Triggers**](./Webhook-Triggers) | Event-driven triggers (eliminate the 5-minute poll delay) |
 | [**Event-Driven Worker Pool**](./Event-Driven-Worker-Pool) | Dapr pub/sub worker pool — replaces Job-per-run, eliminates pod bloat |
 | [**Observability**](./Observability) | OTel traces, metrics, logs, SigNoz integration |
