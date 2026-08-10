@@ -21,7 +21,7 @@ plugin, which skill, which deploy plugin, and which gate plugin are used.
 |------|---------|-------------|--------|--------------|
 | **wiki-lint** | `rig-emit` | `/skills/wiki/SKILL.md` | `git-push` | Source → RIG extraction → agent writes C4 docs → lint validates → push to wiki repo |
 | **review-validate** | `pr-fetch` | `/skills/pr-review/SKILL.md` | `post-review` | Fetch labeled PR → agent reviews → validate → post review to git host |
-| **fork-resolved** | `merge-sync` | `/skills/fork-maintenance/SKILL.md` | `fork-merge-deploy` | Upstream sync → cherry-pick → agent resolves conflicts → validate build → deploy |
+| **fork-maintenance** | `merge-sync` | `/skills/fork-maintenance/SKILL.md` | `fork-merge-deploy` | Upstream sync → cherry-pick → agent resolves conflicts → validate build → deploy |
 | **noop** | `rig-emit` | *(none)* | `git-push` | Deterministic-only: no LLM, no validation. Prepare runs, deploy pushes. |
 
 ### Naming convention
@@ -30,11 +30,30 @@ Every workflow follows the pattern `{gate}-{targetSlug}`:
 
 - `wiki-lint-harmostes` — wiki-lint gate, target = harmostes repo
 - `review-validate-llm-wiki` — review-validate gate, target = llm-wiki repo
+- `fork-maintenance-dapr` — fork-maintenance gate, target = dapr fork
 - `wiki-lint-platform-website` — wiki-lint gate, target = platform-website repo
 
 The `{targetSlug}` is derived from the repo name (lowercase, hyphens for
 slashes/dots). This makes the gate visible in the name and prevents the
 "mixed-up" problem where two workflows for different repos look identical.
+
+#### Gate naming rule
+
+**The gate name IS the workflow archetype identity.** It must match its
+purpose — the label is just the display form. A gate name must never describe
+a validation artifact ("resolved") when the workflow's purpose is different
+("maintenance"). If you can't guess what a gate does from its name, the name
+is wrong.
+
+The name appears in four places and must be identical in all of them:
+1. `spec.agent.gate.plugin.name` (Workflow YAML)
+2. `{gate}-{targetSlug}` (Workflow CR name)
+3. `api/v1alpha1.GateObjectiveKinds` map (Objective Kind derivation)
+4. The gate catalog (UI display, creation form)
+
+The gate→Objective Kind mapping is data-driven (a map lookup), not
+switch-on-name string matching. Adding a new gate archetype means adding one
+entry to each of these four locations.
 
 ---
 

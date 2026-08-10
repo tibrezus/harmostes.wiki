@@ -213,7 +213,7 @@ Shipped in the worker image (`plugins/`):
 | `wiki-lint` | gate | documentation-sync workflows | Full validation: markdownlint, RIG compliance, mermaid, likec4, health checks. |
 | `git-push` | deploy | documentation-sync workflows | Rebases onto `FETCH_HEAD`, union-merges changelog, pushes `HEAD:main`. |
 | `merge-sync` | prepare | fork-maintenance workflows | Merges the upstream release branch into the fork's release line. |
-| `fork-resolved` | gate | fork-maintenance workflows | Validates conflict markers, patch signatures, build. |
+| `fork-maintenance` | gate | fork-maintenance workflows | Validates conflict markers, patch signatures, build. |
 | `fork-merge-deploy` | deploy | fork-maintenance workflows | Merges the sync branch into the release branch, tags `v…-rezus.N`. |
 | `noop` | any | testing | Does nothing, returns `{"status":"ok"}`. |
 

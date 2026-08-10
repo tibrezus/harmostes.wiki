@@ -164,7 +164,7 @@ Reference plugins shipped in this repo (see `plugins/`):
 | `raw-copy` | prepare | llm-wiki (generic) | `rsync` in reconcile.sh |
 | `merge-sync` | prepare | fork-maintenance | `sync-fork.sh` |
 | `wiki-lint` | gate | llm-wiki | `gate-lint.sh` (ci-lint.sh) |
-| `fork-resolved` | gate | fork-maintenance | `gate-resolved.sh` |
+| `fork-maintenance` | gate | fork-maintenance | `gate-resolved.sh` |
 | `git-push` | deploy | llm-wiki | `git push` in agent-sync.sh |
 | `fork-merge-deploy` | deploy | fork-maintenance | `host_pr_merge` + tag |
 
@@ -284,7 +284,7 @@ The live system stays green throughout. No big-bang.
 2. **Port llm-wiki first** (smaller blast radius, we just hardened it). Wrap
    `emit-rig` / `gate-lint` / `git-push` as plugins; express the 5 WikiMaps as
    `Workflow` CRs. Run parallel to the old controller; diff the outputs.
-3. **Port fork-maintenance.** `merge-sync` / `fork-resolved` / `fork-
+3. **Port fork-maintenance.** `merge-sync` / `fork-maintenance` / `fork-
    merge-deploy` as plugins; forks as `Workflow` CRs. Run parallel; trigger a
    real conflict to compare against the proven resolver.
 4. **Cut over.** Flip the WikiMap/Fork CRs to point at harmostes; retire the
