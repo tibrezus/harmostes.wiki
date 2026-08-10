@@ -1,10 +1,14 @@
 # Architecture
 
-This page describes the runtime components of Harmostes, how they interact, and
-the execution model from trigger to deployment.
+The runtime components of Harmostes, how they interact, and the execution
+model from trigger to deployment.
 
-For the *why* behind these structural decisions, see the
-[ADRs](./Home#adrs-current-architecture).
+For the *why* behind these structural decisions, see
+[Design Principles](./Design-Principles) and the
+[ADRs](./Home#adrs-architecture-decisions).
+
+For the step-by-step execution flow, see
+[Execution Model](./Execution-Model).
 
 ---
 
@@ -14,202 +18,185 @@ For the *why* behind these structural decisions, see the
   ┌──────────────────────────────────────────────────────────────────┐
   │                     Kubernetes cluster                          │
   │                                                                  │
-  │  ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     │
-  │  │  Controller   │     │  Worker Job  │     │  UI Server   │     │
-  │  │  (always-on)  │────▶│  (ephemeral) │     │  (always-on) │     │
-  │  │               │     │              │     │              │     │
-  │  │ • reconcile   │     │ • prepare    │     │ • workflows  │     │
-  │  │ • schedule    │     │ • agent      │     │ • trigger    │     │
-  │  │ • webhook HTTP│     │ • gate       │     │ • tokens     │     │
-  │  │ • track       │     │ • deploy     │     │ • canvas     │     │
-  │  │   attempts    │     │ • events     │     │ • logs       │     │
-  │  └──────────────┘     └──────┬───────┘     └──────┬───────┘     │
-  │         │                     │                    │             │
-  │         │              ┌──────▼───────┐            │             │
-  │         │              │   daprd      │            │             │
-  │         │              │  (sidecar)   │            │             │
-  │         │              └──────┬───────┘            │             │
-  │         │                     │                    │             │
-  │  ┌──────▼─────────────────────▼────────────────────▼──────┐     │
-  │  │                    Dapr fabric                           │     │
-  │  │     pub/sub (events)          state (skip/dedup)        │     │
-  │  │                    backed by Valkey                      │     │
-  │  └─────────────────────────────────────────────────────────┘     │
+  │  ┌──────────────┐                        ┌──────────────┐       │
+  │  │  Controller   │─── pub/sub ──▶  ┌─────│  Worker Pool  │       │
+  │  │  (always-on)  │    TriggerEvent │     │  (always-on)  │       │
+  │  │               │                 │     │               │       │
+  │  │ • reconcile   │                 │     │ • consume     │       │
+  │  │ • schedule    │                 │     │ • prepare     │       │
+  │  │ • webhook HTTP│                 │     │ • agent       │       │
+  │  │ • track       │                 │     │ • gate        │       │
+  │  │   attempts    │                 │     │ • deploy      │       │
+  │  └──────────────┘                 │     │ • events      │       │
+  │         │                         │     └───────┬───────┘       │
+  │         │                         │             │ daprd         │
+  │  ┌──────▼──────┐                   │     ┌───────▼───────┐       │
+  │  │  UI Server   │◀── SSE ──────────┘     │   daprd       │       │
+  │  │  (always-on) │     lifecycle events    │  (sidecar)    │       │
+  │  │              │                        └───────┬───────┘       │
+  │  │ • map        │                                │               │
+  │  │ • flows      │                        ┌───────▼───────┐       │
+  │  │ • sessions   │                        │  Conflict     │       │
+  │  │ • attempts   │                        │  Resolver     │       │
+  │  │ • metrics    │                        │  (fork-maint) │       │
+  │  │ • live       │                        └───────────────┘       │
+  │  └──────────────┘                                                │
   │                                                                  │
+  │  ┌─────────────────────────────────────────────────────────────┐ │
+  │  │                    Dapr fabric                               │ │
+  │  │  pub/sub (triggers+events)    state (sessions, dedup)       │ │
+  │  │                    backed by Valkey                          │ │
+  │  └─────────────────────────────────────────────────────────────┘ │
   └──────────────────────────────────────────────────────────────────┘
 ```
 
-### Controller (`harmostes-controller`)
+---
+
+## Controller (`harmostes-controller`)
 
 A single always-on Deployment (controller-runtime Go controller). It is the
-**Deterministic Orchestration Kernel**. Responsibilities:
+**Deterministic Orchestration Kernel**.
 
-- **Reconciles** Workflow CRs on every change (generation or status update).
-- **Schedules** worker Jobs when a workflow is due (poll interval, schedule, or
-  webhook trigger).
+**Responsibilities:**
+- **Reconciles** Workflow CRs on every change
+- **Schedules** runs by publishing `TriggerEvent` CloudEvents to Dapr pub/sub
+  (topic: `harmostes-triggers`)
 - **Hosts the webhook HTTP server** (port 8082) for event-driven triggers with
-  HMAC signature verification (GitHub, GitLab, Forgejo).
-- **Tracks Implementation Attempts** — resolves or creates the Attempt CR for
-  each run, stamps it on the worker Job env.
-- **Patches Workflow status** (last run, processed revision, gate status).
-- **Injects OTLP trace context** — stamps a W3C traceparent on the worker Job
-  env so the worker's root span is a child of the controller's reconcile span.
+  HMAC verification
+- **Tracks Implementation Attempts** — resolves or creates the Attempt CR
+- **Patches Workflow status** (last run, gate status)
+- **Injects OTLP trace context** — stamps `HARMOSTES_TRACEPARENT` on the
+  TriggerEvent so the worker continues the same distributed trace
 
-The controller does **not** run agents, interpret output, or make decisions. It
-schedules, records, and advances.
+The controller does **not** create Kubernetes Jobs, run agents, or interpret
+output. It publishes, records, and advances.
 
-### Worker (`harmostes-worker`)
-
-An ephemeral Job launched by the controller per run. The worker executes the
-workflow graph (or the declarative pipeline for legacy workflows). It carries a
-**daprd sidecar** for pub/sub events and state checkpointing.
-
-The worker has two execution paths:
-
-1. **Declarative mode** (default, all production workflows): `spec.prepare` →
-   `spec.agent` → `spec.deploy`. Uses the proven `worker.Run()` pipeline. See
-   [Workflow CRD Reference](./Workflow-CRD-Reference).
-2. **Graph-native mode** (when `spec.graph` is set): executes an explicit graph
-   of typed nodes via the graph executor. See
-   [Graph-Native Workflows](./Graph-Native-Workflows).
-
-In both modes, the worker:
-- Fetches the **workspace repo** (the repo it operates on) into a shared
-  workdir.
-- Runs **deterministic plugins** (prepare, gate, deploy) as subprocesses.
-- Runs the **agent** via the harmostes RPC primitive (`pi --mode rpc`).
-- Publishes **lifecycle events** via Dapr pub/sub (consumed by the UI for
-  real-time canvas updates).
-- Records **Attempt outcomes** (succeeded / failed) and **Node Result
-  Envelopes**.
-
-### UI Server (`harmostes-ui`)
-
-A Go HTTP server providing a web interface for workflow management:
-
-- **Workflow list** — grouped by gate archetype, showing status and last run.
-- **Workflow detail** — run history, log viewer, action buttons (trigger,
-  toggle, delete).
-- **Canvas** — a visual graph editor (React Flow) for inspecting and creating
-  workflows. For declarative workflows, the canvas is read-only (shows the
-  compiled graph). For graph-native workflows, the canvas is editable. New
-  workflows can be created directly on the canvas via `/workflows/new/canvas`.
-- **Token management** — per-user git token secrets (write-only).
-- **Live events** — SSE stream of lifecycle events from Dapr pub/sub.
-
-Authenticated via [Authentik](https://goauthentik.io) forward-auth. Each user
-sees only workflows labeled `harmostes.dev/owner=<their-username>`. See
-[Web UI & Multi-Tenancy](./Web-UI).
-
-### Dapr fabric
-
-The **deterministic event-system application layer** surrounding the framework.
-Two building blocks:
-
-- **State store** (Valkey) — skip/dedup. The worker records the last processed
-  artifact hash; the next run skips if nothing changed.
-- **Pub/sub** (Valkey) — lifecycle events. The worker publishes node
-  started/completed/failed events; the UI subscribes for real-time updates.
-
-Backed by Valkey (Redis-compatible). Abstracted by Dapr — swap to NATS or
-PostgreSQL by changing Component CRs, no code changes.
+> The controller does **not** carry a daprd sidecar — it publishes triggers
+> via direct Dapr HTTP API calls.
 
 ---
 
-## Execution model
+## Worker Pool (`harmostes-worker-pool`)
 
-### Trigger → run → outcome
+A long-running Deployment that subscribes to the `harmostes-triggers` topic via
+its daprd sidecar. When a `TriggerEvent` arrives:
+
+1. **Single-flight check** — rejects concurrent runs of the same workflow
+2. **Consumer-exec** — the consumer process exec's a one-shot worker that
+   inherits the pod environment (credentials, Dapr, OTel)
+3. **Pipeline execution** — runs the workflow's phases
+4. **Lifecycle events** — publishes events to Dapr pub/sub for the UI
+
+**Two execution paths:**
+- **Declarative mode** (default): `spec.prepare` → `spec.agent` →
+  `spec.deploy` via `worker.Run()`
+- **Graph-native mode** (when `spec.graph` is set): executes typed nodes via
+  the graph executor
+
+The worker pool replaced the batchv1.Job-per-run model. Benefits: no pod
+bloat, instant startup (no image pull per run), shared daprd sidecar, lower
+resource overhead.
+
+> See [Event-Driven Worker Pool](./Event-Driven-Worker-Pool).
+
+---
+
+## UI Server (`harmostes-ui`)
+
+A Go HTTP server (HTMX + Alpine.js + Cytoscape.js — no React SPA). Provides
+eight views:
+
+| View | Purpose |
+|------|---------|
+| **Map** | Topology graph (Cytoscape.js) with live run status |
+| **Flows** | Execution timeline (phase events) |
+| **Sessions** | Agent conversation transcripts (from Dapr state) |
+| **Attempts** | Agent execution history (Attempt CRs) |
+| **Metrics** | Token usage analytics (from SigNoz) |
+| **Live** | Real-time event stream (terminal-style SSE) |
+| **Workflows** | Configuration catalog (grouped by gate) |
+| **Templates** | Gate archetype catalog |
+
+Authenticated via Authentik forward-auth. Each user sees only workflows
+labeled `harmostes.dev/owner=<username>`.
+
+> See [Observability Views](./Observability-Views) for the full reference.
+
+---
+
+## Conflict Resolver (`fork-conflict-resolver`)
+
+An always-on Deployment specific to fork-maintenance. When `sync-fork.sh`
+detects a conflict, it POSTs a `fork.conflict.needs-resolution` event directly
+to this service's `/events` endpoint (direct HTTP, not Dapr pub/sub). The
+resolver:
+1. Spawns `resolve-conflict.sh` detached
+2. Uses `pi` + the fork-maintenance skill to resolve the conflict
+3. Re-validates and pushes the resolution
+
+> See [Fork Maintenance](./Fork-Maintenance) for the full model.
+
+---
+
+## Dapr fabric
+
+The deterministic event-system application layer:
+
+| Building block | Backend | Purpose |
+|---------------|---------|---------|
+| **pub/sub** | Valkey (DB 3) | Triggers + lifecycle events |
+| **state** | Valkey (DB 3) | Session transcripts, dedup |
+| **secret store** | Kubernetes Secrets | Credential abstraction |
+
+The controller publishes triggers; the worker pool consumes them. The UI
+subscribes to lifecycle events via SSE. Session transcripts are written to
+state by the worker and read by the UI.
+
+---
+
+## Execution model summary
 
 ```
-  Trigger                Controller              Worker Job
-  ───────                ──────────              ──────────
-  poll (5m)      ──▶     isDue?          ──▶     fetch workspace repo
-  schedule (cron)        resolveAttempt          prepare plugin
-  webhook (HTTP)         createWorkerJob         agent (LLM + gate loop)
-                         stamp traceparent       gate (validate)
-                         stamp attempt           deploy plugin
-                                                publish events
-                         ◀──        record outcome + envelopes
-                         patch Workflow status
-                         record Attempt outcome
+  Trigger              Controller           Dapr pub/sub          Worker Pool
+  ───────              ──────────           ────────────          ───────────
+  schedule    ──▶      isDue?       ──▶     TriggerEvent  ──▶    consume event
+  webhook             resolveAttempt       (CloudEvent)          single-flight check
+                      publish trigger      + traceparent         exec one-shot worker
+                                                                 prepare plugin
+                                                                 agent (optional)
+                                                                 gate (validate)
+                                                                 deploy plugin
+                                                                 publish events
+                      ◀──                 lifecycle events  ──▶  record outcome
+                      patch Workflow                             patch Attempt
+                      record Attempt
 ```
 
-### Scheduling
-
-The controller reconciles every Workflow CR. A workflow is **due** when:
-
-1. **No active Job** exists for it (safety: never double-schedule).
-2. **Enough time has passed** since the last run (`pollInterval`, default 5m)
-   OR a webhook trigger arrived with a new revision.
-
-When due, the controller:
-1. Resolves the Attempt (creates or finds an existing Attempt CR by objective
-   identity).
-2. Creates a worker Job with the workflow env, traceparent, and attempt name.
-3. Stamps `LastRunAt` immediately (prevents rapid-fire rescheduling even if the
-   worker crashes before patching status).
-
-### The agent loop (inside the worker)
-
-When the workflow has an agent step, the worker runs the harmostes RPC
-primitive:
-
-```
-  ┌─── one warm pi RPC session ───────────────────────────────────┐
-  │                                                                │
-  │  pi --mode rpc  ──▶  agent does task, commits                  │
-  │                         │                                      │
-  │                    run gate plugin                             │
-  │                         │                                      │
-  │              ┌──── green? ────┐                                │
-  │              │                │                                │
-  │             yes               no                               │
-  │              │                │                                │
-  │       emit resolved     feed gate stderr back                  │
-  │                         (SAME session, up to maxFixes)         │
-  │                                │                               │
-  │                         no fixes left                          │
-  │                                │                               │
-  │                         emit failed                            │
-  └────────────────────────────────────────────────────────────────┘
-```
-
-The key insight: the agent keeps its context across gate retries. Instead of
-restarting from scratch on each validation failure, the fix is a continuation of
-one warm session — the agent remembers what it just did.
-
-### Node Result Envelopes
-
-Every finalized node (executed, capability-denied, or registry-error) produces
-a synthesized **Node Result Envelope** recorded in the Attempt history. The
-envelope carries the node's status, outputs, and any claims. Claims from
-non-deterministic nodes start at trust class `observed` and can be promoted to
-`validated` by a successful gate with a matching validation scope.
-
-See [ADR-0004](./ADR-0004-node-result-envelope-and-claims).
+For the detailed execution flow, see [Execution Model](./Execution-Model).
 
 ---
 
 ## Repository layout
 
 ```
-harmostes.py            # standalone RPC primitive (task → gate → feedback)
 CONTEXT.md              # canonical glossary — read first
+README.md               # index (points to this wiki)
+ARCHITECTURE.md         # pointer to this wiki page
 api/v1alpha1/           # CRD Go types (Workflow, Pipeline, Attempt, Binding, …)
-chart/                  # the Helm chart (controller, worker, ui)
+chart/                  # the Helm chart (controller, worker-pool, ui, crds)
 cmd/                    # harmostes-{controller,worker,agent,ui} entrypoints
-internal/               # controller, worker, agent, graph executor, ui, webhook, dapr, observability
+internal/               # controller, worker, agent, graph executor, ui, webhook,
+                        #   dapr, observability, capability, claim, attempt
 plugins/                # reference plugins (rig-emit, git-push, wiki-lint, …)
 examples/               # example Workflow CRs
-web/                    # the React SPA (canvas editor) — embedded in the UI binary
+.agents/                # git submodule — agent skills (dev-workflow, fork-maintenance, …)
 ```
 
 ---
 
 ## See also
 
+- [Execution Model](./Execution-Model) — detailed trigger-to-deployment flow
+- [Design Principles](./Design-Principles) — the ten guiding principles
 - [Overview](./Overview) — what Harmostes is, in plain language
-- [Workflow CRD Reference](./Workflow-CRD-Reference) — declarative spec fields
-- [Graph-Native Workflows](./Graph-Native-Workflows) — the graph model
-- [ADRs](./Home#adrs-current-architecture) — the architectural decisions
-- [Legacy Architecture — Phase Loop](./Legacy-Architecture--Phase-Loop) — design history
+- [ADRs](./Home#adrs-architecture-decisions) — architectural decisions

@@ -1,0 +1,157 @@
+# Gate Catalog
+
+The **Gate** is the organizing principle that determines a workflow's entire
+structure. When you pick a gate, you get a prepare plugin, a skill, a gate
+plugin, and a deploy plugin — the workflow author only provides the target.
+
+---
+
+## The four gates
+
+| Gate | Label | Category | Prepare | Gate | Deploy | Agent? |
+|------|-------|----------|---------|------|--------|--------|
+| `wiki-lint` | Documentation Sync | documentation | `rig-emit` | `wiki-lint` | `git-push` | ✅ |
+| `pr-review` | PR Review | code-review | `pr-fetch` | `pr-review` | `post-review` | ✅ |
+| `fork-maintenance` | Fork Maintenance | fork-maintenance | `fork-sync` | `noop` | `noop` | ❌ |
+| `noop` | Passthrough | passthrough | `rig-emit` | `noop` | `git-push` | ✅ |
+
+---
+
+## wiki-lint — Documentation Sync
+
+**Purpose:** Synchronise architecture documentation from source code to a wiki
+knowledge base.
+
+**Pipeline:**
+1. **prepare** (`rig-emit`) — extracts a RIG (repo information graph) JSON from
+   the source repo
+2. **agent** — uses the wiki skill to write/update C4 model + wiki pages from
+   the RIG
+3. **gate** (`wiki-lint`) — validates the wiki against KB conventions
+   (frontmatter, links, line count)
+4. **deploy** (`git-push`) — pushes updated pages to the wiki repo
+
+**When it has data:** Every run with a changed RIG produces an agent session,
+token metrics, and attempts.
+
+---
+
+## pr-review — PR Review
+
+**Purpose:** Automatically review pull requests against the project's quality
+standards.
+
+**Pipeline:**
+1. **prepare** (`pr-fetch`) — polls GitHub/Forgejo for PRs labelled
+   `needs-review`
+2. **agent** — reviews the PR diff using the pr-review skill (pillar-driven
+   adversarial review)
+3. **gate** (`pr-review`) — validates the review output format
+4. **deploy** (`post-review`) — posts the review as a PR comment
+
+**Plugins are ConfigMap-based:** All three plugins live in the
+`harmostes-pr-review` ConfigMap, mounted at
+`/plugins/harmostes-pr-review/` in the worker pod.
+
+---
+
+## fork-maintenance — Fork Maintenance
+
+**Purpose:** Keep forks of upstream projects continuously synced with upstream,
+guaranteeing the release branch is always functional.
+
+**Pipeline:**
+1. **prepare** (`fork-sync`) — runs `sync-fork.sh`: merges upstream release
+   branch, validates (build, divergence, patches), pushes, PRs, auto-merges
+2. **agent** — **disabled** (deterministic-only)
+3. **gate** (`noop`) — fork-sync validates internally
+4. **deploy** (`noop`) — fork-sync deploys internally
+
+**Conflict resolution:** When `sync-fork.sh` detects a conflict, it POSTs a
+`fork.conflict.needs-resolution` event to the conflict-resolver Deployment,
+which uses pi + the fork-maintenance skill to resolve it asynchronously.
+
+**The `fork-sync` plugin** is a wrapper that takes the fork name as an
+argument:
+```yaml
+prepare:
+  plugin:
+    name: fork-sync
+    configMap: fork-maintenance-plugins
+    args: ["forgejo"]
+```
+
+**Why no agent?** Fork maintenance is deterministic — the sync engine
+(`sync-fork.sh`) implements the full merge-validate-push-PR-merge cycle
+without LLM interpretation. The conflict resolver is a separate async service,
+not part of the workflow pipeline.
+
+---
+
+## noop — Passthrough
+
+**Purpose:** Deterministic-only workflows with no LLM validation gate.
+
+**Pipeline:**
+1. **prepare** (`rig-emit`) — produces an artifact
+2. **agent** — runs (enabled), but with the `noop` gate (no validation)
+3. **gate** (`noop`) — always passes
+4. **deploy** (`git-push`) — ships the result
+
+**Use case:** Smoke-testing the pipeline without a validation gate, or
+workflows where the agent's output is trusted without deterministic validation.
+
+---
+
+## Gate archetype fields
+
+Each gate in the catalog (`internal/ui/gates.go`) specifies:
+
+| Field | Description |
+|-------|-------------|
+| `Name` | Archetype identity (UI grouping key) |
+| `Label` | Human-readable name |
+| `Description` | What the gate validates |
+| `Category` | UI category (documentation, code-review, fork-maintenance, passthrough) |
+| `PreparePlugin` | Prepare plugin name |
+| `PrepareConfigMap` | ConfigMap for prepare plugin (empty = builtin) |
+| `DeployPlugin` | Deploy plugin name |
+| `DeployConfigMap` | ConfigMap for deploy plugin (empty = builtin) |
+| `GatePluginName` | Actual gate plugin (may differ from archetype name) |
+| `GateConfigMap` | ConfigMap for gate plugin |
+| `SkillPath` | Path to SKILL.md |
+| `TaskName` | Task template name |
+
+---
+
+## How archetype derivation works
+
+The UI infers a workflow's gate archetype from its spec, not just its gate
+plugin name:
+
+1. Match the workflow's prepare plugin against the catalog
+2. If exactly one archetype matches → use it
+3. If multiple match → disambiguate by gate plugin name
+4. If none match → fall back to gate plugin name
+
+This is why `fork-maintenance-forgejo` (gate plugin: `noop`, prepare plugin:
+`fork-sync`) shows as "Fork Maintenance" — not "Passthrough" (which is the
+`noop` gate archetype that also uses `rig-emit`).
+
+---
+
+## Worker builtins vs ConfigMap plugins
+
+**Builtins** (shipped in the worker image):
+- `noop` — always succeeds
+- `rig-emit` — extracts RIG JSON
+- `wiki-lint` — validates wiki conventions
+- `git-push` — pushes commits
+
+**ConfigMap plugins** (mounted from ConfigMaps via the chart's
+`pluginConfigMaps` or `forkMaintenance.enabled` values):
+- `fork-sync` — fork-maintenance sync engine (ConfigMap: `fork-maintenance-plugins`)
+- `pr-fetch`, `pr-review`, `post-review` — PR review pipeline (ConfigMap: `harmostes-pr-review`)
+
+The worker's `BuiltinResolver` resolves plugins as:
+`/plugins/{configMap}/{name}.sh`

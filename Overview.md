@@ -127,10 +127,13 @@ spec:
     plugin: { name: git-push }
 ```
 
-The controller watches this CR. Every 5 minutes (or on a webhook trigger), it
-checks if there's work. If the source changed, it schedules a worker Job that
-runs the graph: prepare → agent → gate → deploy. The result is recorded in the
+The controller watches this CR. On schedule or webhook trigger, it publishes a
+TriggerEvent to Dapr pub/sub. The worker pool consumes it and runs the
+pipeline: prepare → agent → gate → deploy. The result is recorded in the
 Workflow status and the Attempt history.
+
+> The example above is the **wiki-lint** gate archetype. Harmostes has four
+gates — see [Gate Catalog](./Gate-Catalog).
 
 ---
 
@@ -150,14 +153,20 @@ Workflow status and the Attempt history.
 
 | If you want to... | Go to |
 |---|---|
+| Understand the design philosophy | [Design Principles](./Design-Principles) |
 | Understand the components and execution model | [Architecture](./Architecture) |
 | Install Harmostes and create your first workflow | [Getting Started](./Getting-Started) |
 | See the full Workflow CRD field reference | [Workflow CRD Reference](./Workflow-CRD-Reference) |
-| Write a graph-native workflow (custom topology) | [Graph-Native Workflows](./Graph-Native-Workflows) |
+| Understand the gate-centric model | [Gate Catalog](./Gate-Catalog) |
+| Understand how a workflow runs end-to-end | [Execution Model](./Execution-Model) |
+| Understand fork maintenance | [Fork Maintenance](./Fork-Maintenance) |
+| Understand the UI views | [Observability Views](./Observability-Views) |
+| Write a graph-native workflow | [Graph-Native Workflows](./Graph-Native-Workflows) |
 | Understand every node type | [Node Type Reference](./Node-Type-Reference) |
 | Write or use a plugin | [Plugins](./Plugins) |
 | Set up webhook triggers | [Webhook Triggers](./Webhook-Triggers) |
-| Understand observability (traces, metrics, logs) | [Observability](./Observability) |
+| Understand observability | [Observability](./Observability) |
 | Deploy via Helm + GitOps | [Deployment](./Deployment) |
+| Manage credentials | [Credential Management](./Credential-Management) |
 | Use the web UI | [Web UI & Multi-Tenancy](./Web-UI) |
-| Read the architecture decisions (the "why") | [ADRs](./Home#adrs-current-architecture) |
+| Read the architecture decisions | [ADRs](./Home#adrs-architecture-decisions) |
