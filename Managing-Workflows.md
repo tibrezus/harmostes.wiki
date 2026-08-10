@@ -20,7 +20,7 @@ plugin, which skill, which deploy plugin, and which gate plugin are used.
 | Gate | Prepare | Agent Skill | Deploy | What it does |
 |------|---------|-------------|--------|--------------|
 | **wiki-lint** | `rig-emit` | `/skills/wiki/SKILL.md` | `git-push` | Source → RIG extraction → agent writes C4 docs → lint validates → push to wiki repo |
-| **review-validate** | `pr-fetch` | `/skills/pr-review/SKILL.md` | `post-review` | Fetch labeled PR → agent reviews → validate → post review to git host |
+| **pr-review** | `pr-fetch` | `/skills/pr-review/SKILL.md` | `post-review` | Fetch labeled PR → agent reviews → validate → post review to git host |
 | **fork-maintenance** | `merge-sync` | `/skills/fork-maintenance/SKILL.md` | `fork-merge-deploy` | Upstream sync → cherry-pick → agent resolves conflicts → validate build → deploy |
 | **noop** | `rig-emit` | *(none)* | `git-push` | Deterministic-only: no LLM, no validation. Prepare runs, deploy pushes. |
 
@@ -29,7 +29,7 @@ plugin, which skill, which deploy plugin, and which gate plugin are used.
 Every workflow follows the pattern `{gate}-{targetSlug}`:
 
 - `wiki-lint-harmostes` — wiki-lint gate, target = harmostes repo
-- `review-validate-llm-wiki` — review-validate gate, target = llm-wiki repo
+- `pr-review-llm-wiki` — review-validate gate, target = llm-wiki repo
 - `fork-maintenance-dapr` — fork-maintenance gate, target = dapr fork
 - `wiki-lint-platform-website` — wiki-lint gate, target = platform-website repo
 
@@ -398,7 +398,7 @@ spec:
 apiVersion: harmostes.dev/v1alpha1
 kind: Workflow
 metadata:
-  name: review-validate-myproject
+  name: pr-review-myproject
   namespace: harmostes
   labels:
     harmostes.dev/owner: tibrez
