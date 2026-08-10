@@ -30,7 +30,7 @@ workflows.
 
 ### Workflow list
 
-Workflows are **grouped by gate archetype** (wiki-lint, review-validate,
+Workflows are **grouped by gate archetype** (wiki-lint, pr-review,
 fork-maintenance, passthrough). Each card shows:
 - Workflow name and source repo
 - Enabled/disabled status
@@ -216,7 +216,7 @@ node palette, drag-and-drop, edge drawing, and config panel. See
 | Gate | Prepare | Gate | Deploy | Skill |
 |---|---|---|---|---|
 | **wiki-lint** | rig-emit | wiki-lint | git-push | `/skills/wiki/SKILL.md` |
-| **pr-review** | pr-fetch | review-validate | post-review | `/skills/pr-review/SKILL.md` |
+| **pr-review** | pr-fetch | pr-review | post-review | `/skills/pr-review/SKILL.md` |
 | **fork-maintenance** | merge-sync | fork-maintenance | fork-merge-deploy | `/skills/fork-maintenance/SKILL.md` |
 | **noop** (passthrough) | — | — | — | (deterministic-only) |
 

@@ -29,7 +29,7 @@ plugin, which skill, which deploy plugin, and which gate plugin are used.
 Every workflow follows the pattern `{gate}-{targetSlug}`:
 
 - `wiki-lint-harmostes` — wiki-lint gate, target = harmostes repo
-- `pr-review-llm-wiki` — review-validate gate, target = llm-wiki repo
+- `pr-review-llm-wiki` — pr-review gate, target = llm-wiki repo
 - `fork-maintenance-dapr` — fork-maintenance gate, target = dapr fork
 - `wiki-lint-platform-website` — wiki-lint gate, target = platform-website repo
 
@@ -392,7 +392,7 @@ spec:
   disabled: false
 ```
 
-### review-validate for a new project
+### pr-review for a new project
 
 ```yaml
 apiVersion: harmostes.dev/v1alpha1
@@ -430,7 +430,7 @@ spec:
       key: pr-review.txt
     gate:
       plugin:
-        name: review-validate
+        name: pr-review
         configMap: harmostes-pr-review
     maxFixes: 3
     timeout: 1200
