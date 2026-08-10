@@ -128,8 +128,8 @@ workerPool:
 
 - **Phase 1** ✅: pub/sub publishing + consumer pool, running **in parallel** with Jobs. Opt-in via `workerPool.enabled`.
 - **Phase 2** ✅: trigger pipeline verified end-to-end — events flow correctly, workers execute workflows (git auth, source revision, deterministic skip all working). Pod count dropped from 82 to 3.
-- **Phase 3** (next): cut over — stop creating Jobs, remove `batchv1` from controller.
-- **Phase 4**: cleanup + KEDA scale-to-zero.
+- **Phase 3** ✅: **cutover complete** — the controller stops creating `batchv1.Job` objects when `PubSubTriggers` is enabled. Pub/sub is the only execution path. The legacy Job path is preserved behind `!PubSubTriggers` for rollback safety. Zero Jobs created, 3 pods stable.
+- **Phase 4** (next): KEDA scale-to-zero (worker pool scales from 0 to N based on Redis Streams topic depth).
 
 ## See Also
 
