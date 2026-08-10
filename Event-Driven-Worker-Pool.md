@@ -26,35 +26,49 @@ EXECUTION LAYER (worker pool)
 
 ### Trigger Publishing (Controller)
 
-When a workflow is due (webhook, schedule, or spec change), the controller publishes a CloudEvent to the `harmostes-triggers` Dapr pub/sub topic:
+When a workflow is due (webhook, schedule, or spec change), the controller publishes the raw **TriggerEvent** JSON to the `harmostes-triggers` Dapr pub/sub topic. Dapr wraps it in a CloudEvent on delivery — the consumer receives `event.data = TriggerEvent`.
 
 ```json
 {
-  "type": "harmostes.trigger",
-  "source": "harmostes-controller",
-  "subject": "wiki-lint-harmostes",
-  "data": {
-    "workflow": "wiki-lint-harmostes",
-    "namespace": "harmostes",
-    "triggerType": "webhook",
-    "revision": "abc123def456",
-    "traceparent": "00-...",
-    "attemptName": "attempt-wiki-lint-harmostes-xxx"
-  }
+  "workflow": "wiki-lint-harmostes",
+  "namespace": "harmostes",
+  "triggerType": "webhook",
+  "revision": "abc123def456",
+  "source": "main",
+  "traceparent": "00-...",
+  "attemptName": "attempt-wiki-lint-harmostes-xxx"
 }
 ```
+
+> **Why raw JSON, not a CloudEvent?** If the controller publishes a CloudEvent with `Content-Type: application/json`, Dapr treats it as raw data and wraps it in a **new** CloudEvent. The consumer then receives a double-wrapped event where `event.DataAs()` finds a nested CloudEvent, not the TriggerEvent. Publishing raw JSON avoids this — Dapr's wrapping is the only one.
 
 ### Trigger Consumption (Worker Pool)
 
 The worker pool is a Kubernetes Deployment with a Dapr sidecar. On startup:
 
 1. daprd calls `GET /dapr/subscribe` on the worker → discovers the `harmostes-triggers` subscription
-2. When a trigger event arrives, daprd delivers it as `POST /triggers`
-3. The worker parses the CloudEvent, extracts the workflow name
+2. When a trigger event arrives, daprd delivers it as a CloudEvent via `POST /triggers`
+3. The worker parses the CloudEvent, extracts the TriggerEvent from `event.data`
 4. **Single-flight**: only one concurrent run per pod (mutex). If busy, returns 503 so daprd re-delivers to another pod or retries later
-5. The worker execs `/proc/self/exe` in one-shot mode (process isolation per run)
+5. The worker execs `/proc/self/exe` in one-shot mode with a scrubbed environment (process isolation per run)
 6. On success: returns 200 (ACK — daprd removes from Redis Streams)
 7. On failure: returns 500 (NACK — daprd re-delivers, at-least-once semantics)
+
+### Credential Injection
+
+The consumer-exec'd one-shot worker inherits the pod's environment. The worker pool Deployment mounts the same secrets the controller injects into Job-based workers:
+
+| Env Var | Secret | Key |
+|---------|--------|-----|
+| `HARMOSTES_GIT_TOKEN` | `harmostes-github-token` | `token` |
+| `HARMOSTES_RZC_USERNAME` | `harmostes-rzc-token` | `username` |
+| `HARMOSTES_RZC_PASSWORD` | `harmostes-rzc-token` | `password` |
+| `LITELLM_URL` | `harmostes-litellm-token` | `url` |
+| `LITELLM_API_KEY` | `harmostes-litellm-token` | `key` |
+
+The `buildChildEnv()` function scrubs `HARMOSTES_CONSUMER_MODE` from the child process env (so it runs in one-shot mode, not consumer mode) and adds the per-trigger fields (`HARMOSTES_WORKFLOW`, `HARMOSTES_NAMESPACE`, `HARMOSTES_SOURCE`, `HARMOSTES_ATTEMPT`, `HARMOSTES_TRACEPARENT`).
+
+> **Per-user tokens**: not yet supported in pool mode. Workflows with a `spec.workspaceRepo.tokenRef` fall back to the shared cluster token. Phase 3 will carry per-user tokens in the TriggerEvent payload.
 
 ### At-Least-Once Delivery + Dedup
 
@@ -112,10 +126,10 @@ workerPool:
 
 ## Migration Phases
 
-- **Phase 1** (current): pub/sub publishing + consumer pool, running **in parallel** with Jobs. Opt-in via `workerPool.enabled`.
-- **Phase 2**: verify events flow correctly, workers pick them up, workflows complete
-- **Phase 3**: cut over — stop creating Jobs, remove `batchv1` from controller
-- **Phase 4**: cleanup + KEDA scale-to-zero
+- **Phase 1** ✅: pub/sub publishing + consumer pool, running **in parallel** with Jobs. Opt-in via `workerPool.enabled`.
+- **Phase 2** ✅: trigger pipeline verified end-to-end — events flow correctly, workers execute workflows (git auth, source revision, deterministic skip all working). Pod count dropped from 82 to 3.
+- **Phase 3** (next): cut over — stop creating Jobs, remove `batchv1` from controller.
+- **Phase 4**: cleanup + KEDA scale-to-zero.
 
 ## See Also
 
