@@ -44,8 +44,8 @@ kubectl get pods -n harmostes
 # harmostes-ui-xxx-yyy                    1/1     Running   0          1m
 ```
 
-The worker doesn't run continuously — the controller launches it as an ephemeral
-Job per workflow run.
+The worker pool runs continuously — it subscribes to the harmostes-triggers
+Dapr pub/sub topic and processes trigger events as they arrive.
 
 ---
 
@@ -155,19 +155,14 @@ kubectl apply -f my-project-docs.yaml
 ## 5. Verify it runs
 
 The controller reconciles every 5 minutes by default. You can trigger an
-immediate run via the UI, or watch for the Job:
+immediate run via the UI, or watch the worker pool logs:
 
 ```bash
 # Check the workflow status
 kubectl get workflows.harmostes.dev my-project-docs -n harmostes
 
-# Watch for the worker Job
-kubectl get jobs -n harmostes -l harmostes.dev/workflow=my-project-docs --watch
-
-# Once a Job appears, follow its logs
-J=$(kubectl get jobs -n harmostes -l harmostes.dev/workflow=my-project-docs \
-    --sort-by=.metadata.creationTimestamp -o jsonpath='{.items[-1].metadata.name}')
-kubectl logs job/$J -n harmostes -c worker -f
+# Watch the worker pool process the trigger
+kubectl logs -n harmostes deploy/harmostes-worker-pool -c worker -f
 ```
 
 You should see:
@@ -221,13 +216,13 @@ The agent couldn't satisfy the gate in `maxFixes` retries. This is usually a
 model-capability or task-difficulty issue, not an infrastructure bug. Try a
 stronger model, increase `maxFixes`, or simplify the task prompt.
 
-### No Jobs are created
+### No runs are triggered
 
 Check:
 1. The workflow is not disabled (`spec.disabled: false`).
 2. The controller is running and reconciling (check its logs).
 3. `pollInterval` hasn't elapsed since the last run (default 5m).
-4. No active Job is blocking scheduling.
+4. No active run is blocking scheduling (single-flight).
 
 ---
 
