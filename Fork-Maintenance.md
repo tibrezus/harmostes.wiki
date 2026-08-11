@@ -7,7 +7,7 @@ guaranteeing the release branch is always functional.
 
 ## The problem
 
-You maintain a fork of an upstream project (e.g., Forgejo, Dapr, SigNoz) that
+You maintain a fork of an upstream project (e.g., Forgejo, Dapr) that
 carries custom features. Every time upstream releases, you need to:
 
 1. Merge upstream changes into your fork
@@ -25,33 +25,73 @@ Doing this manually is tedious and error-prone. Doing it with a dumb
 
 Fork maintenance is a **deterministic workflow** — no LLM is needed for the
 happy path. The `fork-sync` plugin (a wrapper around `sync-fork.sh`) does
-everything in the **prepare** phase:
+everything in the **prepare** phase.
+
+### Event-driven trigger (mirror-branch + push webhook)
+
+harmostes does **not poll** the upstream. Instead, a GitHub Action on the fork
+repo keeps a **mirror branch** in sync with the upstream. When the mirror
+moves, GitHub fires a native `push` webhook — harmostes listens for it and
+triggers the sync. When the upstream is static, harmostes receives nothing and
+dispatches zero workers.
 
 ```
-┌─────────────┐     ┌───────────────┐     ┌──────────────┐
-│  Upstream   │────▶│   fork-sync   │────▶│  Fork repo   │
-│  (monitored │     │  (prepare     │     │  (release    │
-│   by schedule│     │   plugin)     │     │   branch)    │
-│   or webhook)│     │               │     │              │
-└─────────────┘     └───────┬───────┘     └──────────────┘
-                            │
-                     ┌──────▼──────┐
-                     │  Conflict?  │
-                     └──────┬──────┘
-                       No   │   Yes
-                    ┌───────┘   └────────┐
-                    ▼                     ▼
-              ✅ Auto-merge         ┌──────────────┐
-                                   │  Conflict    │
-                                   │  Resolver    │
-                                   │  (pi agent)  │
-                                   └──────────────┘
+Codeberg / GitLab upstream
+    │
+    ▼  (GitHub Action, every 6h — runs on GitHub infrastructure, not our cluster)
+GitHub fork repo: v{N}.0/forgejo  ← mirror branch (exact copy of upstream)
+    │
+    ▼  (GitHub push webhook — only fires if SHA actually changed)
+harmostes controller (POST /webhook/fork-maintenance-forgejo)
+    │  HMAC verified, branch filtered
+    ▼
+worker-pool → fork-sync → merges mirror into release branch → PR → auto-merge
 ```
 
-### The sync cycle
+**Why not a webhook on the upstream?** We don't own the upstream repo (e.g.,
+`codeberg.org/forgejo/forgejo`). GitHub webhooks only fire on repos you own.
+The mirror-branch pattern uses GitHub's own infrastructure (Actions) to detect
+upstream changes, then fires a webhook on **our** fork repo — which we control.
+
+**Why not poll from harmostes?** Polling the upstream from the cluster means
+running the full sync (clone + merge-base) every few minutes, even when nothing
+changed. This wastes compute and causes unbounded Attempt CR growth. The
+mirror-branch approach offloads detection to GitHub's free-tier Actions, and
+harmostes stays in a pure listening state.
+
+### The upstream-mirror Action
+
+The fork repo carries a `.github/workflows/upstream-mirror.yml` workflow that:
+
+1. Runs every 6 hours (GitHub Actions cron)
+2. Fetches ALL upstream release branches matching `v*/forgejo`
+3. Pushes each to the corresponding mirror branch on the fork
+4. If a branch is unchanged → `git push` says "Everything up-to-date" →
+   GitHub fires **no push event** → harmostes receives nothing
+5. If a branch changed → push succeeds → push webhook fires → harmostes triggers
+
+The Action **auto-discovers new versions**. When upstream creates `v17.0/forgejo`,
+the next Action run mirrors it automatically — no reconfiguration needed.
+
+### Version upgrades
+
+The Workflow CR's `source.branch` field controls which release line is actively
+synced. Upgrading from v16.0 to v17.0:
+
+1. Change `source.branch` from `v16.0/forgejo` to `v17.0/forgejo` in the
+   Workflow CR (k8s-config, via Flux)
+2. The upstream-mirror Action already mirrors `v17.0/forgejo` (auto-discovered)
+3. The next push to `v17.0/forgejo` triggers the webhook
+4. harmostes runs fork-sync, which merges `v17.0/forgejo` into the release branch
+
+No Action changes, no code changes — just one field in the Workflow CR.
+
+---
+
+## The sync cycle
 
 1. **Clone** the fork repo (shallow clone of the release branch)
-2. **Merge** the upstream release branch into a sync branch
+2. **Merge** the upstream mirror branch into a sync branch
 3. **Validate:**
    - Clean merge (no conflict markers in the tree)
    - Real build (Go build, npm ci, etc.)
@@ -86,17 +126,17 @@ rest.
 
 ## Fork definitions
 
-Each fork is defined as a YAML file in the ConfigMap
-(`fork-maintenance-defs`). Example (forgejo):
+Each fork is defined as a YAML file. Example (forgejo):
 
 ```yaml
 name: forgejo
 upstream:
   url: https://codeberg.org/forgejo/forgejo
-  branch: v16.0/forgejo
+  branch: v16.0/forgejo   # upstream release branch
 fork:
-  url: git@github.com:rezuscloud/forgejo.git
-  release_branch: v16.0/forgejo
+  url: https://github.com/rezuscloud/forgejo
+  default_branch: rezus/forgejo    # release branch (carries our patches)
+  mirror_branch: v16.0/forgejo     # clean upstream mirror (kept by the Action)
 auto:
   merge: true
   release: false
@@ -111,9 +151,10 @@ additive_paths:
 
 | Field | Description |
 |-------|-------------|
-| `upstream.url` | The upstream repo URL |
+| `upstream.url` | The upstream repo URL (any git host) |
 | `upstream.branch` | The upstream release branch to merge FROM |
-| `fork.release_branch` | The fork's release branch to merge INTO |
+| `fork.default_branch` | The fork's release branch (carries customizations) |
+| `fork.mirror_branch` | Clean upstream mirror — kept updated by the upstream-mirror Action |
 | `auto.merge` | If true, PRs are auto-merged when all safeguards pass |
 | `additive_paths` | Fork-only directories (never conflict — upstream has no equivalent) |
 
@@ -145,15 +186,21 @@ metadata:
   labels:
     harmostes.dev/owner: tibrez
 spec:
+  # Event-driven: triggered by GitHub push webhook when the upstream-mirror
+  # Action pushes new commits to the v16.0/forgejo mirror branch.
   source:
-    repo: fork-maintenance-forgejo
-    branch: v16.0/forgejo
+    kind: webhook
+    webhook:
+      url: https://github.com/rezuscloud/forgejo
+      secretRef:
+        name: webhook-secrets
+        key: forgejo-upstream
+    branch: v16.0/forgejo   # only trigger for this mirror branch
   prepare:
     plugin:
       name: fork-sync
       configMap: fork-maintenance-plugins
       args: ["forgejo"]
-    detect: changed
   agent:
     enabled: false
     model: none
@@ -165,13 +212,23 @@ spec:
   deploy:
     plugin:
       name: noop
-  scaling:
-    kind: keda-scaledjob
-    schedule: "*/30 * * * *"
 ```
 
 The fork name (`forgejo`) is passed as a plugin argument. The sync engine looks
 up the fork definition from the ConfigMap and runs `sync-fork.sh forgejo`.
+
+The `source.branch` field filters which mirror branch triggers the workflow.
+Only pushes to `v16.0/forgejo` trigger a sync; pushes to other mirror branches
+(e.g., `v15.0/forgejo`) are accepted but ignored.
+
+### Infrastructure requirements
+
+| Component | What | Where |
+|-----------|------|-------|
+| **HTTPRoute** | `/webhook/*` → controller:8082 (bypasses Authentik) | k8s-config |
+| **Webhook secret** | HMAC key shared between GitHub and harmostes | BSM → ExternalSecret |
+| **upstream-mirror Action** | Mirrors upstream → fork mirror branches | fork repo `.github/workflows/` |
+| **Push webhook** | GitHub → harmostes webhook endpoint | fork repo settings |
 
 ---
 
@@ -181,7 +238,7 @@ Fork maintenance runs entirely through harmostes — there is no separate
 CronJob, no standalone scheduler. The workflow is:
 
 1. Visible in the harmostes UI (Workflows, Flows, Live)
-2. Triggered by schedule or webhook
+2. Triggered by push webhook (event-driven, zero polling)
 3. Observable via OpenTelemetry traces and metrics
 4. Subject to the same lifecycle tracking as every other workflow
 

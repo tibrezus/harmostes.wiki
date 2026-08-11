@@ -60,8 +60,14 @@ standards.
 **Purpose:** Keep forks of upstream projects continuously synced with upstream,
 guaranteeing the release branch is always functional.
 
+**Trigger:** Push webhook — a GitHub Action (`upstream-mirror.yml`) on the
+fork repo mirrors ALL upstream release branches every 6h. When a mirror
+branch moves, GitHub fires a push webhook → harmostes triggers. When upstream
+is static, harmostes receives nothing and dispatches zero workers. See
+[Fork Maintenance](Fork-Maintenance) for the full architecture.
+
 **Pipeline:**
-1. **prepare** (`fork-sync`) — runs `sync-fork.sh`: merges upstream release
+1. **prepare** (`fork-sync`) — runs `sync-fork.sh`: merges upstream mirror
    branch, validates (build, divergence, patches), pushes, PRs, auto-merges
 2. **agent** — **disabled** (deterministic-only)
 3. **gate** (`noop`) — fork-sync validates internally

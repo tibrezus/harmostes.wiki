@@ -41,20 +41,25 @@ A workflow starts in one of two ways:
 
 ### Schedule (cron)
 
-The controller reconciles Workflow CRs on a poll interval (default 5m). If a
-workflow's `spec.scaling.schedule` has elapsed since the last run, the
-controller publishes a `TriggerEvent` to the `harmostes-triggers` topic.
+The controller reconciles Workflow CRs on a poll interval (default 5m). For
+workflows with `source.kind: schedule`, the controller checks if enough time
+has elapsed since the last run and publishes a `TriggerEvent`.
 
 ### Webhook
 
-The controller exposes `POST /webhook/{workflow-name}` (port 8082). An external
-system (GitHub, GitLab, Forgejo) pushes a webhook. The controller verifies the
+The controller exposes `POST /webhook/{workflow-name}` (port 8082, routed
+externally via `harmostes.rezus.cloud/webhook/*`). An external system
+(GitHub, GitLab, Forgejo) pushes a webhook. The controller verifies the
 HMAC signature using a per-workflow secret, then publishes a `TriggerEvent`.
 
-> See [Webhook Triggers](./Webhook-Triggers) for setup.
+Webhook-only workflows (`source.kind: webhook`) **never trigger on schedule**
+— they wait exclusively for push events. This is the trigger model for
+fork-maintenance: a GitHub Action on the fork repo keeps a mirror branch in
+sync with the upstream, and the push webhook fires only when upstream
+actually changes.
 
-Webhooks eliminate the 5-minute polling delay — runs start within seconds of
-the push.
+> See [Webhook Triggers](./Webhook-Triggers) and
+> [Fork Maintenance](./Fork-Maintenance) for setup and architecture.
 
 ---
 
