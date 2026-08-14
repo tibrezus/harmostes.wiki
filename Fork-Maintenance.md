@@ -230,6 +230,16 @@ the merge is blocked.
 
 ## The Workflow CR
 
+The workflow is **graph-native**: the sync engine's phases are REAL nodes, and
+the out-of-band systems are declared as `external` (display-only) topology —
+the Map renders the whole story, the executor runs the real nodes:
+
+```
+upstream → mirror ──▶ merge ─┬─ changed ─▶ hook ─▶ gates ─▶ validate ─▶ pr ─ changed ─▶ tag
+              (webhook)      │                                                        │
+                             └─ failed ─▶ resolver (pi agent, async)          release pipeline
+```
+
 ```yaml
 apiVersion: harmostes.dev/v1alpha1
 kind: Workflow
@@ -238,40 +248,42 @@ metadata:
   labels:
     harmostes.dev/owner: tibrez
 spec:
-  # Event-driven: triggered by GitHub push webhook when the upstream-mirror
-  # Action pushes new commits to the v16.0/forgejo mirror branch.
   source:
     kind: webhook
     webhook:
       url: https://github.com/rezuscloud/forgejo
-      secretRef:
-        name: webhook-secrets
-        key: forgejo-upstream
-    branch: v16.0/forgejo   # only trigger for this mirror branch
-  prepare:
-    plugin:
-      name: fork-sync
-      configMap: fork-maintenance-plugins
-      args: ["forgejo"]
-  agent:
-    enabled: false
-    model: none
-    taskTemplate:
-      name: none
-    gate:
-      plugin:
-        name: noop
-  deploy:
-    plugin:
-      name: noop
+      secretRef: { name: webhook-secrets, key: forgejo-upstream }
+    branch: v16.0/forgejo      # only this mirror branch triggers
+  graph:
+    nodes:
+      - { id: upstream, type: external, label: Upstream,        config: { component: upstream } }
+      - { id: mirror,   type: external, label: Mirror action,   config: { component: mirror-action } }
+      - { id: merge,    type: plugin,   label: Merge upstream,  config: { name: fork-sync, configMap: fork-maintenance-plugins, args: [forgejo, merge] } }
+      - { id: hook,     type: plugin,   label: Post-merge hook, config: { name: fork-sync, configMap: fork-maintenance-plugins, args: [forgejo, hook] } }
+      - { id: gates,    type: plugin,   label: Divergence + patches, config: { … } }
+      - { id: validate, type: plugin,   label: Validation,      config: { … } }
+      - { id: pr,       type: plugin,   label: PR + auto-merge, config: { … } }
+      - { id: tag,      type: plugin,   label: Release tag,     config: { … } }
+      - { id: resolver, type: external, label: Conflict resolver,  config: { component: agent } }
+      - { id: release,  type: external, label: Release pipeline,  config: { component: release-pipeline } }
+    edges:
+      - { from: upstream, to: mirror }
+      - { from: mirror, to: merge }
+      - { from: merge, to: hook, when: changed }      # no-op (changed:false) → merge skipped → done
+      - { from: merge, to: resolver, when: failed }   # conflict → async agent (display-only target)
+      - { from: hook, to: gates }
+      - { from: gates, to: validate }
+      - { from: validate, to: pr }
+      - { from: pr, to: tag, when: changed }          # PR left for review → no release
+      - { from: tag, to: release }
 ```
 
-The fork name (`forgejo`) is passed as a plugin argument. The sync engine looks
-up the fork definition from the ConfigMap and runs `sync-fork.sh forgejo`.
-
-The `source.branch` field filters which mirror branch triggers the workflow.
-Only pushes to `v16.0/forgejo` trigger a sync; pushes to other mirror branches
-(e.g., `v15.0/forgejo`) are accepted but ignored.
+**External nodes** are never executed — they declare systems that act
+out-of-band (the upstream, the mirror action, the async conflict resolver, the
+tag-triggered release pipeline). Edges to them are routing annotations; a
+failed node routed to an external target is a legitimate terminal state
+(async delegation), so a conflict run completes green with an honest failed
+envelope on the merge node.
 
 ### Infrastructure requirements
 
