@@ -36,7 +36,7 @@ triggers the sync. When the upstream is static, harmostes receives nothing and
 dispatches zero workers.
 
 ```
-Codeberg / GitLab upstream
+Upstream project (any git host)
     │
     ▼  (GitHub Action, every 6h — runs on GitHub infrastructure, not our cluster)
 GitHub fork repo: v{N}.0/forgejo  ← mirror branch (exact copy of upstream)
@@ -87,21 +87,20 @@ synced. Upgrading from v16.0 to v17.0:
 No Action changes, no code changes — just one field in the Workflow CR.
 For a full major transition (new `rezus/forgejo-17` release branch, carried
 customizations, flipped defaults), see the agent runbook in the
-[fork-maintenance skill](https://github.com/tibrezus/harmostes/blob/main/.agents/skills/fork-maintenance/SKILL.md#agent-interventions-what-humans-do-at-codeberg).
+[fork-maintenance skill](https://github.com/tibrezus/harmostes/blob/main/.agents/skills/fork-maintenance/SKILL.md#agent-interventions).
 
 ---
 
-## Version identity (the Codeberg model)
+## Version identity (upstream-identity versioning)
 
 **The fork mints no version of its own — identity is the upstream version.**
-This is how Codeberg runs their own Forgejo fork (`Codeberg-Infrastructure/forgejo`):
-the deployed binary reports `16.0.2`, upstream tags stay reachable, and the
+The deployed binary reports `16.0.2`, upstream tags stay reachable, and the
 customization delta is plain commits — never a version suffix.
 
 | Concept | Value | Mechanism |
 |---------|-------|-----------|
 | Identity | `16.0.2` | derived from the release tag (nearest upstream version) |
-| Provenance | `+rezus.N` | semver *build metadata* (the `+gitea-1.22.0` trick — ignored for precedence) in `VERSION` |
+| Provenance | `+rezus.N` | semver *build metadata* — ignored for precedence — in `VERSION` |
 | Docker tag | `16.0.2-rezus.N` | hyphen-encoded (docker forbids `+`) |
 | Fingerprint | `16.0.2-rezus.N-<shortsha>` | exact build, immutable |
 | Chart | `18.0.2-rezus.N` | forgejo-helm N+2 offset convention |
@@ -118,23 +117,23 @@ git log v16.0.2..rezus/forgejo-16 --grep '^RZ/'
 ## Commit convention (RZ/)
 
 Every commit the maintenance system (or its agents) creates carries an `RZ/`
-subject prefix — the analogue of Codeberg's `CB/` prefixes:
+subject prefix:
 
 | Prefix | Who | Meaning |
 |--------|-----|---------|
 | `RZ/sync:` | sync engine | upstream merge appended to the release line |
-| `RZ/bp:` | `backport.sh` / agent | upstream commit cherry-picked ahead of the next release (`CB/bp:` analogue; carries `(cherry picked from …)`) |
+| `RZ/bp:` | `backport.sh` / agent | upstream commit cherry-picked ahead of the next release (carries `(cherry picked from …)`) |
 | `RZ/resolve:` | conflict-resolver agent | conflict resolution on a sync/backport branch |
 | `RZ/feat:` / `RZ/fix:` | humans | new fork customizations |
 
-## Agent interventions (Codeberg's humans → the pi agent)
+## Agent interventions (human touchpoints → the pi agent)
 
-| Codeberg (human) | Harmostes |
+| Human touchpoint | Harmostes |
 |------------------|-----------|
 | Merge upstream regularly | Event-driven sync: mirror-branch webhook → `sync-fork.sh` (no human) |
 | Resolve merge conflicts | `resolve-conflict.sh`: pi agent + skill + gate-feedback loop |
-| `CB/bp:` backports | `backport.sh` — deterministic cherry-picks through the full gate chain; agent on conflict |
-| Create `codeberg-17` on a major | Major-version transition runbook (agent): branch `rezus/forgejo-17` from `-16`, merge upstream v17, full gates, flip defs + Workflow CR + default branch |
+| Backports of critical fixes | `backport.sh` — deterministic cherry-picks through the full gate chain; agent on conflict |
+| Start the next major's release line | Major-version transition runbook (agent): branch `rezus/forgejo-17` from `-16`, merge upstream v17, full gates, flip defs + Workflow CR + default branch |
 
 The agent replaces the human; **the gates replace peer review** (an agent's
 "I resolved it" is a claim — green gates are proof).
