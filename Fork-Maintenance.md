@@ -91,6 +91,42 @@ customizations, flipped defaults), see the agent runbook in the
 
 ---
 
+## Release channels (continuous deployment)
+
+Forgejo ships on **two continuous channels plus tag-triggered stable artifacts**
+(branch-per-major stays the release backbone; #192/#201):
+
+```
+stable:  rezus/forgejo-16  → v*-rezus.N tag → images/chart/CLI (immutable, consumable)
+dev:     push to rezus/forgejo-16 → dev-build.yml → 16.0.2-dev.NNNNNN (immutable,
+         zero-padded run number) + dev-16/dev (mutable) → Flux ImagePolicy
+         forgejo-dev → ImageUpdateAutomation commits the tag into git → prod
+         (git.rezus.cloud) rolls continuously, digest-committed; rollback =
+         any prior 16.0.2-dev-<sha8> image (or pin a stable tag — one line).
+dev-next: rezus/forgejo-next = upstream main + our delta, merged by the
+         fork-maintenance-forgejo-next workflow (webhook on main/forgejo mirror)
+         → dev-build.yml → next.NNNNNN / next → ImagePolicy forgejo-next →
+         forgejo-dev-next canary (SQLite, no ingress). Every major transition
+         (v17) surfaces here WEEKS early — resolved incrementally by the agent.
+```
+
+Key mechanics:
+
+- **Ordering**: `16.0.2-dev.NNNNNN` zero-padded run numbers — fixed-width
+  lexical == numeric; ImagePolicy `alphabetical` **`order: asc`** (empirically
+  selects the lexically GREATEST match in flux v2.6 — desc selects the least).
+- **Multi-arch**: the -16 channel builds amd64+arm64 — prod runs on the arm64
+  OCI control-plane (juicefs-valkey co-location) by design; -next canary is
+  amd64 (placed on an amd64 worker).
+- **No cache**: dev builds are cache-less — cross-platform gha cache executes
+  amd64 go-generate tools under the emulated arm64 stage (`exec format error`).
+- **dev-next version identity**: derived from topology at build time
+  (`17.0.0-dev.328.g<sha8>+gitea-1.22.0`, Codeberg-style) — a state
+  description, never an addressable artifact name.
+- **Charts**: the canary pins the stable chart (18.0.2-rezus.1) from
+  `oci://ghcr.io/tibrezus/charts` with a BSM-backed pull secret; app images
+  float on the channel.
+
 ## Version identity (upstream-identity versioning)
 
 **The fork mints no version of its own — identity is the upstream version.**
