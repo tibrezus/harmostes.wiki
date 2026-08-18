@@ -25,6 +25,7 @@ Step-by-step guides that take you from zero to a working workflow.
 | Page | What you'll learn |
 |---|---|
 | [**Getting Started**](./Getting-Started) | Install the chart, create your first workflow, trigger it, watch it run |
+| [**Track a Fork**](./Tutorial-Track-a-Fork) | The fork-maintenance model hands-on: a mapping row, no-op, merge, conflict |
 
 ## How-to guides — solve a problem
 
@@ -38,6 +39,13 @@ Task-oriented recipes for specific goals.
 | [**Credential Management**](./Credential-Management) | Secrets, Dapr secret store, per-user tokens, ExternalSecrets |
 | [**Observability Setup**](./Observability) | OTel traces, metrics, logs, SigNoz integration |
 | [**Web UI & Multi-Tenancy**](./Web-UI) | The web interface, Authentik SSO, per-user isolation |
+| [**Cut a Stable Release**](./How-to-Cut-a-Stable-Release) | Tag → release.yml → artifacts (images, chart, CLI) |
+| [**Pin Prod to a Stable Image**](./How-to-Pin-Prod-to-a-Stable-Image) | Take prod off the dev channel (and back) |
+| [**Backport a Fix**](./How-to-Backport-a-Fix) | Carry an upstream fix onto the release row |
+| [**Add a Fork Line**](./How-to-Add-a-Fork-Line) | New fork or next major — a row operation |
+| [**Resolve a Sync Conflict**](./How-to-Resolve-a-Sync-Conflict) | Handle the needs-conflict-resolution PR |
+| [**Run PR Review**](./How-to-Run-PR-Review) | Get the agent gate to review a PR |
+| [**Update Documentation**](./How-to-Update-Documentation) | Edit this wiki; Diátaxis rules; per-workflow doc sets |
 
 ## Reference — look it up
 
@@ -52,6 +60,8 @@ Technical description of the machinery. No instruction — just facts.
 | [**Gate Catalog**](./Gate-Catalog) | The four gates (wiki-lint, pr-review, fork-maintenance, noop) and their structure |
 | [**Observability Views**](./Observability-Views) | The eight UI views — Map, Flows, Sessions, Attempts, Metrics, Live, Workflows, Templates |
 | [**Execution Model**](./Execution-Model) | How a workflow runs end-to-end: trigger → controller → pub/sub → worker → pipeline |
+| [**Fork Registry**](./Fork-Registry) | Every fork's mapping table, transport, validation, images |
+| [**Workflow Catalog**](./Workflow-Catalog) | Every workflow that exists, where it lives, how it fires |
 
 ## Explanation — understand why
 
@@ -62,8 +72,21 @@ Discursive accounts that illuminate the design.
 | [**Overview**](./Overview) | What Harmostes is, core concepts in plain language, who it's for |
 | [**Architecture**](./Architecture) | Components (controller, worker, UI, Dapr), execution model, data flow |
 | [**Design Principles**](./Design-Principles) | The ten guiding principles — why harmostes works the way it does |
-| [**Fork Maintenance**](./Fork-Maintenance) | The fork-maintenance execution model: sync engine, conflict resolution, auto-merge |
+| [**Fork Maintenance**](./Fork-Maintenance) | The generic model: mapping table, invariant `ours ⊇ theirs`, row operations |
+| [**PR Review**](./PR-Review-Workflow) | Why PR review is an agent behind gates, not a bot comment |
 | [**Event-Driven Worker Pool**](./Event-Driven-Worker-Pool) | Why pub/sub replaced Job-per-run (the execution model evolution) |
+
+## Per-workflow documentation map
+
+Each workflow is documented across all applicable Diátaxis quadrants:
+
+| Workflow | Tutorial | How-to | Reference | Explanation |
+|---|---|---|---|---|
+| fork-maintenance (self-hosted: forgejo) | [Track a Fork](./Tutorial-Track-a-Fork) | [Cut a release](./How-to-Cut-a-Stable-Release) · [Backport](./How-to-Backport-a-Fix) · [Add a line](./How-to-Add-a-Fork-Line) · [Resolve a conflict](./How-to-Resolve-a-Sync-Conflict) · [Pin prod](./How-to-Pin-Prod-to-a-Stable-Image) | [Fork Registry](./Fork-Registry) | [The model](./Fork-Maintenance) |
+| fork-maintenance (engine: dapr, signoz, llama-cpp) | — | [Add a line](./How-to-Add-a-Fork-Line) · [Backport](./How-to-Backport-a-Fix) | [Fork Registry](./Fork-Registry) | [The model](./Fork-Maintenance) |
+| pr-review | — | [Run PR Review](./How-to-Run-PR-Review) | [Gate Catalog](./Gate-Catalog) | [PR Review design](./PR-Review-Workflow) |
+| wiki-lint | — | [Update docs](./How-to-Update-Documentation) | [Gate Catalog](./Gate-Catalog) | — |
+| all workflows | [Getting Started](./Getting-Started) | [Managing Workflows](./Managing-Workflows) | [Workflow Catalog](./Workflow-Catalog) · [CRD](./Workflow-CRD-Reference) | [Execution Model](./Execution-Model) |
 
 ## ADRs — architecture decisions
 

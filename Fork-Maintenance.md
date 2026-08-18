@@ -1,5 +1,9 @@
 # Fork Maintenance — the generic model
 
+> **Explanation** — the model. Task-oriented docs: the
+> [how-to set](./How-to-Update-Documentation#per-workflow-doc-sets) and
+> [registry](./Fork-Registry).
+
 Fork maintenance across the platform is **one generic workflow**, stated once.
 Every fork — forgejo, dapr, signoz, llama-cpp — is an instance of it.
 
