@@ -204,7 +204,7 @@ visual graph editor:
 5. **Save** — creates a new graph-native Workflow CR (`POST /api/workflows`).
 
 This creates a **graph-native** workflow with `spec.graph` set. The canvas is
-then editable for future modifications via `PUT /api/workflows/{name}/graph`.
+and rendered read-only (the graph-edit PUT surface is not part of the creation flow).
 
 The canvas editor is shared with the Pipeline editor (deprecated CRD) — same
 node palette, drag-and-drop, edge drawing, and config panel. See
@@ -222,20 +222,15 @@ node palette, drag-and-drop, edge drawing, and config panel. See
 
 ---
 
-## GitOps interaction
+## Workflow creation (UI only)
 
-> **Note:** UI-triggered `toggle` changes (enable/disable) will be reverted by
-> Flux on the next reconciliation if they differ from the GitOps YAML. For
-> permanent enable/disable changes, edit the YAML in your config repository.
-
-The UI creates/patches Workflow CRs directly in the cluster. If you deploy via
-Flux GitOps, Flux owns the desired state. Manual UI changes are ephemeral — Flux
-will revert them. This is expected behavior for GitOps.
-
-For permanent workflow changes, edit the YAML in your config repository and let
-Flux apply it.
-
----
+Workflows are created on the **New Workflow** page (`/workflows/new`): pick a
+WorkflowTemplate, supply name, schedule, and scope (label/repos/wiki). The
+created CR is a thin `{templateRef, source, config}` instance — the UI and the
+worker resolve the template's pipeline shape. The owner label is stamped from
+the authenticated identity, so the instance is always visible to its creator.
+There is no GitOps/YAML workflow path (dismantled); the chart, CRDs,
+templates, tasks, and plugins remain Flux-managed.
 
 ## API
 

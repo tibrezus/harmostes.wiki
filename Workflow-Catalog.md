@@ -36,7 +36,9 @@ signoz chart) are owned by **Flux HelmReleases + image automation** in
 k8s-config — harmostes exited that loop when fork-maintenance simplified
 (see [Fork-Maintenance](./Fork-Maintenance)).
 
-Adding a Workflow CR is a k8s-config MR (GitOps YAML is the source of truth;
-the UI is read-only since the attempt-centric rework). For pr-review, copy
-`pr-review-harmostes.yaml` and adjust `spec.prepare.config` (label, repos,
-wiki). Full field reference: [Workflow CRD Reference](./Workflow-CRD-Reference).
+Workflow instances are created **in the UI only** (Workflows → New Workflow):
+pick a template, set name + schedule + scope. The UI stamps the owner from
+your session — every created workflow is visible to its creator; there is no
+YAML/GitOps creation path (dismantled after it produced invisible workflows).
+Adjusting scope later means delete + recreate (both UI actions). Full field
+reference: [Workflow CRD Reference](./Workflow-CRD-Reference).

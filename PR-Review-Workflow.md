@@ -52,7 +52,7 @@ list forbids reading the whole repo.
 | methodology (pillars, adversaries, judge) | `pr-review` skill — tibrezus/agents |
 | runtime task text | ConfigMap `harmostes-tasks/pr-review.txt` — k8s-config |
 | plugins (fetch / gate / post) | ConfigMap `harmostes-pr-review` — k8s-config |
-| Workflow CR | `platform/harmostes/workflows/pr-review-harmostes.yaml` |
+| Workflow instance | created in the harmostes UI (`/workflows/new` → `pr-review` template); thin CR in-cluster |
 | manual ingress | `dev-workflow review` (CI job) — same pillars |
 
 Operate it: [How-to Run PR Review](./How-to-Run-PR-Review).

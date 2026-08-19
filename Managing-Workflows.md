@@ -57,95 +57,51 @@ entry to each of these four locations.
 
 ---
 
-## Creating a workflow (step by step)
+## Creating a workflow (UI only)
 
-### Step 1: Choose a gate
+> **Invariant: workflows are created in the harmostes UI and nowhere else.**
+> The UI stamps the owner label from your authenticated identity, so every
+> workflow you create is visible to you. There is deliberately no YAML/GitOps
+> creation path — a mechanism that can produce workflows nobody can see must
+> not exist. (The GitOps path was dismantled for exactly that failure.)
 
-Determine which gate archetype fits your use case (see table above). The gate
-determines the prepare/agent/deploy/gate plugins automatically.
+### Step 1: Open the creation form
 
-### Step 2: Write the Workflow YAML
+In the UI: **Workflows → New Workflow** (`/workflows/new`). You'll see the
+template catalog — every **WorkflowTemplate** deployed to the cluster is a
+reusable pipeline shape (gate, plugins, skill, task, model).
 
-Create a file in `k8s-config` under `platform/harmostes/workflows/`. The file
-name must match the workflow name: `{gate}-{targetSlug}.yaml`.
+### Step 2: Pick a template and fill the instance fields
 
-**Example: wiki-lint for a Go repo**
+| Field | Meaning |
+|---|---|
+| **Name** | `{gate}-{targetSlug}` convention (e.g. `pr-review-harmostes`) |
+| **Schedule** | cron for the trigger (default `*/10 * * * *`) |
+| **Repos** | the scope the prepare plugin operates on (comma-separated) |
+| **Label** | optional: only act when this label is present (e.g. `needs-review`) |
+| **Wiki** | optional context repo some agents use for design evidence |
 
-```yaml
-apiVersion: harmostes.dev/v1alpha1
-kind: Workflow
-metadata:
-  name: wiki-lint-myproject          # {gate}-{targetSlug}
-  namespace: harmostes
-  labels:
-    harmostes.dev/owner: tibrez      # UI multi-tenancy (who owns this workflow)
-  annotations:
-    app.kubernetes.io/managed-by: flux
-spec:
-  source:
-    kind: git
-    repo: https://github.com/myorg/myproject.git
-    branch: main
-    language: go                      # go | zig | ts — used by RIG extractor
-  workspaceRepo:                      # the repo the agent operates on
-    url: https://github.com/myorg/myproject.wiki.git
-    branch: main
-  prepare:
-    plugin:
-      name: rig-emit                  # gate-determined
-    detect: changed                   # skip if RIG hash unchanged
-  agent:
-    model: litellm/zai/glm-4.7
-    skill: /skills/wiki/SKILL.md      # gate-determined
-    tools: [read, bash, edit, grep]
-    taskTemplate:                     # the task prompt (ConfigMap)
-      name: arch-sync
-      configMap: harmostes-tasks
-      key: arch-sync.txt
-    gate:
-      plugin:
-        name: wiki-lint               # gate-determined
-    maxFixes: 3                       # agent retry limit on gate failure
-    timeout: 1800                     # seconds
-  deploy:
-    plugin:
-      name: git-push                  # gate-determined
-  disabled: false                     # set true to pause the workflow
-```
+What you create is a **thin instance**: the CR stores only `templateRef` +
+`source` + `config`. The pipeline shape (prepare/agent/gate/deploy) lives in
+the template — one place, reused by every instance. The UI resolves and
+displays the merged shape everywhere (list grouping, detail pipeline, graph),
+and the worker resolves it at run start.
 
-### Step 3: Add it to the kustomization
+### Step 3: Create and verify
 
-Edit `platform/harmostes/kustomization.yaml` and add the workflow file under
-`resources:`:
+Click **Create Workflow**. You land on the workflow detail page. Verify:
 
-```yaml
-resources:
-  # ... existing resources ...
-  # Workflow CR instances
-  - workflows/wiki-lint-myproject.yaml
-```
+- The workflow appears in **your** workflow list (owner-scoped).
+- The pipeline shows the template's real nodes (e.g. `pr-fetch → AGENT → post-review`).
+- The first run happens on the schedule, or trigger it immediately
+  (**Trigger** on the detail page).
 
-### Step 4: Commit and push
+### What if no template fits?
 
-```bash
-cd k8s-config
-git checkout -b add/workflow-wiki-lint-myproject
-git add platform/harmostes/workflows/wiki-lint-myproject.yaml
-git add platform/harmostes/kustomization.yaml
-git commit -m "feat(harmostes): add wiki-lint-myproject workflow"
-git push -u origin add/workflow-wiki-lint-myproject
-# Create MR → merge → Flux applies it
-```
-
-### Step 5: Verify
-
-```bash
-# Flux should reconcile within ~1 minute
-flux reconcile kustomization platform --with-source
-
-# The workflow should appear
-kubectl get workflows.harmostes.dev -n harmostes
-```
+Templates are operator-maintained (k8s-config `workflow-templates.yaml`,
+visible in the UI under **Templates**). Add or change a template there via MR;
+instances pick it up on their next run. Templates are the reusable shapes —
+instances are cheap and always UI-created.
 
 ---
 
@@ -321,21 +277,18 @@ The `LITELLM_URL` and `LITELLM_API_KEY` env vars are injected from the
 
 ## Disabling and removing workflows
 
+Both are UI actions on the workflow detail page. There is no YAML edit —
+workflow instances are not GitOps-managed.
+
 ### Disable (pause)
 
-Edit the workflow YAML in k8s-config:
-```yaml
-spec:
-  disabled: true
-```
-
-Commit + push. Flux applies the change. The controller skips the workflow.
+**Toggle** on the detail page sets `spec.disabled: true`. The controller
+skips the workflow; nothing is deleted.
 
 ### Remove (delete)
 
-1. Delete the workflow YAML from `platform/harmostes/workflows/`
-2. Remove it from `kustomization.yaml`
-3. Commit + push → Flux prunes the CR from the cluster
+**Delete** on the detail page removes the CR (blocked while a worker is
+running). Attempts history remains queryable via the Attempts view.
 
 ### Emergency disable (all workflows)
 

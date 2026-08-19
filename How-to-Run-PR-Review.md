@@ -44,11 +44,12 @@ merge-currency token dev-workflow's `dw_merge_readiness` consumes.
 
 ## Adding another repo
 
-Edit the Workflow CR (k8s-config `platform/harmostes/workflows/
-pr-review-harmostes.yaml`) — `spec.prepare.config.repos` is a list; add the
-repo slug (`owner/repo` for GitHub, `host/owner/repo` for Forgejo hosts).
-MR → Flux reconciles. A separate Workflow CR per repo-set is fine too — the
-poll is cheap (label check via API).
+The workflow's scope (`repos`) is instance config, created with the workflow
+in the UI. To change it: **Delete** the workflow on its detail page, then
+**New Workflow** again with the extended repo list (both UI actions; the
+workflow is a thin template instance, so recreating costs nothing). A
+separate workflow per repo-set is fine too — the poll is cheap (label check
+via API).
 
 ## Standing up a new reviewer (other label, wiki context)
 
