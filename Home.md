@@ -53,7 +53,8 @@ Technical description of the machinery. No instruction — just facts.
 
 | Page | What it covers |
 |---|---|
-| [**Workflow CRD Reference**](./Workflow-CRD-Reference) | Every field of the declarative Workflow spec |
+| [**Templates and Instances**](./Templates-and-Instances) | The two CRDs: WorkflowTemplate (logic + scope schema) ↔ Workflow (thin instance) — fields and merge semantics |
+| [**Workflow CRD Reference**](./Workflow-CRD-Reference) | Every field of the Workflow spec (instance fields + declarative form) |
 | [**WorkflowTemplate CRD**](./Graph-Native-Workflows) | The graph model, nodes, edges, edge conditions |
 | [**Node Type Reference**](./Node-Type-Reference) | All node types with config schemas and examples |
 | [**Plugins**](./Plugins) | The plugin contract, writing plugins, reference plugins |

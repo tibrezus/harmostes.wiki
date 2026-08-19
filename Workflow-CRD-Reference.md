@@ -1,16 +1,26 @@
 # Workflow CRD Reference
 
-This page documents every field of the `Workflow` custom resource in its
-**declarative form** — the `prepare → agent → deploy` shape. For the
-graph-native form (`spec.graph`), see
-[Graph-Native Workflows](./Graph-Native-Workflows).
+This page documents every field of the `Workflow` custom resource.
 
-Both forms produce the same result; the declarative form is a shorthand for the
-most common graph shape.
+**The normal form is a thin template instance** — `templateRef` + `source` +
+`config` — created in the UI; the pipeline shape is inherited from a
+[WorkflowTemplate](./Templates-and-Instances). The **declarative form**
+below (embedding `prepare → agent → deploy`) exists for graph-native and
+standalone workflows; for `spec.graph`, see
+[Graph-Native Workflows](./Graph-Native-Workflows).
 
 ---
 
-## Full example
+## Instance fields
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `spec.templateRef` | string | for instances | WorkflowTemplate whose logic this workflow runs — merged at every point of use ([Templates and Instances](./Templates-and-Instances)) |
+| `spec.config` | object | no | Values for the template's declared `spec.scope` params; overlays `prepare.config` after the merge. Only declared keys are stored |
+
+---
+
+## Full example (declarative form)
 
 ```yaml
 apiVersion: harmostes.dev/v1alpha1

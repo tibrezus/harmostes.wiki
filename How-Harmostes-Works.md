@@ -40,7 +40,8 @@ spec:
 ```
 
 Nothing else. The pipeline shape lives in exactly one place — the template —
-and is resolved at every point of use:
+and is resolved at every point of use (field-level contract:
+[Templates and Instances](./Templates-and-Instances)):
 
 - **The worker** resolves `templateRef` at run start
   (`ApplyTemplateDefaults`: field-wise overlay, instance-set fields win,

@@ -118,18 +118,20 @@ Shows each workflow's gate, schedule, last run, and status. Configuration
 changes are GitOps-only (the UI can trigger and toggle, but structural changes
 are reverted by Flux).
 
-### Templates — Gate Archetype Catalog
+### Templates — the Template Registry
 
 | | |
 |---|---|
-| **Level** | Configuration |
-| **What** | WorkflowTemplate CRs discovered from the cluster — the gate archetypes available for workflow creation |
 | **URL** | `/templates` |
+| **Data** | WorkflowTemplate CRs (the single archetype registry) |
 
-Each template shows its prepare/gate/deploy plugins and description. This is
-the starting point for creating a new workflow.
-
----
+Each template shows its description, prepare/gate/deploy plugins, model and
+skill, a mini pipeline preview, and — since the scope rework — the declared
+`spec.scope` is what the creation form renders. This is where to check what
+logic a new instance will inherit before creating it. Detail pages show
+compiled pipeline graphs (via `CompileTemplate`, which delegates to
+`CompileWorkflow` — one compiler, one defaults policy) and list the
+instances using the template.
 
 ## Which views have data for deterministic workflows?
 

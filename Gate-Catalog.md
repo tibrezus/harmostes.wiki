@@ -21,6 +21,8 @@ Current templates:
 
 Adding an archetype = adding a WorkflowTemplate YAML (MR → Flux); the
 creation form picks it up automatically, including its scope fields.
+Field-level details of `spec.scope` and the merge semantics:
+[Templates and Instances](./Templates-and-Instances).
 
 ---
 

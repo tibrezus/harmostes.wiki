@@ -21,6 +21,7 @@
 
 **Reference**
 - [Workflow Catalog](./Workflow-Catalog)
+- [Templates & Instances](./Templates-and-Instances)
 - [Workflow CRD](./Workflow-CRD-Reference)
 - [Node Types](./Node-Type-Reference)
 - [Plugins](./Plugins)
