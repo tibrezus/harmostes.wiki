@@ -5,6 +5,19 @@ page covers the chart structure, values, and the GitOps deployment model.
 
 ---
 
+## CRDs — single source
+
+CRDs are applied by the `harmostes-crds` Kustomization, sourced from the
+**kernel repo** (`chart/crds/` via a Flux GitRepository, `prune: false`) —
+the same tree that ships the schema applies it. The platform kustomization
+`dependsOn` it. There is no hand-copied CRD YAML in k8s-config.
+
+> **Fresh-cluster bootstrap:** the `harmostes-crds` GitRepository +
+> Kustomization are applied by the platform kustomization, which also
+> depends on them — a one-time cycle. On a new cluster, apply
+> `platform/harmostes/gitrepository-crds.yaml` directly once
+> (`kubectl apply -f`), then let Flux own both from then on.
+
 ## Chart structure
 
 ```

@@ -26,7 +26,7 @@ Everything about workflow authoring follows from one separation:
 
 | Layer | What it holds | Where it lives | Who changes it |
 |---|---|---|---|
-| **WorkflowTemplate** | The pipeline **shape**: gate, prepare/agent/deploy plugins, skill, task template, model | k8s-config `platform/harmostes/workflow-templates.yaml` (Flux-managed) | Operators, via MR |
+| **WorkflowTemplate** | The pipeline **shape**: gate, prepare/agent/deploy plugins, skill, task template, model — **plus its declared instance-config scope** (`spec.scope`: name/kind/label/default), which the UI creation form renders and the instance `config` stores | k8s-config `platform/harmostes/workflow-templates.yaml` (Flux-managed) | Operators, via MR |
 | **Workflow (instance)** | The **scope**: which repos, which label, what schedule, whose it is | In-cluster only, created via the UI | Anyone, via `/workflows/new` |
 | **UI** | The **surface**: creation, triggering, toggling, deletion, and all observability | `harmostes-ui` (Authentik-authenticated) | Product code (kernel PRs) |
 
@@ -51,7 +51,15 @@ and is resolved at every point of use:
 
 This is the reuse story of the platform: **N workflows over M templates**,
 where adding a workflow costs seconds (a form) and improving a pipeline shape
-fixes every instance at once.
+fixes every instance at once. Templates define the logic; instances apply
+configuration on top; the creation form and stored `config` follow the
+template's own scope declaration — so templates are the single archetype
+registry (the UI reads everything from the CRs; there is no hardcoded catalog).
+
+CRDs are single-sourced too: Flux applies `chart/crds/` **from the kernel
+repo** (`harmostes-crds` GitRepository + Kustomization, `prune: false`), so
+the tree that ships the schema is the tree that applies it — the hand-copied
+CRD YAML is gone and cannot drift again.
 
 ### The creation invariant
 

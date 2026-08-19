@@ -75,11 +75,18 @@ reusable pipeline shape (gate, plugins, skill, task, model).
 
 | Field | Meaning |
 |---|---|
+| **Template** | the reusable pipeline shape (radio cards with gate/model/skill) |
 | **Name** | `{gate}-{targetSlug}` convention (e.g. `pr-review-harmostes`) |
-| **Schedule** | cron for the trigger (default `*/10 * * * *`) |
-| **Repos** | the scope the prepare plugin operates on (comma-separated) |
-| **Label** | optional: only act when this label is present (e.g. `needs-review`) |
-| **Wiki** | optional context repo some agents use for design evidence |
+| **Schedule** | cron for the trigger (default `*/30 * * * *`) |
+
+The remaining fields are the selected **template's declared scope** — each
+WorkflowTemplate carries a `spec.scope` schema (name, kind `string`/`list`,
+label, description, default) and the form renders exactly that: pr-review
+declares `label`/`repos`/`wiki` (label defaults to `needs-review`),
+fork-maintenance declares `fork`. A template and its prepare plugin own
+their configuration dialect end-to-end; adding a template with new scope
+keys is a YAML change with **no UI code involved**. Only declared keys are
+stored in `spec.config` — stray posted keys are ignored.
 
 What you create is a **thin instance**: the CR stores only `templateRef` +
 `source` + `config`. The pipeline shape (prepare/agent/gate/deploy) lives in

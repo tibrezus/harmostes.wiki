@@ -1,8 +1,26 @@
 # Gate Catalog
 
-The **Gate** is the organizing principle that determines a workflow's entire
-structure. When you pick a gate, you get a prepare plugin, a skill, a gate
-plugin, and a deploy plugin — the workflow author only provides the target.
+> **Reference** — the gate archetypes and their pipeline structure.
+
+**The registry is the WorkflowTemplate CRs** (`k8s-config/platform/harmostes/workflow-templates.yaml`,
+rendered in the UI under **Templates**). The UI reads everything from these
+CRs — creation, grouping, rendering — with no hardcoded catalog (the Go
+gateCatalog was retired after it drifted from the real templates). Each
+template declares its gate plugin, its pipeline plugins/skill/task/model,
+and its **scope schema** (`spec.scope`) — the instance-config dialect its
+prepare plugin consumes from `spec.config`.
+
+Current templates:
+
+| Template | Gate plugin | Scope (`spec.config` keys) | Shape |
+|---|---|---|---|
+| `pr-review` | `pr-review` | `label` (default `needs-review`), `repos` (list), `wiki` | `pr-fetch` → agent (pr-review skill v2) → `pr-review` gate → `post-review` |
+| `fork-maintenance` | `noop` (fork-sync validates internally) | `fork` | `fork-sync` → noop → noop (agent disabled) |
+| `wiki-lint` | `wiki-lint` | *(none declared)* | `rig-emit` → agent (wiki skill) → `wiki-lint` → `git-push` |
+| `noop` | `noop` | *(none declared)* | `rig-emit` → noop → `git-push` |
+
+Adding an archetype = adding a WorkflowTemplate YAML (MR → Flux); the
+creation form picks it up automatically, including its scope fields.
 
 ---
 
