@@ -30,6 +30,7 @@
 - [Execution Model](./Execution-Model)
 
 **Explanation**
+- [How Harmostes Works](./How-Harmostes-Works)
 - [Overview](./Overview)
 - [Architecture](./Architecture)
 - [Design Principles](./Design-Principles)

@@ -73,9 +73,11 @@ is static, harmostes receives nothing and dispatches zero workers. See
 3. **gate** (`noop`) — fork-sync validates internally
 4. **deploy** (`noop`) — fork-sync deploys internally
 
-**Conflict resolution:** When `sync-fork.sh` detects a conflict, it POSTs a
-`fork.conflict.needs-resolution` event to the conflict-resolver Deployment,
-which uses pi + the fork-maintenance skill to resolve it asynchronously.
+**Conflict resolution:** self-hosted sync (`sync.yml` in the fork repo) opens
+a needs-conflict-resolution PR; an agent (pi + the fork-maintenance skill)
+resolves it, and merging the PR restores the `ours ⊇ theirs` invariant. The
+former in-cluster conflict-resolver Deployment was retired with the engine
+scale-down.
 
 **The `fork-sync` plugin** is a wrapper that takes the fork name as an
 argument:

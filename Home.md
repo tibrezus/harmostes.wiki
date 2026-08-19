@@ -69,6 +69,7 @@ Discursive accounts that illuminate the design.
 
 | Page | What it covers |
 |---|---|
+| [**How Harmostes Works**](./How-Harmostes-Works) | **Start here** — the complete model in one page: template → instance → UI, lifecycle, invariants |
 | [**Overview**](./Overview) | What Harmostes is, core concepts in plain language, who it's for |
 | [**Architecture**](./Architecture) | Components (controller, worker, UI, Dapr), execution model, data flow |
 | [**Design Principles**](./Design-Principles) | The ten guiding principles — why harmostes works the way it does |

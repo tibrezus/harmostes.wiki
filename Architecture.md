@@ -33,14 +33,14 @@ For the step-by-step execution flow, see
   │  ┌──────▼──────┐                   │     ┌───────▼───────┐       │
   │  │  UI Server   │◀── SSE ──────────┘     │   daprd       │       │
   │  │  (always-on) │     lifecycle events    │  (sidecar)    │       │
-  │  │              │                        └───────┬───────┘       │
-  │  │ • map        │                                │               │
-  │  │ • flows      │                        ┌───────▼───────┐       │
-  │  │ • sessions   │                        │  Conflict     │       │
-  │  │ • attempts   │                        │  Resolver     │       │
-  │  │ • metrics    │                        │  (fork-maint) │       │
-  │  │ • live       │                        └───────────────┘       │
-  │  └──────────────┘                                                │
+  │  │              │                        └───────────────┘       │
+  │  │ • map        │   (creation surface: template instances,        │
+  │  │ • flows      │     owner-stamped from the session)             │
+  │  │ • sessions   │                                                 │
+  │  │ • attempts   │                                                 │
+  │  │ • metrics    │                                                 │
+  │  │ • live       │                                                 │
+  │  └──────────────┘                                                 │
   │                                                                  │
   │  ┌─────────────────────────────────────────────────────────────┐ │
   │  │                    Dapr fabric                               │ │
@@ -114,29 +114,20 @@ eight views:
 | **Attempts** | Agent execution history (Attempt CRs) |
 | **Metrics** | Token usage analytics (from SigNoz) |
 | **Live** | Real-time event stream (terminal-style SSE) |
-| **Workflows** | Configuration catalog (grouped by gate) |
-| **Templates** | Gate archetype catalog |
+| **Workflows** | Your workflows (owner-scoped) — **the creation surface**: New Workflow → template instance; also trigger, toggle, delete |
+| **Templates** | The template catalog — reusable pipeline shapes instances inherit |
 
 Authenticated via Authentik forward-auth. Each user sees only workflows
-labeled `harmostes.dev/owner=<username>`.
+labeled `harmostes.dev/owner=<username>` — and because the UI is the only
+creation surface (it stamps that label from the session), every workflow a
+user creates is visible to them by construction. See
+[How Harmostes Works](./How-Harmostes-Works).
 
 > See [Observability Views](./Observability-Views) for the full reference.
 
 ---
 
-## Conflict Resolver (`fork-conflict-resolver`)
 
-An always-on Deployment specific to fork-maintenance. When `sync-fork.sh`
-detects a conflict, it POSTs a `fork.conflict.needs-resolution` event directly
-to this service's `/events` endpoint (direct HTTP, not Dapr pub/sub). The
-resolver:
-1. Spawns `resolve-conflict.sh` detached
-2. Uses `pi` + the fork-maintenance skill to resolve the conflict
-3. Re-validates and pushes the resolution
-
-> See [Fork Maintenance](./Fork-Maintenance) for the full model.
-
----
 
 ## Dapr fabric
 

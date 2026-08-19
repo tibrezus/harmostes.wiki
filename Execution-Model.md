@@ -184,19 +184,15 @@ Every run produces:
 
 ---
 
-## Fork-maintenance specific model
+## Fork-maintenance today
 
-Fork-maintenance is deterministic-only. The `fork-sync` plugin does everything
-in the **prepare** phase:
+Fork maintenance is **deterministic-only** and runs mostly *outside* the
+platform now: forgejo sync is self-hosted (`sync.yml` in the fork repo —
+merge, validate, push on a nightly cron; conflicts open a
+needs-conflict-resolution PR). The in-cluster engine remains for manual and
+legacy defs and exits with a self-hosted pointer when a def has moved.
 
-1. Clones the fork repo
-2. Merges the upstream release branch
-3. Validates (build, divergence tracking, patch signatures)
-4. Pushes, opens a PR, auto-merges
-5. If conflict detected → POSTs to the conflict-resolver (separate Deployment)
-
-The agent and gate are `noop`. There are no sessions, no attempts, no token
-metrics — because no LLM is invoked. Conflict resolution happens asynchronously
-in a separate pi-powered Deployment.
+When a `fork-maintenance` workflow *does* run, it is prepare-heavy and
+agent/gate `noop`: no sessions, no token metrics — no LLM is invoked.
 
 > See [Fork Maintenance](./Fork-Maintenance) for the full model.
