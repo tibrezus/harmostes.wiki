@@ -21,6 +21,7 @@ cluster. Today the catalog is deliberately small.
 | Workflow | Template | Fires | Purpose |
 |---|---|---|---|
 | `pr-review-harmostes` | pr-review | schedule */10 (label poll) | standing agent reviewer for `tibrezus/harmostes` ([how-to](./How-to-Run-PR-Review), [explanation](./PR-Review-Workflow)) |
+| `fork-maintenance-forgejo` | fork-maintenance | schedule daily 04:00 (manual trigger too) | **presence/pointer instance**: run is green and its node summary states where the real sync lives — `rezuscloud/forgejo` `.github/workflows/sync.yml` (self-hosted transport; see [Fork Registry](./Fork-Registry)) |
 
 ## WorkflowTemplates (cluster)
 

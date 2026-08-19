@@ -24,6 +24,12 @@ the invariant is `ours ⊇ theirs`; the release rule derives identity from
 Delta shape: additive trees (`staging/`, `cmd/fj/`, `charts/forgejo.rezuscloud/`,
 `distributions/`, `docs/arch/`) + two upstream-touched files (`go.mod`, `go.sum`).
 
+**In-cluster presence:** the `fork-maintenance-forgejo` Workflow (thin
+`fork-maintenance` template instance, daily 04:00) makes this fork visible in
+the harmostes UI. Its runs are pointer no-ops — the engine guard detects the
+mapping-table def and exits green with the self-hosted message; the real sync
+never runs in-cluster.
+
 ## dapr — engine transport
 
 | | |
