@@ -124,3 +124,16 @@ triggering a run. Secrets are synced from BSM via ExternalSecret CRs.
   Authentik SSO) — this is the only place raw content is visible.
 - Per-user tokens are isolated by the owner label — a user cannot read
   another user's token secret.
+
+## Forgejo hosts (git.rezus.cloud) — PAT required
+
+Forgejo rejects basic-auth **passwords** for both the API (the `token`
+scheme is mandatory) and git-over-HTTPS (removed upstream —
+forgejo#2809). Machine access therefore uses a PAT, stored in BSM as
+`HARMOSTES_FORGEJO_TOKEN`, synced by the `harmostes-forgejo-token`
+ExternalSecret, and injected into the worker as `HARMOSTES_FORGEJO_TOKEN`
+(API `token`-scheme headers; clone URLs as `https://<user>:<token>@…`).
+The older `harmostes-rzc-token` username/password pair remains for
+transitional fallback only. Gitea allows duplicate label *definitions* on
+create — always check-by-name before creating labels via the API (the
+dev-workflow helpers do; raw curls must too).
