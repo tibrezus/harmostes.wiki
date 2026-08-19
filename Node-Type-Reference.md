@@ -1,5 +1,7 @@
 # Node Type Reference
 
+> **Reference** — every node type with config schemas.
+
 This page documents every node type available in graph-native workflows
 (`spec.graph.nodes[].type`). For the graph model and edge conditions, see
 [Graph-Native Workflows](./Graph-Native-Workflows).

@@ -1,5 +1,7 @@
 # Observability
 
+> **How-to** — set up traces, metrics, logs, SigNoz integration.
+
 Harmostes is fully observable through OpenTelemetry (OTLP). Traces, metrics, and
 structured logs flow from the controller, worker, and UI into a single
 observability backend (SigNoz in production).

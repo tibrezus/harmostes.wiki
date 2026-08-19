@@ -1,5 +1,7 @@
 # Plugins
 
+> **Reference** — the plugin contract and the reference plugins.
+
 A plugin is the unit of deterministic logic in a workflow. Plugins do the
 repeatable, non-interpretive work: generate artifacts, validate output, publish
 results. The agent step is **not** a plugin — it is the framework's core.

@@ -1,5 +1,7 @@
 # Graph-Native Workflows
 
+> **Reference** — the graph model — nodes, edges, conditions.
+
 The declarative `prepare → agent → deploy` form (see
 [Workflow CRD Reference](./Workflow-CRD-Reference)) is a shorthand for the most
 common graph shape. When you need custom topology — branches, parallel paths,

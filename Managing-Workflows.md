@@ -1,5 +1,7 @@
 # Managing Workflows
 
+> **How-to** — create, trigger, monitor, disable, and remove workflows.
+
 This is the **operator's guide** to creating, deploying, triggering, monitoring,
 and removing harmostes workflows. It covers the full lifecycle from "I want to
 lint a repo's docs" to "the workflow is running and I can see its status."

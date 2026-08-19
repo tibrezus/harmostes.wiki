@@ -1,5 +1,7 @@
 # Overview
 
+> **Explanation** — what harmostes is and for whom.
+
 > ἁρμοστής — *one who fits things together.*
 
 Harmostes is a **Kubernetes-native orchestration platform** for workflows that

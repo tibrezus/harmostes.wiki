@@ -1,5 +1,7 @@
 # Webhook Triggers
 
+> **How-to** — event-driven triggers without the poll delay.
+
 By default, workflows run on a poll interval (every 5 minutes). Webhook triggers
 eliminate this delay — git hosts push events to Harmostes immediately when code
 changes.

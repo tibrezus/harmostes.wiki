@@ -1,5 +1,7 @@
 # Observability Views
 
+> **Reference** — the UI views and what each shows.
+
 The harmostes UI provides 8 views, each with a distinct scope. This page
 explains what each view shows, when it has data, and how they relate.
 

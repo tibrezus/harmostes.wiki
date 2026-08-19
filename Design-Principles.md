@@ -1,5 +1,7 @@
 # Design Principles
 
+> **Explanation** — the guiding principles — why harmostes works the way it does.
+
 The decisions that shape Harmostes. Each principle is an ADR-backed rule, not
 a preference.
 

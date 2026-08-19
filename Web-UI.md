@@ -1,5 +1,7 @@
 # Web UI & Multi-Tenancy
 
+> **How-to** — use the web interface and multi-tenancy.
+
 Harmostes includes a self-service web interface for workflow management. It is a
 Go HTTP server (`harmostes-ui`) authenticated via Authentik forward-auth, with
 per-user workflow isolation.

@@ -1,5 +1,7 @@
 # Deployment
 
+> **How-to** — deploy harmostes: chart values, Flux, atomic releases.
+
 Harmostes is deployed as a single Helm chart, consumed via GitOps (Flux). This
 page covers the chart structure, values, and the GitOps deployment model.
 

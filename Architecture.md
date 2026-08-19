@@ -1,5 +1,7 @@
 # Architecture
 
+> **Explanation** — the runtime components and how they interact.
+
 The runtime components of Harmostes, how they interact, and the execution
 model from trigger to deployment.
 

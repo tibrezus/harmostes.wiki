@@ -1,5 +1,7 @@
 # Getting Started
 
+> **Tutorial** — from zero to a running workflow, hands-on.
+
 This guide walks through installing Harmostes on a Kubernetes cluster and
 creating your first workflow.
 

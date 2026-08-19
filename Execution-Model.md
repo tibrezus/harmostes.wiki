@@ -1,5 +1,7 @@
 # Execution Model
 
+> **Reference** — how a workflow runs end-to-end, step by step.
+
 How a workflow runs end-to-end: from trigger to deployment, through the
 worker pool, with full observability.
 

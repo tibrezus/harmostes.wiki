@@ -1,5 +1,7 @@
 # Workflow CRD Reference
 
+> **Reference** — every field of the Workflow spec.
+
 This page documents every field of the `Workflow` custom resource.
 
 **The normal form is a thin template instance** — `templateRef` + `source` +

@@ -1,5 +1,7 @@
 # Event-Driven Worker Pool
 
+> **Explanation** — why pub/sub replaced Job-per-run.
+
 ## Overview
 
 harmostes uses an **event-driven worker pool** for workflow execution, replacing the legacy `batchv1.Job`-per-run model. The controller publishes trigger events to a Dapr pub/sub topic; a long-running worker pool subscribes and processes them. This eliminates pod bloat from accumulated completed/failed Jobs.
