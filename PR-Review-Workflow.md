@@ -11,25 +11,48 @@ Harmostes splits accordingly:
 
 - **Deterministic proof first.** CI (lint, unit, integration) and the
   architecture graph answer what can be answered mechanically. The reviewer
-  does not re-run what CI already proved.
-- **Agent judgment second, bounded.** The `pr-review` template runs an agent
-  session over the diff with two adversarial roles — the *Architect* (structural
-  fit) and the *Adversary* (behavioral soundness) — and a *Judge* adjudicating.
-  Each pillar the diff doesn't exercise is marked N/A: coverage stays visible
-  without bloating every review.
-- **The envelope is the contract.** The review lands as a structured NodeResult
-  envelope (verdicts per pillar, citations to code), posted to the PR. It is
-  advisory to humans, authoritative to nothing — same rule as every other node.
+  does not re-run what CI already proved — but it *re-verifies* CI status and
+  independently builds/tests the delta (phase 0), because nondeterminism and
+  drift are things CI cannot see about itself.
+- **Agent judgment second, bounded.** The `pr-review` skill runs two
+  adversarial stances — the *Architect* (Coupling, Design Intent, Interface
+  Stability) and the *Adversary* (Correctness, Security, Performance,
+  Observability, Test Quality) — and a *Judge* adjudicates with a severity
+  ladder (CRITICAL/MAJOR/MINOR/NIT). Every pillar appears in the output:
+  either a finding **with cited evidence** or `N/A — (reason)`. Coverage is
+  auditable without investigating everything everywhere.
+- **The contract is the trust boundary.** The agent writes a structured
+  envelope; the gate — deterministic code — enforces it: decision in
+  {APPROVE, REQUEST_CHANGES, COMMENT}, `reviewed_sha` equal to the PR head,
+  and the body ending in the exact verdict trailer
+  `<!-- pr-review: DECISION @ sha -->`. A malformed, stale, or hallucinated
+  review never reaches the PR. The trailer is what downstream tooling
+  (dev-workflow's merge-readiness) consumes as merge currency.
 
-## Why not a hook
+## Why a label, not a hook
 
-Labels drive it (`needs-review` by default): adding the label is the explicit
-request; removing it withdraws. That keeps the agent out of the hot path of
-every push and makes each run's cost visible and intentional.
+Adding `needs-review` is the explicit request; the workflow removes it after
+posting. The agent stays out of the hot path of every push, each run's cost
+is intentional and visible, and withdrawal is trivial. The poll itself is a
+cheap API label check every 10 minutes — no compute per push.
 
-## Where the bodies are buried
+## Context economics
 
-The pillar method and adversarial protocol live in the `pr-review` skill
-(`.agents/skills/pr-review`); the fetch/post plugins in the
-`harmostes-pr-review` ConfigMap (k8s-config). The wiki page you are reading
-explains the design; the [how-to](./How-to-Run-PR-Review) runs it.
+The reviewer's advantage over the author is *not* holding the codebase in
+head — it's answering sharp questions about a **delta** from minimal
+context: the diff, the component graph (RIG) and C4 model when present, wiki
+design pages, and targeted tool runs. The workflow assembles exactly that
+(`pr-context.json` + checked-out repo + optional wiki) and the skill's Do-NOT
+list forbids reading the whole repo.
+
+## Where things live
+
+| Piece | Home |
+|---|---|
+| methodology (pillars, adversaries, judge) | `pr-review` skill — tibrezus/agents |
+| runtime task text | ConfigMap `harmostes-tasks/pr-review.txt` — k8s-config |
+| plugins (fetch / gate / post) | ConfigMap `harmostes-pr-review` — k8s-config |
+| Workflow CR | `platform/harmostes/workflows/pr-review-harmostes.yaml` |
+| manual ingress | `dev-workflow review` (CI job) — same pillars |
+
+Operate it: [How-to Run PR Review](./How-to-Run-PR-Review).
