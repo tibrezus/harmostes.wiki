@@ -16,33 +16,27 @@ cluster. Today the catalog is deliberately small.
 | `release.yml` | `rezuscloud/forgejo` | `v*-rezus.N` tags (deliberate) | stable artifacts: multi-arch images, chart, CLI |
 | `ci.yml` | `rezuscloud/forgejo` | PRs + dispatch | fj integration suite vs vanilla upstream container |
 
+## Workflow CRs (cluster)
+
+| Workflow | Template | Fires | Purpose |
+|---|---|---|---|
+| `pr-review-harmostes` | pr-review | schedule */10 (label poll) | standing agent reviewer for `tibrezus/harmostes` ([how-to](./How-to-Run-PR-Review), [explanation](./PR-Review-Workflow)) |
+
 ## WorkflowTemplates (cluster)
 
 | Template | Gate | Semantics |
 |---|---|---|
 | `wiki-lint` | wiki-lint | documentation quality gates on a wiki repo |
-| `pr-review` | pr-review | fetch labeled PR → agent review → post ([how-to](./How-to-Run-PR-Review), [explanation](./PR-Review-Workflow)) |
+| `pr-review` | pr-review | fetch labeled PR → agent review → gate (output contract) → post |
 | `fork-maintenance` | fork-maintenance | engine sync for legacy-shape defs ([registry](./Fork-Registry)) |
 | `noop` | noop | explicit no-op (smoke tests, control experiments) |
 
-No Workflow CR instances are currently deployed. Application deploys
-(forgejo prod, platform-website, rezuscloud, rhesadox, signoz chart) are owned
-by **Flux HelmReleases + image automation** in k8s-config — harmostes exited
-that loop when fork-maintenance simplified (see
-[Fork-Maintenance](./Fork-Maintenance)).
+Application deploys (forgejo prod, platform-website, rezuscloud, rhesadox,
+signoz chart) are owned by **Flux HelmReleases + image automation** in
+k8s-config — harmostes exited that loop when fork-maintenance simplified
+(see [Fork-Maintenance](./Fork-Maintenance)).
 
-## Instantiating from a template
-
-```bash
-kubectl apply -f - <<YAML
-apiVersion: harmostes.dev/v1alpha1
-kind: Workflow
-metadata: { name: pr-review-harmostes, namespace: harmostes }
-spec:
-  templateRef: { name: pr-review }
-  source: { kind: schedule, schedule: "*/10 * * * *" }
-  config: { label: needs-review, repos: ["tibrezus/harmostes"] }
-YAML
-```
-
-Full field reference: [Workflow CRD Reference](./Workflow-CRD-Reference).
+Adding a Workflow CR is a k8s-config MR (GitOps YAML is the source of truth;
+the UI is read-only since the attempt-centric rework). For pr-review, copy
+`pr-review-harmostes.yaml` and adjust `spec.prepare.config` (label, repos,
+wiki). Full field reference: [Workflow CRD Reference](./Workflow-CRD-Reference).

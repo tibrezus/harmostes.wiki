@@ -44,7 +44,7 @@ Task-oriented recipes for specific goals.
 | [**Backport a Fix**](./How-to-Backport-a-Fix) | Carry an upstream fix onto the release row |
 | [**Add a Fork Line**](./How-to-Add-a-Fork-Line) | New fork or next major — a row operation |
 | [**Resolve a Sync Conflict**](./How-to-Resolve-a-Sync-Conflict) | Handle the needs-conflict-resolution PR |
-| [**Run PR Review**](./How-to-Run-PR-Review) | Get the agent gate to review a PR |
+| [**Run PR Review**](./How-to-Run-PR-Review) | Label a PR for the agent reviewer; read the verdict envelope |
 | [**Update Documentation**](./How-to-Update-Documentation) | Edit this wiki; Diátaxis rules; per-workflow doc sets |
 
 ## Reference — look it up
