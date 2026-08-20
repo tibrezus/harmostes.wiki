@@ -26,6 +26,27 @@ Field-level details of `spec.scope` and the merge semantics:
 
 ---
 
+## Review-Ready Gate (native)
+
+Not a plugin — a native Go gate (`internal/review`) evaluated by the worker
+before any node runs. Declared on the WorkflowTemplate:
+
+```yaml
+reviewReady:
+  label: needs-review   # the single review-request label
+  horizon: 6h           # how long an armed gate waits on pending CI
+```
+
+| Outcome | Condition | State after |
+|---|---|---|
+| proceed | label ∧ merge-rule contexts green at head | envelope; armed state consumed |
+| waiting | CI pending or red | stays armed; poll re-evaluates |
+| standdown | label removed / PR closed / horizon | disarmed |
+
+Merge rules (branch-protection required contexts) are the single definition
+of CI green. See [PR-Review-Workflow](PR-Review-Workflow.md) and
+[ADR-0006](ADR-0006-Event-Armed-Review-Ready-Gate.md).
+
 ## The four gates
 
 | Gate | Label | Category | Prepare | Gate | Deploy | Agent? |

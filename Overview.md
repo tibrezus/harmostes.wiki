@@ -160,9 +160,9 @@ gates — see [Gate Catalog](./Gate-Catalog).
 | Install Harmostes and create your first workflow | [Getting Started](./Getting-Started) |
 | See the full Workflow CRD field reference | [Workflow CRD Reference](./Workflow-CRD-Reference) |
 | Understand the gate-centric model | [Gate Catalog](./Gate-Catalog) |
-| Understand how a workflow runs end-to-end | [Execution Model](./Execution-Model) |
+| Understand how a workflow runs end-to-end | [Execution Model](./Graph-Native-Workflows) |
 | Understand fork maintenance | [Fork Maintenance](./Fork-Maintenance) |
-| Understand the UI views | [Observability Views](./Observability-Views) |
+| Understand the UI views | [Observability Views](./Observability) |
 | Write a graph-native workflow | [Graph-Native Workflows](./Graph-Native-Workflows) |
 | Understand every node type | [Node Type Reference](./Node-Type-Reference) |
 | Write or use a plugin | [Plugins](./Plugins) |

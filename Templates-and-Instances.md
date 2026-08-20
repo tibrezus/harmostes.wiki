@@ -191,3 +191,12 @@ reaches the agent.
 - [Workflow CRD Reference](./Workflow-CRD-Reference) — full declarative spec
 - [Gate Catalog](./Gate-Catalog) — the deployed templates and their scopes
 - [Deployment](./Deployment) — CRD single-source + bootstrap note
+
+
+## Review-Ready on templates
+
+A template may declare the Review-Ready Gate (`reviewReady: {label, horizon}`);
+instances inherit it via `ApplyTemplateDefaults`. The gate is part of the
+template's pipeline shape — every pr-review instance gets the same trigger
+contract. Instances supply `spec.config.repos` (the scope allowlist); a
+template cannot (spec.config is instance-owned).

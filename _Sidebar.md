@@ -27,8 +27,6 @@
 - [Plugins](./Plugins)
 - [Gate Catalog](./Gate-Catalog)
 - [Fork Registry](./Fork-Registry)
-- [Observability Views](./Observability-Views)
-- [Execution Model](./Execution-Model)
 
 **Explanation**
 - [How Harmostes Works](./How-Harmostes-Works)

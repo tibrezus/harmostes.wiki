@@ -122,7 +122,7 @@ execs a one-shot worker process. The worker:
    (the canonical orchestration history — [ADR-0005](./ADR-0005-canonical-orchestration-history)).
 
 Execution properties: single-flight per pod, at-least-once delivery via
-Redis Streams, zero Job bloat. Deep dive: [Execution Model](./Execution-Model).
+Redis Streams, zero Job bloat. Deep dive: [Execution Model](./Graph-Native-Workflows).
 
 ### 4. Observation (UI, always)
 
@@ -138,7 +138,7 @@ Everything the run produced is queryable **in the UI**:
 Observability is not a bolt-on: attempts are the source of truth the UI
 reads, sessions are recorded by the worker during the run, and traces/logs/
 metrics flow through OTel into SigNoz. See
-[Observability Views](./Observability-Views).
+[Observability Views](./Observability).
 
 ---
 
@@ -157,7 +157,7 @@ metrics flow through OTel into SigNoz. See
 
 - **Operate**: [Managing Workflows](./Managing-Workflows) — the step-by-step
 - **Understand the machinery**: [Architecture](./Architecture) ·
-  [Execution Model](./Execution-Model)
+  [Execution Model](./Graph-Native-Workflows)
 - **Why it looks like this**: [Design Principles](./Design-Principles) ·
   [ADRs](./Home#adrs-architecture-decisions)
 - **Fields**: [Workflow CRD Reference](./Workflow-CRD-Reference) ·

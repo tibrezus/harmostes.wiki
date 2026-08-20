@@ -135,7 +135,7 @@ Every workflow run produces:
 All telemetry flows to SigNoz via OTLP. The UI provides real-time visibility
 without a separate observability stack.
 
-> See [Observability](./Observability) and [Observability Views](./Observability-Views).
+> See [Observability](./Observability) and [Observability Views](./Observability).
 
 **Consequence:** There is no "add observability later" step — it ships with
 every workflow.

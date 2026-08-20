@@ -10,7 +10,7 @@ This page documents the current plugin contract and the reference plugins shippe
 with Harmostes.
 
 > The original phase-based contract is preserved on
-> [Plugin Interface (legacy)](./Plugin-Interface--legacy). The invocation
+> [Plugin Interface (legacy)](./Plugins). The invocation
 > contract there (env vars, exit codes, stdout JSON) remains accurate; this page
 > reframes it in the current architecture.
 
@@ -260,5 +260,5 @@ prepare:
 
 - [Workflow CRD Reference](./Workflow-CRD-Reference) — how to reference plugins
 - [Node Type Reference](./Node-Type-Reference) — the `plugin` and `gate` node types
-- [Plugin Interface (legacy)](./Plugin-Interface--legacy) — original phase-based contract
+- [Plugin Interface (legacy)](./Plugins) — original phase-based contract
 - [Getting Started](./Getting-Started) — creating your first workflow

@@ -10,7 +10,7 @@ For the *why* behind these structural decisions, see
 [ADRs](./Home#adrs-architecture-decisions).
 
 For the step-by-step execution flow, see
-[Execution Model](./Execution-Model).
+[Execution Model](./Graph-Native-Workflows).
 
 ---
 
@@ -125,7 +125,7 @@ creation surface (it stamps that label from the session), every workflow a
 user creates is visible to them by construction. See
 [How Harmostes Works](./How-Harmostes-Works).
 
-> See [Observability Views](./Observability-Views) for the full reference.
+> See [Observability Views](./Observability) for the full reference.
 
 ---
 
@@ -165,7 +165,7 @@ state by the worker and read by the UI.
                       record Attempt
 ```
 
-For the detailed execution flow, see [Execution Model](./Execution-Model).
+For the detailed execution flow, see [Execution Model](./Graph-Native-Workflows).
 
 ---
 
@@ -189,7 +189,7 @@ examples/               # example Workflow CRs
 
 ## See also
 
-- [Execution Model](./Execution-Model) — detailed trigger-to-deployment flow
+- [Execution Model](./Graph-Native-Workflows) — detailed trigger-to-deployment flow
 - [Design Principles](./Design-Principles) — the ten guiding principles
 - [Overview](./Overview) — what Harmostes is, in plain language
 - [ADRs](./Home#adrs-architecture-decisions) — architectural decisions

@@ -1,58 +1,67 @@
-# PR Review — the agent gate
+# PR Review — event-armed adversarial review
 
-> **Explanation** — why PR review is an agent behind gates, not a bot comment.
+> **Explanation** — how a PR becomes reviewed: native events arm a deterministic gate; an agent judges; a verdict lands at the exact reviewed SHA.
 
-## The idea
+*Diátaxis: this page is the explanation; [How-to-Run-PR-Review](How-to-Run-PR-Review.md) is the procedure; [ADR-0006](ADR-0006-Event-Armed-Review-Ready-Gate.md) records the decision.*
 
-Peer review checks two things: *does this change belong here* (architecture,
-coupling, intent) and *is this change sound* (correctness, security,
-performance, tests). The first is judgment; the second is mostly provable.
-Harmostes splits accordingly:
+## The contract in one paragraph
 
-- **Deterministic proof first.** CI (lint, unit, integration) and the
-  architecture graph answer what can be answered mechanically. The reviewer
-  does not re-run what CI already proved — but it *re-verifies* CI status and
-  independently builds/tests the delta (phase 0), because nondeterminism and
-  drift are things CI cannot see about itself.
-- **Agent judgment second, bounded.** The `pr-review` skill runs two
-  adversarial stances — the *Architect* (Coupling, Design Intent, Interface
-  Stability) and the *Adversary* (Correctness, Security, Performance,
-  Observability, Test Quality) — and a *Judge* adjudicates with a severity
-  ladder (CRITICAL/MAJOR/MINOR/NIT). Every pillar appears in the output:
-  either a finding **with cited evidence** or `N/A — (reason)`. Coverage is
-  auditable without investigating everything everywhere.
-- **The contract is the trust boundary.** The agent writes a structured
-  envelope; the gate — deterministic code — enforces it: decision in
-  {APPROVE, REQUEST_CHANGES, COMMENT}, `reviewed_sha` equal to the PR head,
-  and the body ending in the exact verdict trailer
-  `<!-- pr-review: DECISION @ sha -->`. A malformed, stale, or hallucinated
-  review never reaches the PR. The trailer is what downstream tooling
-  (dev-workflow's merge-readiness) consumes as merge currency.
+A git host sends the consolidated `pull_request` event (label/sync/close
+actions) to the workflow's webhook endpoint. The **Review-Ready Gate** —
+native Go in the worker — decides: the trigger label must be present AND
+every merge-rule required context green at the head SHA. On proceed it emits
+the **Trigger Envelope**; Workspace Provisioning builds the knowns (clone at
+head, PR context, tools, wiki/RIG); the agent investigates only the unknowns
+(architecture fit, security, correctness); the verdict posts as an issue
+comment carrying the trailer `<!-- pr-review: DECISION @ sha -->` and
+consumes the label.
 
-## Why a label, not a hook
+## The pipeline
 
-Adding `needs-review` is the explicit request; the workflow removes it after
-posting. The agent stays out of the hot path of every push, each run's cost
-is intentional and visible, and withdrawal is trivial. The poll itself is a
-cheap API label check every 10 minutes — no compute per push.
+```
+webhook (pull_request: labeled/unlabeled/synchronize/closed)
+  └─ controller: annotate (dumb: verify → parse → annotate; no logic)
+      └─ Review-Ready Gate (native Go, in the worker before anything runs)
+           label present?  merge-rule contexts green at head?
+           proceed → Trigger Envelope | waiting (stays armed) | standdown
+      └─ workspace plugin (deterministic provisioning, no decision logic)
+           clone @ reviewed SHA · PR context · diff · tools · wiki+RIG
+      └─ agent (glm via LiteLLM; pr-review skill; 2 stances × 8 pillars)
+      └─ post-review (verdict comment + best-effort review event; label
+           consumed ONLY by a verdict posted at the exact reviewed SHA)
+```
 
-## Context economics
+## Gate semantics (each rule is tested)
 
-The reviewer's advantage over the author is *not* holding the codebase in
-head — it's answering sharp questions about a **delta** from minimal
-context: the diff, the component graph (RIG) and C4 model when present, wiki
-design pages, and targeted tool runs. The workflow assembles exactly that
-(`pr-context.json` + checked-out repo + optional wiki) and the skill's Do-NOT
-list forbids reading the whole repo.
-
-## Where things live
-
-| Piece | Home |
+| Situation | Outcome |
 |---|---|
-| methodology (pillars, adversaries, judge) | `pr-review` skill — tibrezus/agents |
-| runtime task text | ConfigMap `harmostes-tasks/pr-review.txt` — k8s-config |
-| plugins (fetch / gate / post) | ConfigMap `harmostes-pr-review` — k8s-config |
-| Workflow instance | created in the harmostes UI (`/workflows/new` → `pr-review` template); thin CR in-cluster |
-| manual ingress | `dev-workflow review` (CI job) — same pillars |
+| Label present, all required contexts green | **proceed** — envelope, review runs |
+| CI pending | **waiting** — stays armed; the poll re-evaluates (~5 min) |
+| CI red | **waiting, silent** — a red-CI verdict is noise; the next push re-arms |
+| Head moved (push after label) | re-arm at the new SHA; horizon clock resets |
+| Label removed / PR closed | **standdown** — disarm |
+| CI pending > horizon (default 6h) | **standdown** — re-label to re-arm |
 
-Operate it: [How-to Run PR Review](./How-to-Run-PR-Review).
+**Merge rules are the single definition of "CI green."** The gate reads the
+repository's branch protection (GitHub `required_status_checks.contexts`,
+Forgejo `status_check_contexts`) — review readiness and merge readiness read
+the same contract. A repo with no protection proceeds on label alone.
+
+The gate never triggers CI. Repo-local dispatch labels (e.g. rhesadox's
+`full-pipeline`) are invisible to the platform.
+
+## Why the verdict is a comment (not a review event)
+
+On Forgejo, a review event by the PR author never renders in the conversation
+(non-official COMMENT) and its body is absent from the issues/comments API
+(which `dw_wait_review` polls). On GitHub the author review event is rejected
+outright. A plain issue comment always renders, always carries the trailer
+(the merge currency), and is always pollable. The review event is best-effort
+UI sugar.
+
+## Related
+
+- [How-to-Run-PR-Review](How-to-Run-PR-Review.md) — the two-step procedure
+- [Webhook-Triggers](Webhook-Triggers.md) — the event plumbing
+- [Gate-Catalog](Gate-Catalog.md) — the Review-Ready Gate entry
+- [Templates-and-Instances](Templates-and-Instances.md) — `reviewReady` on the template

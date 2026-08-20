@@ -59,8 +59,8 @@ Technical description of the machinery. No instruction — just facts.
 | [**Node Type Reference**](./Node-Type-Reference) | All node types with config schemas and examples |
 | [**Plugins**](./Plugins) | The plugin contract, writing plugins, reference plugins |
 | [**Gate Catalog**](./Gate-Catalog) | The four gates (wiki-lint, pr-review, fork-maintenance, noop) and their structure |
-| [**Observability Views**](./Observability-Views) | The eight UI views — Map, Flows, Sessions, Attempts, Metrics, Live, Workflows, Templates |
-| [**Execution Model**](./Execution-Model) | How a workflow runs end-to-end: trigger → controller → pub/sub → worker → pipeline |
+| [**Observability Views**](./Observability) | The eight UI views — Map, Flows, Sessions, Attempts, Metrics, Live, Workflows, Templates |
+| [**Execution Model**](./Graph-Native-Workflows) | How a workflow runs end-to-end: trigger → controller → pub/sub → worker → pipeline |
 | [**Fork Registry**](./Fork-Registry) | Every fork's mapping table, transport, validation, images |
 | [**Workflow Catalog**](./Workflow-Catalog) | Every workflow that exists, where it lives, how it fires |
 
@@ -88,7 +88,7 @@ Each workflow is documented across all applicable Diátaxis quadrants:
 | fork-maintenance (engine: dapr, signoz, llama-cpp) | — | [Add a line](./How-to-Add-a-Fork-Line) · [Backport](./How-to-Backport-a-Fix) | [Fork Registry](./Fork-Registry) | [The model](./Fork-Maintenance) |
 | pr-review | — | [Run PR Review](./How-to-Run-PR-Review) | [Gate Catalog](./Gate-Catalog) | [PR Review design](./PR-Review-Workflow) |
 | wiki-lint | — | [Update docs](./How-to-Update-Documentation) | [Gate Catalog](./Gate-Catalog) | — |
-| all workflows | [Getting Started](./Getting-Started) | [Managing Workflows](./Managing-Workflows) | [Workflow Catalog](./Workflow-Catalog) · [CRD](./Workflow-CRD-Reference) | [Execution Model](./Execution-Model) |
+| all workflows | [Getting Started](./Getting-Started) | [Managing Workflows](./Managing-Workflows) | [Workflow Catalog](./Workflow-Catalog) · [CRD](./Workflow-CRD-Reference) | [Execution Model](./Graph-Native-Workflows) |
 
 ## ADRs — architecture decisions
 
@@ -106,9 +106,9 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 Kept for design history. Each is labelled with its status and which ADR
 supersedes it.
 
-- [Legacy Architecture — Phase Loop](./Legacy-Architecture--Phase-Loop) — superseded by ADR-0001
-- [Plugin Interface (legacy)](./Plugin-Interface--legacy) — superseded as a result shape by ADR-0004
-- [Design Note — Event-Driven Triggers](./Design-Note--Event-Driven-Triggers) — implemented in v0.15.0
+- [Legacy Architecture — Phase Loop](./How-Harmostes-Works) — superseded by ADR-0001
+- [Plugin Interface (legacy)](./Plugins) — superseded as a result shape by ADR-0004
+- [Design Note — Event-Driven Triggers](./Webhook-Triggers) — implemented in v0.15.0
 
 ## External resources
 
