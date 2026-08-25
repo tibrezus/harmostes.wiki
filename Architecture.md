@@ -12,12 +12,10 @@ graph TB
     Harmostes.GithubComTibrezusHarmostesCmdHarmostesAgent@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-agent" }
     Harmostes.GithubComTibrezusHarmostesCmdHarmostesController@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-controller" }
     Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-ui" }
-    Harmostes.GithubComTibrezusHarmostesInternalUiTemplPages@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ui/templ/pages" }
     Harmostes.GithubComTibrezusHarmostesInternalController@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/controller" }
     Harmostes.GithubComTibrezusHarmostesInternalWebhook@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/webhook" }
     Harmostes.GithubComTibrezusHarmostesInternalK8s@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/k8s" }
     Harmostes.GithubComTibrezusHarmostesInternalUi@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ui" }
-    Harmostes.GithubComTibrezusHarmostesInternalUiTemplComponents@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ui/templ/components" }
     Harmostes.GithubComTibrezusHarmostesInternalAttempt@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/attempt" }
     Harmostes.GithubComTibrezusHarmostesInternalGraph@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/graph" }
     Harmostes.GithubComTibrezusHarmostesInternalRbac@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/rbac" }
@@ -93,7 +91,6 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesInternalUiTemplPages -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalUiTemplComponents
 ```
 
 ## Source Files
@@ -208,14 +205,6 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_workflow_graph_go["`workflow_graph.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_workflows_go["`workflows.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_ui_templ_components["`github.com/tibrezus/harmostes/internal/ui/templ/components (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_templ_components_layout_templ_go["`layout_templ.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_templ_components_workflow_card_templ_go["`workflow_card_templ.go`"]
-  end
-  subgraph comp_github_com_tibrezus_harmostes_internal_ui_templ_pages["`github.com/tibrezus/harmostes/internal/ui/templ/pages (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_templ_pages_workflow_detail_templ_go["`workflow_detail_templ.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_templ_pages_workflows_templ_go["`workflows_templ.go`"]
-  end
   subgraph comp_github_com_tibrezus_harmostes_internal_webhook["`github.com/tibrezus/harmostes/internal/webhook (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_webhook_webhook_go["`webhook.go`"]
   end
@@ -253,7 +242,6 @@ graph TB
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
-  comp_github_com_tibrezus_harmostes_internal_ui_templ_pages -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ui_templ_components
   comp_github_com_tibrezus_harmostes_internal_webhook -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
@@ -498,26 +486,6 @@ graph TB
   end
 ```
 
-### components
-
-```mermaid
-graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalUiTemplComponents["`github.com/tibrezus/harmostes/internal/ui/templ/components`"]
-    HarmostesGithubComTibrezusHarmostesInternalUiTemplComponents.LayoutTempl@{ shape: rectangle, label: "layout_templ.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUiTemplComponents.WorkflowCardTempl@{ shape: rectangle, label: "workflow_card_templ.go" }
-  end
-```
-
-### pages
-
-```mermaid
-graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalUiTemplPages["`github.com/tibrezus/harmostes/internal/ui/templ/pages`"]
-    HarmostesGithubComTibrezusHarmostesInternalUiTemplPages.WorkflowDetailTempl@{ shape: rectangle, label: "workflow_detail_templ.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUiTemplPages.WorkflowsTempl@{ shape: rectangle, label: "workflows_templ.go" }
-  end
-```
-
 ### webhook
 
 ```mermaid
@@ -557,7 +525,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 24 components, 61 edges, 4 entrypoints, 17 test definitions.
+// 22 components, 60 edges, 4 entrypoints, 17 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -569,7 +537,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 24 build-target components (4 executables, 20 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 32 external packages. 17 test definitions covering 17/24 components.'
+    description 'harmostes. 22 build-target components (4 executables, 18 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 30 external packages. 17 test definitions covering 17/22 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -1263,47 +1231,9 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
       // 14 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, metrics.go, naming.go, runs.go, sessions.go, templates_ui.go, timeline.go, tokens.go, views.go, workflow_graph.go, workflows.go
     }
 
-    // RIG comp-20: github.com/tibrezus/harmostes/internal/ui/templ/components (package_library, go)
-    githubComTibrezusHarmostesInternalUiTemplComponents = container 'github.com/tibrezus/harmostes/internal/ui/templ/components' {
-      description 'RIG comp-20: package_library. (go). 2 source files. no tests.'
-
-      // internal/ui/templ/components/layout_templ.go
-      // Exports: func Layout
-      layoutTempl = component 'layout_templ.go' {
-        description 'Code generated by templ - DO NOT EDIT.
-templ: version: v0.3.1020'
-      }
-
-      // internal/ui/templ/components/workflow_card_templ.go
-      // Exports: func WorkflowCard
-      workflowCardTempl = component 'workflow_card_templ.go' {
-        description 'Code generated by templ - DO NOT EDIT.
-templ: version: v0.3.1020'
-      }
-    }
-
-    // RIG comp-21: github.com/tibrezus/harmostes/internal/ui/templ/pages (package_library, go)
-    githubComTibrezusHarmostesInternalUiTemplPages = container 'github.com/tibrezus/harmostes/internal/ui/templ/pages' {
-      description 'RIG comp-21: package_library. (go). 2 source files. no tests. depends on: github.com/tibrezus/harmostes/internal/ui/templ/components.'
-
-      // internal/ui/templ/pages/workflow_detail_templ.go
-      // Exports: type WorkflowDetailData, type WorkflowData, type JobData, func WorkflowDetailPage
-      workflowDetailTempl = component 'workflow_detail_templ.go' {
-        description 'Code generated by templ - DO NOT EDIT.
-templ: version: v0.3.1020'
-      }
-
-      // internal/ui/templ/pages/workflows_templ.go
-      // Exports: type GateGroup, type WorkflowCardData, func WorkflowsPage
-      workflowsTempl = component 'workflows_templ.go' {
-        description 'Code generated by templ - DO NOT EDIT.
-templ: version: v0.3.1020'
-      }
-    }
-
-    // RIG comp-22: github.com/tibrezus/harmostes/internal/webhook (package_library, go)
+    // RIG comp-20: github.com/tibrezus/harmostes/internal/webhook (package_library, go)
     githubComTibrezusHarmostesInternalWebhook = container 'github.com/tibrezus/harmostes/internal/webhook' {
-      description 'RIG comp-22: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+      description 'RIG comp-20: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/webhook/webhook.go
       // Exports: type Handler, func NewHandler, type PushEvent, type PullRequestEvent, func ServeHTTP
@@ -1313,9 +1243,9 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
     }
 
-    // RIG comp-23: github.com/tibrezus/harmostes/internal/worker (package_library, go)
+    // RIG comp-21: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-23: package_library. (go). 4 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent.'
+      description 'RIG comp-21: package_library. (go). 4 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent.'
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1348,9 +1278,9 @@ with the Workflows spec.agent.'
       }
     }
 
-    // RIG comp-24: github.com/tibrezus/harmostes/version (package_library, go)
+    // RIG comp-22: github.com/tibrezus/harmostes/version (package_library, go)
     githubComTibrezusHarmostesVersion = container 'github.com/tibrezus/harmostes/version' {
-      description 'RIG comp-24: package_library. (go). 1 source file. no tests.'
+      description 'RIG comp-22: package_library. (go). 1 source file. no tests.'
 
       // version/version.go
       // Exports: func String
@@ -1416,7 +1346,6 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalRbac 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalTimeline 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesInternalUiTemplPages -> githubComTibrezusHarmostesInternalUiTemplComponents 'imports'
   githubComTibrezusHarmostesInternalWebhook -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalDapr 'imports'
@@ -1524,16 +1453,6 @@ views {
 
   view viewGithubcomtibrezusharmostesinternalui of githubComTibrezusHarmostesInternalUi {
     title 'github.com/tibrezus/harmostes/internal/ui — Components'
-    include *
-  }
-
-  view viewGithubcomtibrezusharmostesinternaluitemplcomponents of githubComTibrezusHarmostesInternalUiTemplComponents {
-    title 'github.com/tibrezus/harmostes/internal/ui/templ/components — Components'
-    include *
-  }
-
-  view viewGithubcomtibrezusharmostesinternaluitemplpages of githubComTibrezusHarmostesInternalUiTemplPages {
-    title 'github.com/tibrezus/harmostes/internal/ui/templ/pages — Components'
     include *
   }
 
