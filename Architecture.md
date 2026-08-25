@@ -557,7 +557,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 24 components, 61 edges, 4 entrypoints, 16 test definitions.
+// 24 components, 61 edges, 4 entrypoints, 17 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -569,7 +569,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 24 build-target components (4 executables, 20 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 32 external packages. 16 test definitions covering 16/24 components.'
+    description 'harmostes. 24 build-target components (4 executables, 20 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 32 external packages. 17 test definitions covering 17/24 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -758,7 +758,7 @@ in-cluster identity (service account + image pull secret).'
 
     // RIG comp-4: github.com/tibrezus/harmostes/cmd/harmostes-ui (executable, go)
     githubComTibrezusHarmostesCmdHarmostesUi = container 'github.com/tibrezus/harmostes/cmd/harmostes-ui' {
-      description 'RIG comp-4: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/rbac, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/ui, github.com/tibrezus/harmostes/version.'
+      description 'RIG comp-4: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/rbac, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/ui, github.com/tibrezus/harmostes/version.'
 
       // cmd/harmostes-ui/main.go
       main3 = component 'main.go' {
