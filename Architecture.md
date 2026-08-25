@@ -689,7 +689,7 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/workflow_types.go
-      // Exports: GroupName, Version, SchemeGroupVersion, SchemeBuilder, AddToScheme, func Resource, type Workflow, type WorkflowList, type WorkflowSpec, type WorkspaceRepoSpec, type SourceSpec, type ForkSource, type WebhookSpec, type SecretRef, type PrepareSpec, type AgentSpec, type TaskTemplate, type GateRef, type DeploySpec, type PluginRef
+      // Exports: GroupName, Version, SchemeGroupVersion, SchemeBuilder, AddToScheme, func Resource, type Workflow, type WorkflowList, type WorkflowSpec, type WorkspaceRepoSpec, type SourceSpec, type ForkSource, type WebhookSpec, type SecretRef, type PrepareSpec, func EnabledOrDefault, type AgentSpec, type TaskTemplate, type GateRef, type DeploySpec
       workflowTypes = component 'workflow_types.go' {
         description 'Package v1alpha1 contains the Go types for the harmostes.dev Workflow CRD.
 
@@ -1112,7 +1112,7 @@ a short-lived worker Job flushes its telemetry before os.Exit.'
       description 'RIG comp-15: package_library. (go). 1 source file. no tests.'
 
       // internal/pijsonl/types.go
-      // Exports: type Prompt, type Abort, type Event
+      // Exports: type Prompt, type Abort, type Event, func UnmarshalJSON
       types = component 'types.go' {
         description 'Package pijsonl defines the pi.dev RPC JSONL protocol types used by harmostes.
 
