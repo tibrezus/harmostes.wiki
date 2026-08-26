@@ -69,6 +69,7 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesInternalAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
   Harmostes.GithubComTibrezusHarmostesInternalAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalPijsonl
   Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
+  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
   Harmostes.GithubComTibrezusHarmostesInternalAttempt -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalClaim
   Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAttempt
@@ -239,6 +240,7 @@ graph TB
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_rbac
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
+  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
@@ -525,7 +527,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 22 components, 60 edges, 4 entrypoints, 17 test definitions.
+// 22 components, 61 edges, 4 entrypoints, 17 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -794,9 +796,9 @@ observes every tool call. Only a green gate counts.'
       }
 
       // internal/agent/rpc.go
-      // Exports: type RPC, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write
+      // Exports: type RPC, func SessionFiles, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write, PiSessionMarker, func LoadPiSession
       rpc = component 'rpc.go' {
-        description 'No doc comment. Exports: type RPC, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write'
+        description 'No doc comment. Exports: type RPC, func SessionFiles, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write, PiSessionMarker, func LoadPiSession'
       }
 
       // internal/agent/session.go
@@ -1172,7 +1174,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-19: github.com/tibrezus/harmostes/internal/ui (package_library, go)
     githubComTibrezusHarmostesInternalUi = container 'github.com/tibrezus/harmostes/internal/ui' {
-      description 'RIG comp-19: package_library. (go). 22 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/rbac, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version.'
+      description 'RIG comp-19: package_library. (go). 22 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/rbac, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1260,7 +1262,7 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
 
       // internal/worker/plugin.go
-      // Exports: type PluginResult, type PluginEnv, func EnvSlice, func RunPlugin, type GatePlugin, func Run, type PluginResolver, type BuiltinResolver, func Resolve, type AgentRunner, type RPCAgentRunner, func Run, func PiArgs, type TaskResolver, func Redact
+      // Exports: type PluginResult, type PluginEnv, func EnvSlice, func RunPlugin, type GatePlugin, func Run, type PluginResolver, type BuiltinResolver, func Resolve, type AgentRunner, type RPCAgentRunner, func Run, type PiSessionMeta, func SavePiSession, func PiArgs, type TaskResolver, func Redact
       plugin = component 'plugin.go' {
         description 'Package worker runs a Workflows pipeline: prepare  agent  deploy, emitting
 Dapr events at each boundary and reconciling the Workflow status.
@@ -1346,6 +1348,7 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalRbac 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalTimeline 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesVersion 'imports'
+  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalAgent 'imports'
   githubComTibrezusHarmostesInternalWebhook -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalDapr 'imports'
