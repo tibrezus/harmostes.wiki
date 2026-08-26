@@ -1125,7 +1125,7 @@ every pipeline create/update (PUT /api/pipelines/{name}).'
       description 'RIG comp-17: package_library. (go). 1 source file. 1 test.'
 
       // internal/review/review.go
-      // Exports: type Decision, type Envelope, type Evaluation, type API, type PullRequest, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func GetPullRequest, type IssueComment, func ListComments, func RequiredContexts, func ContextStates, type Params, type Result, func Evaluate
+      // Exports: type Decision, type Envelope, type Evaluation, type API, type PullRequest, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func GetPullRequest, type IssueComment, func ListComments, func RequiredContexts, func ContextStates, type Params, type Result, func Evaluate, func ListLabeledOpenPulls
       review = component 'review.go' {
         description 'Package review implements the Review-Ready Gate (ADR-0006): the
 deterministic decision that a Pull Request may enter adversarial review.
