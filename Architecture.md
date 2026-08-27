@@ -23,11 +23,11 @@ graph TB
     Harmostes.GithubComTibrezusHarmostesInternalCapability@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/capability" }
     Harmostes.GithubComTibrezusHarmostesInternalClaim@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/claim" }
     Harmostes.GithubComTibrezusHarmostesInternalWorker@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/worker" }
-    Harmostes.GithubComTibrezusHarmostesApiV1alpha1@{ shape: rectangle, label: "github.com/tibrezus/harmostes/api/v1alpha1" }
     Harmostes.GithubComTibrezusHarmostesInternalAgent@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/agent" }
     Harmostes.GithubComTibrezusHarmostesInternalReview@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/review" }
     Harmostes.GithubComTibrezusHarmostesInternalTimeline@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/timeline" }
     Harmostes.GithubComTibrezusHarmostesInternalPijsonl@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/pijsonl" }
+    Harmostes.GithubComTibrezusHarmostesApiV1alpha1@{ shape: rectangle, label: "github.com/tibrezus/harmostes/api/v1alpha1" }
     Harmostes.GithubComTibrezusHarmostesInternalDapr@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/dapr" }
     Harmostes.GithubComTibrezusHarmostesInternalObservability@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/observability" }
   end
@@ -39,6 +39,7 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalK8s -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalRbac -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
+  Harmostes.GithubComTibrezusHarmostesInternalReview -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalWebhook -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
@@ -233,6 +234,7 @@ graph TB
   comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_claim
   comp_github_com_tibrezus_harmostes_internal_k8s -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_rbac -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
+  comp_github_com_tibrezus_harmostes_internal_review -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_timeline -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
@@ -527,7 +529,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 22 components, 61 edges, 4 entrypoints, 17 test definitions.
+// 22 components, 62 edges, 4 entrypoints, 17 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -647,9 +649,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/reviewready.go
-      // Exports: type ReviewReadySpec, func HorizonDuration, func EffectiveLabel, type ReviewReadyStatus
+      // Exports: OneShotRunBound, type ReviewReadySpec, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
       reviewready = component 'reviewready.go' {
-        description 'No doc comment. Exports: type ReviewReadySpec, func HorizonDuration, func EffectiveLabel, type ReviewReadyStatus'
+        description 'No doc comment. Exports: OneShotRunBound, type ReviewReadySpec, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
       }
 
       // api/v1alpha1/template.go
@@ -1122,7 +1124,7 @@ every pipeline create/update (PUT /api/pipelines/{name}).'
 
     // RIG comp-17: github.com/tibrezus/harmostes/internal/review (package_library, go)
     githubComTibrezusHarmostesInternalReview = container 'github.com/tibrezus/harmostes/internal/review' {
-      description 'RIG comp-17: package_library. (go). 1 source file. 1 test.'
+      description 'RIG comp-17: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/review/review.go
       // Exports: type Decision, type Envelope, type Evaluation, type API, type PullRequest, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func GetPullRequest, type IssueComment, func ListComments, func RequiredContexts, func ContextStates, type Params, type Result, func Evaluate, func ListLabeledOpenPulls
@@ -1341,6 +1343,7 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalClaim 'imports'
   githubComTibrezusHarmostesInternalK8s -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalRbac -> githubComTibrezusHarmostesApiV1alpha1 'imports'
+  githubComTibrezusHarmostesInternalReview -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalTimeline -> githubComTibrezusHarmostesInternalDapr 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalDapr 'imports'
