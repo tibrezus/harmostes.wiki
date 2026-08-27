@@ -195,7 +195,7 @@ reaches the agent.
 
 ## Review-Ready on templates
 
-A template may declare the Review-Ready Gate (`reviewReady: {label, horizon}`);
+A template may declare the Review-Ready Gate (`reviewReady: {label, horizon, dispatchTimeout}`);
 instances inherit it via `ApplyTemplateDefaults`. The gate is part of the
 template's pipeline shape — every pr-review instance gets the same trigger
 contract. Instances supply `spec.config.repos` (the scope allowlist); a

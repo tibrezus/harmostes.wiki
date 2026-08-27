@@ -33,15 +33,19 @@ before any node runs. Declared on the WorkflowTemplate:
 
 ```yaml
 reviewReady:
-  label: needs-review   # the single review-request label
-  horizon: 6h           # how long an armed gate waits on pending CI
+  label: needs-review      # the single review-request label
+  horizon: 6h              # how long an armed gate waits on pending CI
+  dispatchTimeout: 45m     # liveness bound on a dispatched review (#248):
+                           # older than this without a verdict = provably dead
+                           # (the one-shot run bound is 30m hard) → standdown,
+                           # backlog re-arms next sweep; must exceed the run bound
 ```
 
 | Outcome | Condition | State after |
 |---|---|---|
-| proceed | label ∧ merge-rule contexts green at head | envelope; armed state consumed |
-| waiting | CI pending or red | stays armed; poll re-evaluates |
-| standdown | label removed / PR closed / horizon | disarmed |
+| proceed | label ∧ merge-rule contexts green at head | envelope; stays armed with a durable `dispatchedAt` marker |
+| waiting | CI pending or red, or review in flight (dispatched, verdict pending) | stays armed; poll re-evaluates; marker preserved |
+| standdown | verdict posted (consumed) / label removed after verdict / PR closed / horizon / **dispatch presumed dead** (no verdict after `dispatchTimeout`) | disarmed (slot + marker released) |
 
 Merge rules (branch-protection required contexts) are the single definition
 of CI green. See [PR-Review-Workflow](PR-Review-Workflow.md) and
