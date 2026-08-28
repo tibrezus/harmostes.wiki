@@ -277,6 +277,24 @@ For large chart changes (new Deployments), Flux's 5-minute Helm upgrade timeout
 may be exceeded. Workaround: suspend the HelmRelease, do a manual `helm upgrade
 --wait --timeout 10m`, then resume.
 
+### Release runs: serialization, idempotency, recovery
+
+The release workflow holds a global `release` concurrency group
+(`cancel-in-progress: false`) — releases never interleave, and both jobs are
+time-bounded (`version` 10 min, `release`/`snapshot` 30 min) so a hung run
+cannot block future releases for GitHub's 360-minute default. Versions are
+SHA-deterministic (GitVersion), and a run whose version tag already exists
+skips publication — duplicate or zombie dispatch runs are inert.
+
+Recovery for a release killed mid-publish (tag exists, publication incomplete):
+
+```bash
+gh workflow run release --ref main -f force=true
+```
+
+`force=true` bypasses only the tagExists skip (it never re-creates tags) and
+re-attempts publication for the existing version.
+
 ---
 
 ## See also
