@@ -529,7 +529,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 22 components, 62 edges, 4 entrypoints, 17 test definitions.
+// 22 components, 62 edges, 4 entrypoints, 18 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -541,7 +541,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 22 build-target components (4 executables, 18 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 30 external packages. 17 test definitions covering 17/22 components.'
+    description 'harmostes. 22 build-target components (4 executables, 18 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 31 external packages. 18 test definitions covering 18/22 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -1038,10 +1038,10 @@ Registry.Register.'
 
     // RIG comp-13: github.com/tibrezus/harmostes/internal/k8s (package_library, go)
     githubComTibrezusHarmostesInternalK8s = container 'github.com/tibrezus/harmostes/internal/k8s' {
-      description 'RIG comp-13: package_library. (go). 1 source file. no tests. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+      description 'RIG comp-13: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/k8s/k8s.go
-      // Exports: type StatusPatcher, func PatchStatus, type ConfigMapTasks, func Get, func Scheme
+      // Exports: type StatusPatcher, func GetStatus, func PatchStatus, type ConfigMapTasks, func Get, func Scheme
       k8s = component 'k8s.go' {
         description 'Package k8s holds controller-runtime-backed implementations of the workers
 collaborator interfaces: StatusPatcher (status-subresource patches on the
