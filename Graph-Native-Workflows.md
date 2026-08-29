@@ -39,7 +39,7 @@ spec:
       - id: agent
         type: agent
         config:
-          model: litellm/zai/glm-4.7
+          model: litellm/zai/anthropic/glm-5.3-flash
           skill: /skills/wiki/SKILL.md
           task: "Update the architecture docs to match the code."
           tools: [read, bash, edit, grep]
@@ -147,7 +147,7 @@ spec:
       - id: agent
         type: agent
         config:
-          model: litellm/zai/glm-4.7
+          model: litellm/zai/anthropic/glm-5.3-flash
           skill: /skills/wiki/SKILL.md
           task: "Update docs"
           gate: { plugin: { name: wiki-lint } }

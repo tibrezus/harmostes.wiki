@@ -52,7 +52,7 @@ spec:
     detect: changed
   agent:
     enabled: true
-    model: litellm/zai/glm-4.7
+    model: litellm/zai/anthropic/glm-5.3-flash
     skill: /skills/wiki/SKILL.md
     tools: [read, bash, edit, grep]
     taskTemplate:
@@ -156,7 +156,7 @@ The LLM step. This is the framework's core — it runs the harmostes RPC primiti
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `enabled` | *bool | no | `true` | `false` = skip the agent entirely (deterministic-only workflow) |
-| `model` | string | yes | — | LLM model identifier (e.g. `litellm/zai/glm-4.7`) |
+| `model` | string | yes | — | LLM model identifier (e.g. `litellm/zai/anthropic/glm-5.3-flash`) |
 | `skill` | string | yes | — | Path to the SKILL.md file (cloned from the skills repo by the init container) |
 | `tools` | []string | no | all | Tool allowlist (e.g. `read`, `bash`, `edit`, `grep`) |
 | `taskTemplate` | object | yes | — | The interpretive task prompt (see below) |

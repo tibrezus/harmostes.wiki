@@ -146,7 +146,7 @@ since the last run (deterministic skip — avoids unnecessary agent calls).
 
 | Field | Description |
 |-------|-------------|
-| `model` | LiteLLM model string (e.g., `litellm/zai/glm-4.7`) |
+| `model` | LiteLLM model string (e.g., `litellm/zai/anthropic/glm-5.3-flash`) |
 | `skill` | Path to the SKILL.md inside the pod (mounted from the agents repo) |
 | `tools` | Tools available to the agent: `read`, `bash`, `edit`, `grep`, `web_search`, `fetch_content` |
 | `taskTemplate` | ConfigMap reference holding the task prompt |
@@ -336,7 +336,7 @@ spec:
       name: rig-emit
     detect: changed
   agent:
-    model: litellm/zai/glm-4.7
+    model: litellm/zai/anthropic/glm-5.3-flash
     skill: /skills/wiki/SKILL.md
     tools: [read, bash, edit, grep]
     taskTemplate:
@@ -383,7 +383,7 @@ spec:
         - github.com/myorg/myproject
       wiki: https://github.com/myorg/llm-wiki.git
   agent:
-    model: litellm/zai/glm-4.7
+    model: litellm/zai/anthropic/glm-5.3-flash
     skill: /skills/pr-review/SKILL.md
     tools: [read, bash, edit, grep, web_search, fetch_content]
     taskTemplate:

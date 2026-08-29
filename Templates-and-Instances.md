@@ -87,7 +87,7 @@ spec:
     plugin: { name: pr-fetch, configMap: harmostes-pr-review }
     detect: changed
   agent:
-    model: litellm/zai/glm-4.7
+    model: litellm/zai/anthropic/glm-5.3-flash
     skill: /skills/pr-review/SKILL.md
     tools: [read, bash, grep]
     taskTemplate: { name: pr-review, configMap: harmostes-tasks, key: pr-review.txt }

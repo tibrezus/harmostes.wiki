@@ -26,7 +26,7 @@ webhook (pull_request: labeled/unlabeled/synchronize/closed)
            proceed → Trigger Envelope | waiting (stays armed) | standdown
       └─ workspace plugin (deterministic provisioning, no decision logic)
            clone @ reviewed SHA · PR context · diff · tools · wiki+RIG
-      └─ agent (glm via LiteLLM; pr-review skill; 2 stances × 8 pillars)
+      └─ agent (glm-5.3-flash via LiteLLM's anthropic route; pr-review skill; 2 stances × 8 pillars)
       └─ post-review (verdict comment + best-effort review event; label
            consumed ONLY by a verdict posted at the exact reviewed SHA)
 ```
