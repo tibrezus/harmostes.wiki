@@ -129,7 +129,7 @@ spec:
       name: rig-emit          # generates a code-graph RIG from the source
     detect: changed           # only run the agent if the RIG changed
   agent:
-    model: litellm/zai/glm-4.7
+    model: litellm/zai/anthropic/glm-5.3-flash
     skill: /skills/wiki/SKILL.md
     tools: [read, bash, edit, grep]
     taskTemplate:
