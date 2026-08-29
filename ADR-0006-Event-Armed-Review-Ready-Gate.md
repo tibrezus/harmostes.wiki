@@ -3,6 +3,8 @@ status: accepted
 quadrant: Reference
 ---
 
+> **Partly superseded by [ADR-0007](ADR-0007-Job-Per-Attempt-Concurrent-Reviews) (2026-08-29):** execution isolation and arming capacity — the single armed slot becomes capacity-bounded multi-arm (`maxConcurrent`, default 3) with claims on Attempt CRs, dispatch creating a Job per Attempt. All gate semantics here (event-arming, merge-rules-as-greenness, verdict-window consume, liveness-bounded dispatch, backlog pass) carry over per claim.
+
 # Event-Armed Review-Ready Gate (ADR-0006)
 
 The PR-review workflow's trigger was a standing poll (pr-fetch scanning repos every ~5 min for a label). We decided to replace it with an **event-armed Review-Ready Gate**: git hosts send native `pull_request` events (GitHub-consolidated semantics — one event, `action`-dispatched) to the existing per-instance webhook endpoint `POST /webhook/{workflow}`; the handler stays dumb (verify HMAC → parse repo/PR/head/action → set trigger annotation) and a **native Go gate node** holds all decision logic: the required label is present AND every merge-rule required context is green at the head SHA, re-verified idempotently at ~5-min requeue while CI runs, standing down on red/label-removed/closed or a 6h horizon. The repository's **merge rules are the single definition of "CI green"** — GitHub `required_status_checks.contexts` and Forgejo `status_check_contexts` normalize to Required Contexts — so review readiness and merge readiness read the same contract, and hosts stay clean of harmostes logic.
