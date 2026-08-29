@@ -115,7 +115,7 @@ backend:
 | `args_chars` (tool args length) | The tool arguments |
 | `feedback_chars` (gate feedback length) | The gate feedback text |
 | Tool name (`read`, `bash`, `edit`) | Tool output |
-| Model name (`litellm/zai/glm-4.7`) | API key, response body |
+| Model name (`litellm/zai/anthropic/glm-5.3-flash`) | API key, response body |
 
 Additionally, the worker applies **defense-in-depth credential redaction** at all
 output choke points (logs, fatal errors, attempt outcomes). Any string matching

@@ -119,7 +119,7 @@ spec:
     plugin: { name: rig-emit }
     detect: changed
   agent:
-    model: litellm/zai/glm-4.7
+    model: litellm/zai/anthropic/glm-5.3-flash
     skill: /skills/wiki/SKILL.md
     tools: [read, bash, edit, grep]
     taskTemplate: { name: arch-sync, configMap: harmostes-tasks, key: arch-sync.txt }
