@@ -137,6 +137,7 @@ graph TB
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_attempt["`github.com/tibrezus/harmostes/internal/attempt (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_attempt_attempt_go["`attempt.go`"]
+    comp_github_com_tibrezus_harmostes_internal_attempt_claim_go["`claim.go`"]
     comp_github_com_tibrezus_harmostes_internal_attempt_lifecycle_go["`lifecycle.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_capability["`github.com/tibrezus/harmostes/internal/capability (package_library)`"]
@@ -364,6 +365,7 @@ graph TB
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalAttempt["`github.com/tibrezus/harmostes/internal/attempt`"]
     HarmostesGithubComTibrezusHarmostesInternalAttempt.Attempt@{ shape: rectangle, label: "attempt.go" }
+    HarmostesGithubComTibrezusHarmostesInternalAttempt.Claim@{ shape: rectangle, label: "claim.go" }
     HarmostesGithubComTibrezusHarmostesInternalAttempt.Lifecycle@{ shape: rectangle, label: "lifecycle.go" }
   end
 ```
@@ -556,7 +558,7 @@ model {
       description 'RIG comp-1: package_library. (go). 11 source files. 1 test.'
 
       // api/v1alpha1/attempt_types.go
-      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type RunRecord, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
+      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type ReviewClaimStatus, type RunRecord, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
       attemptTypes = component 'attempt_types.go' {
         description 'Package v1alpha1 - Attempt CRD (ADR-0005).
 
@@ -849,7 +851,7 @@ output so every workflow run reports its token consumption.'
 
     // RIG comp-7: github.com/tibrezus/harmostes/internal/attempt (package_library, go)
     githubComTibrezusHarmostesInternalAttempt = container 'github.com/tibrezus/harmostes/internal/attempt' {
-      description 'RIG comp-7: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/claim.'
+      description 'RIG comp-7: package_library. (go). 3 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/claim.'
 
       // internal/attempt/attempt.go
       // Exports: type TriggerContext, func DeriveObjective, func DeriveKind, func DeriveTargetedState, func DesiredOutcome, func RepoID, func Identity, func AttemptName
@@ -865,6 +867,12 @@ declarative Workflows get canonical history without migration. Same (kind +
 primary subject + targeted state) always yields the same Attempt name, so a
 new trigger for an in-flight objective CONTINUES the same Attempt rather than
 fragmenting history.'
+      }
+
+      // internal/attempt/claim.go
+      // Exports: func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func LiveReviewClaims
+      claim = component 'claim.go' {
+        description 'No doc comment. Exports: func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func LiveReviewClaims'
       }
 
       // internal/attempt/lifecycle.go
@@ -1299,9 +1307,9 @@ with the Workflows spec.agent.'
       }
 
       // internal/worker/review_gate.go
-      // Exports: func RunReviewGate, func RunReviewGateWithTimeline
+      // Exports: type GateDeps, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake
       reviewGate = component 'review_gate.go' {
-        description 'No doc comment. Exports: func RunReviewGate, func RunReviewGateWithTimeline'
+        description 'No doc comment. Exports: type GateDeps, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake'
       }
     }
 
