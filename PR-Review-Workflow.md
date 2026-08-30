@@ -50,6 +50,28 @@ the same contract. A repo with no protection proceeds on label alone.
 The gate never triggers CI. Repo-local dispatch labels (e.g. rhesadox's
 `full-pipeline`) are invisible to the platform.
 
+## What the PR sees when a review attempt fails
+
+The gate is **PR-centric, not attempt-centric** — the attempt is just the
+execution vehicle. A transient failure (LLM provider blip, pod eviction)
+never reaches the PR as noise:
+
+| Event | What the PR sees |
+|---|---|
+| Attempt fails mid-review (provider error, crash) | **Nothing.** The claim releases (`dispatch-lost`) and a fresh attempt re-runs within ~5–10 min. No failure comment, no partial verdict. |
+| Retry succeeds | The `## Adversarial Review` comment lands at the reviewed SHA; the label is consumed. Late, but exactly once. |
+| Every retry exhausts the horizon (default 6h) | **Silent standdown.** No verdict is ever posted; the gate disarms and the PR goes dark until a new event (push, label re-add) re-arms it. |
+
+Exactly-once delivery holds because the consume signal is the posted
+verdict itself: a failed attempt posts nothing (post-review only runs on a
+green graph), so nothing is consumed and the re-evaluation re-derives
+label + CI state from the host. Two known UX gaps follow from the silence:
+the PR author cannot distinguish "queued" from "retrying after failure",
+and a horizon standdown is invisible on the PR. Both live in harmostes
+observability (attempt run history, claim state vocabulary, gate status),
+not on the git host. The recovery machinery is documented in
+[Event-Driven-Worker-Pool](Event-Driven-Worker-Pool.md).
+
 ## Why the verdict is a comment (not a review event)
 
 On Forgejo, a review event by the PR author never renders in the conversation
@@ -63,5 +85,6 @@ UI sugar.
 
 - [How-to-Run-PR-Review](How-to-Run-PR-Review.md) — the two-step procedure
 - [Webhook-Triggers](Webhook-Triggers.md) — the event plumbing
+- [Event-Driven-Worker-Pool](Event-Driven-Worker-Pool.md) — attempt failure & retry machinery
 - [Gate-Catalog](Gate-Catalog.md) — the Review-Ready Gate entry
 - [Templates-and-Instances](Templates-and-Instances.md) — `reviewReady` on the template

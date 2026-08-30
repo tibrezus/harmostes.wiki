@@ -85,6 +85,48 @@ The pub/sub component is `pubsub.redis` (Redis Streams), which provides:
 
 Dedup is handled by the Attempt CR lifecycle: each trigger carries an `attemptName`, and the worker checks whether the attempt already has a terminal status before re-processing.
 
+## Attempt Failure & Retry Semantics
+
+When a run inside an attempt Job fails — the agent crashes, an LLM provider
+error kills the node, a plugin dies — the recovery is **at the gate level,
+not inside the process**:
+
+1. **No in-process retry.** The agent loop has no transport retry/backoff; a
+   transient provider interruption (5xx, connection reset) fails the agent
+   node immediately (`NodeResult{Status: failed}`) and the run ends red.
+   The post-review step never runs on a red graph, so nothing partial is
+   ever posted to the PR.
+2. **Two timeout bounds prevent a hang.** The agent runs under a per-run
+   context (`agent.timeout`, default 1800s) that cancels a stalled provider
+   connection; the attempt Job carries
+   `activeDeadlineSeconds: OneShotRunBound` (30m) as the kube-side backstop.
+   `backoffLimit: 0` — kube never restarts the container in place.
+3. **The gate refills.** A terminal-failed (or deleted) Job leaves the
+   active-Job list. The next sweep sees *claim dispatched, no live Job,
+   past `jobDeathGrace` (2 min)* and releases the claim as `dispatch-lost`,
+   refilling a fresh attempt **in the same sweep**. A run that hangs to the
+   bound instead releases as `dispatch-timeout` (default 45m,
+   `spec.reviewReady.dispatchTimeout`). Sweeps fire on the workflow schedule
+   (typically */10) plus every PR webhook, so effective retry cadence is
+   ~5–10 minutes.
+4. **Attempt reuse keeps history coherent.** Attempt names derive from the
+   objective identity (the reviewed head SHA), so a re-dispatch resolves to
+   the same Attempt CR and `upsertRun` appends the retry as a new run
+   record — the attempt's history shows fail → fail → success without
+   duplicate objects.
+
+> **No backoff on the retry loop (known gap).** While a provider is down,
+> the gate re-dispatches every sweep — each retry pays a fresh clone +
+> prepare + one failed LLM call, and the runs accumulate on the attempt
+> (see also the status-size bound, [ADR-0005](ADR-0005-Canonical-Orchestration-History.md)).
+> Bounded by the review horizon (6h), but an outage produces churn rather
+> than quiet patience. A `provider-unavailable` release reason with a
+> cool-down is the candidate hardening.
+
+For what the PR itself sees during these retries, see
+[PR-Review-Workflow](PR-Review-Workflow.md) — short version: retries are
+silent on the PR; the verdict arrives from whichever attempt succeeds.
+
 ## Dapr Components
 
 | Component | Type | Purpose |
