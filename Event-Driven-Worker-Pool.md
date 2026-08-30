@@ -20,7 +20,7 @@ EXECUTION LAYER (worker pool)
   Worker Deployment (daprd sidecar)
     subscribes to harmostes-triggers
     consumes ONE event at a time (single-flight)
-    execs /proc/self/exe in one-shot mode
+    execs `/proc/self/exe run` (the `harmostes-worker run` subcommand, ADR-0007)
     ACK on success / NACK on failure (at-least-once)
 ```
 
@@ -52,7 +52,7 @@ The worker pool is a Kubernetes Deployment with a Dapr sidecar. On startup:
 2. When a trigger event arrives, daprd delivers it as a CloudEvent via `POST /triggers`
 3. The worker parses the CloudEvent, extracts the TriggerEvent from `event.data`
 4. **Single-flight**: only one concurrent run per pod (mutex). If busy, returns 503 so daprd re-delivers to another pod or retries later
-5. The worker execs `/proc/self/exe` in one-shot mode with a scrubbed environment (process isolation per run)
+5. The worker execs `/proc/self/exe run` with the per-trigger environment (process isolation per run; since ADR-0007 phase 2 the subcommand is explicit argv — no env-selected modes)
 6. On success: returns 200 (ACK — daprd removes from Redis Streams)
 7. On failure: returns 500 (NACK — daprd re-delivers, at-least-once semantics)
 
@@ -68,7 +68,7 @@ The consumer-exec'd one-shot worker inherits the pod's environment. The worker p
 | `LITELLM_URL` | `harmostes-litellm-token` | `url` |
 | `LITELLM_API_KEY` | `harmostes-litellm-token` | `key` |
 
-The `buildChildEnv()` function scrubs `HARMOSTES_CONSUMER_MODE` from the child process env (so it runs in one-shot mode, not consumer mode) and adds the per-trigger fields (`HARMOSTES_WORKFLOW`, `HARMOSTES_NAMESPACE`, `HARMOSTES_SOURCE`, `HARMOSTES_ATTEMPT`, `HARMOSTES_TRACEPARENT`).
+The `buildChildEnv()` function passes the parent environment through and adds the per-trigger fields (`HARMOSTES_WORKFLOW`, `HARMOSTES_NAMESPACE`, `HARMOSTES_SOURCE`, `HARMOSTES_ATTEMPT`, `HARMOSTES_TRACEPARENT`).
 
 > **Per-user tokens**: not yet supported in pool mode. Workflows with a `spec.workspaceRepo.tokenRef` fall back to the shared cluster token. Phase 3 will carry per-user tokens in the TriggerEvent payload.
 
@@ -111,7 +111,7 @@ workerPool:
 
 | Env Var | Default | Description |
 |---------|---------|-------------|
-| `HARMOSTES_CONSUMER_MODE` | (unset) | Set to `true` to start in consumer mode |
+| *(argv)* | — | The pool pod runs `harmostes-worker consumer`; per-run children and per-Attempt Jobs run `harmostes-worker run` (ADR-0007 phase 2) |
 | `HARMOSTES_CONSUMER_PORT` | `8084` | HTTP server port (daprd calls this) |
 | `HARMOSTES_PUBSUB_NAME` | `pubsub` | Dapr pub/sub component name |
 | `HARMOSTES_TRIGGER_TOPIC` | `harmostes-triggers` | Topic to subscribe to |
