@@ -164,6 +164,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_graph_plugin_executor_go["`plugin_executor.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_k8s["`github.com/tibrezus/harmostes/internal/k8s (package_library)`"]
+    comp_github_com_tibrezus_harmostes_internal_k8s_job_go["`job.go`"]
     comp_github_com_tibrezus_harmostes_internal_k8s_k8s_go["`k8s.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_observability["`github.com/tibrezus/harmostes/internal/observability (package_library)`"]
@@ -423,6 +424,7 @@ graph TB
 ```mermaid
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalK8s["`github.com/tibrezus/harmostes/internal/k8s`"]
+    HarmostesGithubComTibrezusHarmostesInternalK8s.Job@{ shape: rectangle, label: "job.go" }
     HarmostesGithubComTibrezusHarmostesInternalK8s.K8s@{ shape: rectangle, label: "k8s.go" }
   end
 ```
@@ -760,19 +762,22 @@ Flags:
       // cmd/harmostes-worker/main.go
       // Exports: func Get
       main4 = component 'main.go' {
-        description 'Command harmostes-worker runs ONE Workflows pipeline (prepare  agent  deploy)
-as a Kubernetes Job. The monitor controller spawns it; it fetches its Workflow
-CR by name, builds its collaborators from in-cluster clients + the Dapr
-sidecar, runs worker.Run, and exits by outcome.
+        description 'Command harmostes-worker runs harmostes execution plane (ADR-0007):
 
-Env:
+harmostes-worker consumer
+the long-lived pub/sub consumer + dispatcher (worker-pool pod). It
+subscribes to the harmostes-triggers topic via daprd and dispatches
+each trigger to a one-shot child (process isolation per run).
+harmostes-worker run
+one Workflow run (review-ready gate  prepare  agent  deploy):
+fetches its Workflow CR by name, builds its collaborators from
+in-cluster clients + the Dapr sidecar, runs worker.Run, exits by
+outcome. The consumers children exec this form, and so does the
+per-Attempt Job pod (internal/k8s.BuildJob) - one code path.
 
-HARMOSTES_WORKFLOW    the Workflow CR name (required)
-HARMOSTES_NAMESPACE   its namespace (required)
-HARMOSTES_WORKDIR     source working dir (default /workspace)
-HARMOSTES_SOURCE      resolved source ref/path (recorded in status)
-DAPR_HTTP_ENDPOINT    Dapr sidecar URL (default http://localhost:3500)
-plugins mounted under /plugins (ConfigMap form); built-ins in the image.'
+Env (the run form):
+
+...'
       }
     }
 
@@ -1038,7 +1043,13 @@ Registry.Register.'
 
     // RIG comp-13: github.com/tibrezus/harmostes/internal/k8s (package_library, go)
     githubComTibrezusHarmostesInternalK8s = container 'github.com/tibrezus/harmostes/internal/k8s' {
-      description 'RIG comp-13: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+      description 'RIG comp-13: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+
+      // internal/k8s/job.go
+      // Exports: type AttemptJobParams, func BuildJob
+      job = component 'job.go' {
+        description 'No doc comment. Exports: type AttemptJobParams, func BuildJob'
+      }
 
       // internal/k8s/k8s.go
       // Exports: type StatusPatcher, func GetStatus, func PatchStatus, type ConfigMapTasks, func Get, func Scheme
