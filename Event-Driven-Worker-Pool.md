@@ -16,12 +16,16 @@ TRIGGER LAYER (event sources)
   Manual trigger (UI)             to Dapr pub/sub
                                         │
                                         ▼
-EXECUTION LAYER (worker pool)
+EXECUTION LAYER (worker pool = DISPATCHER, ADR-0007)
   Worker Deployment (daprd sidecar)
     subscribes to harmostes-triggers
-    consumes ONE event at a time (single-flight)
-    execs `/proc/self/exe run` (the `harmostes-worker run` subcommand, ADR-0007)
-    ACK on success / NACK on failure (at-least-once)
+    validates each trigger through the Review-Ready Gate (in-process, ms)
+    applies capacity (maxConcurrent live claims per workflow)
+    creates Attempt (the claim) + Job (one pod per run) and ACKs in ms
+    the Job pod runs `harmostes-worker run` with its own dapr sidecar,
+      its own /workspace, and activeDeadlineSeconds = OneShotRunBound
+    ACK on accepted dispatch / NACK on failure (at-least-once; the gate
+      and claim state make redelivery idempotent)
 ```
 
 ## How It Works
@@ -51,10 +55,10 @@ The worker pool is a Kubernetes Deployment with a Dapr sidecar. On startup:
 1. daprd calls `GET /dapr/subscribe` on the worker → discovers the `harmostes-triggers` subscription
 2. When a trigger event arrives, daprd delivers it as a CloudEvent via `POST /triggers`
 3. The worker parses the CloudEvent, extracts the TriggerEvent from `event.data`
-4. **Single-flight**: only one concurrent run per pod (mutex). If busy, returns 503 so daprd re-delivers to another pod or retries later
-5. The worker execs `/proc/self/exe run` with the per-trigger environment (process isolation per run; since ADR-0007 phase 2 the subcommand is explicit argv — no env-selected modes)
-6. On success: returns 200 (ACK — daprd removes from Redis Streams)
-7. On failure: returns 500 (NACK — daprd re-delivers, at-least-once semantics)
+4. **Gate → capacity → dispatch** (ADR-0007 phases 3-4): the dispatcher runs the Review-Ready Gate in-process, applies the workflow's `maxConcurrent` against live claims (Attempts), and creates the Attempt + Job. The run-scoped single-flight mutex is GONE — graphs run in Job pods, never in the pool. A create-section mutex + live-Job-per-Attempt check dedupes racing wakes.
+5. Claims live on Attempt CRs (`status.review`): PR pointer, head SHA, horizon clock, dispatch marker, release state. `status.reviewReady` on the Workflow carries aggregates only.
+6. On success: returns 200 (ACK — daprd removes from Redis Streams); waiting/standdown/at-capacity also ACK (the claim state is the durable queue)
+7. On failure: returns 500 (NACK — daprd re-delivers; the gate is idempotent)
 
 ### Credential Injection
 

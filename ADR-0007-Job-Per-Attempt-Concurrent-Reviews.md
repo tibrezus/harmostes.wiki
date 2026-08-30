@@ -24,6 +24,20 @@ harmostes is an event-driven system, but execution was serialized at the core: a
 - **Throughput honesty:** capacity bounds *live* concurrency; dispatch throughput per workflow class remains gate-cadence (a sweep can fill capacity, but new demand waits for the next wake or sweep — event-armed semantics are unchanged, deliberately). Latency for N simultaneous PRs ≈ one review's wall-clock instead of N× serial.
 - **Not pursued:** in-pod thread pools (no security boundary for agent-driven bash; one OOM takes out the fleet's reviews); static N replicas + internal queue (pod reuse crosses run contamination; still no per-request ceiling); controller-side dispatch (moves the topic subscription, buys nothing — the worker-pool already owns it). KEDA on topic depth remains a phase-2 option, now measuring Attempt backlog instead of raw envelopes.
 
+## Implementation (2026-08-30)
+
+Landed through the full gate chain, in migration order:
+
+- **Phase 1** — #257 status write discipline: PR #266 → `6808b6c` (APPROVE).
+- **Phase 2** — `harmostes-worker run` + Job template: PR #271 → `e5072ff`.
+- **Phase 3** — dispatcher mode: PR #273 → `5ce9628`.
+- **Phase 4** — multi-arm gate: PR #275 → `791c1d3`.
+- **Phase 5** — UI aggregation: PR #276 → `3d3b78a`.
+
+Phases 2-5 merged on green CI with the adversarial-review step skipped by
+owner instruction (the review pipeline itself was being restructured);
+review debt tracked on #265 for the post-deployment pr-review pass.
+
 ## Migration
 
 1. **#257** — status write discipline (prerequisite; Attempt-as-claim inherits clean semantics).
