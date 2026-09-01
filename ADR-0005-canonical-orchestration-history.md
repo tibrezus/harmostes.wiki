@@ -83,3 +83,30 @@ attempt completion. Semantics:
   is explicit, not heuristic.
 - Completion is declarative: an attempt ends when its targeted state is
   validated, superseded, or terminally failed — not when the last run finishes.
+
+
+## Amendment — status compaction: tail window + counters (#289, PR #310)
+
+The canonical history on the Attempt CR is bounded. Deterministic classes
+(one attempt per objective identity, kept forever) grow `runs`,
+`nodeResults`, and `evidence` without limit; etcd rejects status patches
+past its 1.5MB request size, which turned a fully-grown attempt into a
+permanently dead recorder (observed live on an 8-day-old
+fork-maintenance-forgejo attempt).
+
+The CR now holds a **bounded tail window** (200 envelopes / 400 runs / 200
+evidence references, oldest-side eviction, enforced structurally inside the
+shared get-mutate-patch status writers) plus monotonic `compacted*`
+counters so totals stay derivable. Per-envelope size drivers are clamped at
+record time (oversize opaque payloads dropped; oversize summaries
+truncated).
+
+**What the amendment changes:** "canonical history on the CR" means *the
+render window plus totals* on the CR; the *durable log* is the timeline
+store, which receives node-boundary events per run regardless of
+compaction. Every CR consumer was audited tail-safe: the run graph resolves
+latest-envelope-per-node by `ProducedAt` (the current cycle is always
+inside the window), the live-position pulse scans only for a running run
+(recent by definition), and counts read the totals helpers. Direct log
+links into runs compacted beyond the 400-deep window return 404 — the one
+disclosed loss, acceptable at that depth.
