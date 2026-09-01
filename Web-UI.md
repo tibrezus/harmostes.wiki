@@ -1,264 +1,137 @@
-# Web UI & Multi-Tenancy
+# Web UI
 
-> **How-to** — use the web interface and multi-tenancy.
+> **Reference + How-to + Explanation + Tutorial** for the harmostes web
+> interface (`harmostes-ui`) — rewritten for the post-prune observe-only UI
+> (milestones ①–⑤ of #290).
 
-Harmostes includes a self-service web interface for workflow management. It is a
-Go HTTP server (`harmostes-ui`) authenticated via Authentik forward-auth, with
-per-user workflow isolation.
-
----
-
-## Overview
-
-```
-  User browser
-       │
-       ▼
-  Gateway API ──▶ Authentik Proxy Outpost ──▶ harmostes-ui (:8083)
-                   (forward-auth)                 │
-                   injects headers:               ├── Workflow list (grouped by gate)
-                   X-Authentik-Username           ├── Workflow detail (runs, logs, canvas)
-                   X-Authentik-Email              ├── Token management
-                   X-Authentik-Groups             └── Live events (SSE)
-```
-
-The UI reads the Authentik headers to identify the user, then filters all
-queries by the `harmostes.dev/owner` label. Each user sees only their own
-workflows.
+The UI is a Go HTTP server (HTMX + server-side templates, no JavaScript
+build) that renders the Canonical Orchestration History (ADR-0005): the
+wall, the runs spine, and the read-only workflow catalog. It is
+**observe-only by construction** — it has no write routes; configuration
+happens in GitOps YAML, execution happens in the kernel.
 
 ---
 
-## Features
+## Explanation — the rendering principles
 
-### Workflow list
+**The ledger is the truth; SSE is the speed.** Every page renders from the
+Attempt CR's status ledger (`status.nodeResults`, `status.runs`). The SSE
+streams (`/api/wall/events`, `/runs/{name}/graph/events`) wake the browser
+when events arrive so re-renders are instant, but a re-render always
+re-reads the ledger — the stream never determines state. A reload must
+always show exactly what the live view shows (modulo milliseconds).
 
-Workflows are **grouped by gate archetype** (wiki-lint, pr-review,
-fork-maintenance, passthrough). Each card shows:
-- Workflow name and source repo
-- Enabled/disabled status
-- Last run time and gate status
-- Action buttons (trigger, toggle, delete)
+**The live position is derived, not reported.** On a run's graph, the node
+that is running *right now* is computed: the first envelope-less,
+non-external node in topological order while a RunRecord is `running`. It
+pulses (`rg-pulse`). When the attempt settles, the ticker behind the stream
+stops — an idle open tab costs nothing.
 
-### Workflow detail
+**Multi-tenancy is a label filter.** Authentik's proxy injects
+`X-Authentik-Username` on every request; the UI filters all queries by the
+`harmostes.dev/owner` label. No identity header ⇒ 401. There is no
+authorization logic beyond the owner label, because there are no write
+surfaces to authorize.
 
-- **Run history** — recent Job runs with status and duration.
-- **Log viewer** — streaming worker logs for a selected run.
-- **Canvas** — a visual graph editor (React Flow) showing the workflow's node
-  graph. For declarative workflows, the canvas is read-only (shows the compiled
-  graph). For graph-native workflows, the canvas is editable. New graph-native
-  workflows can be created directly on the canvas via
-  `/workflows/new/canvas`.
-- **Action buttons** — trigger an immediate run, enable/disable, or delete.
-
-### Token management
-
-Each user can register per-user git tokens (write-only — the token value is
-never returned to the browser). Tokens are stored as Kubernetes Secrets labeled
-by owner. When a workflow's `workspaceRepo.tokenRef` points at a per-user
-secret, that token overrides the shared cluster secret.
-
-### Live events
-
-An SSE endpoint streams lifecycle events (node started, completed, failed) in
-real time during a run. Events flow: worker → Dapr pub/sub → daprd sidecar on
-the UI → SSE → browser. The canvas updates live as nodes execute.
+**Duration is measured once, at the source.** Each envelope carries
+`durationMs` (executor-measured); the run-detail timing waterfall renders
+wall-clock share from it. The field is part of the CRD schema and guarded
+by the CRD-conformance test (a fake client cannot see CRD pruning; the API
+server would zero unlisted fields in production).
 
 ---
 
-## Multi-tenancy model
+## Reference — the surface
 
-### Owner labels
-
-Every workflow carries a label:
-
-```yaml
-metadata:
-  labels:
-    harmostes.dev/owner: tibrez
-```
-
-The UI queries workflows filtered by this label. A user sees only workflows
-where `harmostes.dev/owner` matches their Authentik username.
-
-### Per-user tokens
-
-Token secrets carry two labels:
-
-```yaml
-metadata:
-  labels:
-    harmostes.dev/owner: tibrez          # who owns this token
-    harmostes.dev/token: "true"          # marks it as a token secret
-```
-
-Token values are **write-only** — the UI never returns the secret value to the
-browser. Secret names are server-generated (random suffix) to prevent guessing.
-
-### RBAC (node type policy)
-
-The UI enforces per-node-type authorization based on Authentik groups. The
-policy is configured in the Helm chart:
-
-```yaml
-ui:
-  rbac:
-    nodeTypePolicy:
-      vela-app: ["ops", "admin"]           # only ops/admin can create vela-app nodes
-      flux-reconcile: ["ops", "admin"]     # only ops/admin can create flux-reconcile nodes
-```
-
-An empty map (`{}`) means all node types are unrestricted. The wildcard `"*"`
-matches any authenticated user.
-
----
-
-## Authentik setup
-
-### Provider
-
-Create a **Proxy Provider** in Authentik with:
-- **Authorization flow:** `default-provider-authorization-implicit-consent`
-  (not `default-authentication-flow` — the latter causes redirect loops).
-- **Forward auth:** enabled.
-- **External host:** `https://harmostes.rezus.cloud`.
-
-### Outpost
-
-Use a **dedicated proxy outpost** (not the embedded outpost). The embedded
-outpost runs inside gunicorn workers which can lose proxy session state across
-requests. A dedicated outpost (separate Go process) provides reliable
-filesystem-backed session management.
-
-### Header names
-
-Authentik outpost 2026.5.x sends these headers:
-
-| Header | Content |
+| Route | What it shows |
 |---|---|
-| `X-Authentik-Username` | The authenticated username |
-| `X-Authentik-Email` | The user's email |
-| `X-Authentik-Groups` | Pipe-separated group list (e.g. `ops\|admin`) |
+| `GET /` | **The wall** — every subject as a card (⟡ marks review-class), latest-run link, agent usage metadata. SSE-rendered on every lifecycle event. |
+| `GET /runs` | **Runs list** — attempts grouped by subject, all phases including `superseded`. (`/attempts` deep links redirect here.) |
+| `GET /runs/{name}` | **Run detail** — the centerpiece: metadata, compiled graph with live position + pulse, per-step timing waterfall, hover panel per node (state, duration, summary, run, evidence), per-run logs (live pod stream while running; durable pi-session when terminal). |
+| `GET /runs/{name}/graph/events` | Run-graph SSE stream (`event: rungraph`, fragment swaps into the page; 15s convergence ticker, stops on settle). |
+| `GET /workflows`, `GET /workflows/{name}` | Read-only catalog + compiled graph (`pg-node` classes). |
+| `GET /templates`, `GET /templates/{name}` | WorkflowTemplate catalog. |
+| `GET /healthz` | Liveness (unauthenticated — kubelet probes). |
+| `GET /dapr/subscribe`, `POST /dapr/events` | DAPR ingress (unauthenticated — daprd is a trusted in-pod sidecar). Events wake the SSE streams. |
 
-The UI accepts both `X-Authentik-*` and the older `X-Forwarded-*` header sets
-for compatibility.
+Phases you will see on attempts: `reconciling` (in progress) → `validated`
+/ `failed` / `superseded`.
 
-### Kubernetes outpost integration
+The DOM carries a test contract: `data-testid` hooks (`wall-card`,
+`wall-card-title`, `run-link`, `graph-node`, `timing-lane`) are load-bearing
+— both test tiers assert through them, so renaming a hook is a code change,
+not a style tweak.
 
-Authentik needs `AUTHENTIK_OUTPOSTS__KUBERNETES__NAMESPACE` to auto-deploy
-outpost Deployments. Set it via Helm values:
+---
 
-```yaml
-authentik:
-  outposts:
-    kubernetes:
-      namespace: authentik
+## How-to — run and test the UI
+
+**Local development, zero setup** (no cluster, no Authentik):
+
+```bash
+go run ./cmd/harmostes-ui -fixture
+# → http://localhost:8083 — a deterministic synthetic world, identity
+#   injected as the fixture dev user. Everything a real session shows:
+#   wall, runs incl. a mid-flight attempt with live position, waterfall,
+#   workflows. See internal/ui/fixture/world.yaml for the world (it doubles
+#   as Workflow CR tutorial material).
 ```
 
----
+**Against a real cluster:** deploy the chart (the UI deployment exists) or
+point `--kubeconfig` at a cluster; identity comes from Authentik headers —
+for a bare local run you can send `X-Harmostes-Dev-User: <owner>` yourself.
 
-## Authentication flow
+**Test tiers** (`make test-ui`):
 
-The UI's auth middleware:
+```bash
+# Tier 1 — goquery component tests (fast tier, runs in go test ./...):
+#   the fixture world through the real Routes(), structural assertions on
+#   the data-testid contract.
+go test ./internal/ui/... -run 'TestComponent|TestFixture'
 
-1. Reads `X-Authentik-Username` (or `X-Forwarded-Preferred-Username`) from the
-   request headers.
-2. If present, creates an `Identity{Username, Email, Groups}` in the request
-   context.
-3. If absent (no forward-auth headers), returns `401 Unauthorized` — except for
-   `/healthz` (unauthenticated, for kubelet probes).
+# Tier 2 — Playwright E2E (blocking; needs node + one-time browser install):
+cd e2e && npx playwright install chromium
+npx playwright test
+```
 
-> **Healthz:** Kubelet liveness/readiness probes must hit `/healthz`, NOT
-> `/workflows` (which requires Authentik headers the kubelet doesn't send).
-
----
-
-## Creating workflows from the UI
-
-There are two ways to create a new workflow:
-
-### Option 1: Form-based (gate-centric)
-
-Click **"+ New Workflow"** on the workflow list page:
-
-1. **Select a gate** — cards showing the gate's structure (prepare → agent →
-   gate → deploy) and which plugins it uses.
-2. **Fill in source details** — repo URL, branch, language.
-3. **The gate determines the plugins automatically** — e.g. selecting "Wiki
-   Lint" pre-fills `rig-emit` (prepare), `wiki-lint` (gate), `git-push` (deploy),
-   and the `/skills/wiki/SKILL.md` skill.
-
-This creates a **declarative** workflow (prepare → agent → deploy).
-
-### Option 2: Canvas editor (graph-native)
-
-Click **"⊞ Canvas Editor"** on the workflow list page to open the full
-visual graph editor:
-
-1. **Enter a workflow name** and **source details** (repo URL, branch,
-   language) in the top bar.
-2. **Drag node types** from the left palette onto the canvas (plugin, agent,
-   gate, branch, dapr-state-get/set, dapr-publish, vela-app, flux-reconcile).
-3. **Connect nodes** by dragging between their handles to create edges. Set
-   edge conditions (green, failed, changed, always) in the right-side config
-   panel.
-4. **Configure each node** — click a node to edit its config (name, args,
-   model, skill, gate, etc.) in the right panel.
-5. **Save** — creates a new graph-native Workflow CR (`POST /api/workflows`).
-
-This creates a **graph-native** workflow with `spec.graph` set. The canvas is
-and rendered read-only (the graph-edit PUT surface is not part of the creation flow).
-
-The canvas editor is shared with the Pipeline editor (deprecated CRD) — same
-node palette, drag-and-drop, edge drawing, and config panel. See
-[Graph-Native Workflows](./Graph-Native-Workflows) and
-[Node Type Reference](./Node-Type-Reference) for the graph model and node types.
-
-### Gate catalog (form-based creation)
-
-| Gate | Prepare | Gate | Deploy | Skill |
-|---|---|---|---|---|
-| **wiki-lint** | rig-emit | wiki-lint | git-push | `/skills/wiki/SKILL.md` |
-| **pr-review** | pr-fetch | pr-review | post-review | `/skills/pr-review/SKILL.md` |
-| **fork-maintenance** | merge-sync | fork-maintenance | fork-merge-deploy | `/skills/fork-maintenance/SKILL.md` |
-| **noop** (passthrough) | — | — | — | (deterministic-only) |
+The E2E suite boots the fixture UI itself and covers the wall answer, the
+runs spine, the waterfall proportions, the live position, and — the spine —
+a lifecycle event injected through `/dapr/events` reaching an open wall
+over SSE without reload.
 
 ---
 
-## Workflow creation (UI only)
+## Tutorial — five minutes with the fixture world
 
-Workflows are created on the **New Workflow** page (`/workflows/new`): pick a
-WorkflowTemplate, supply name, schedule, and scope (label/repos/wiki). The
-created CR is a thin `{templateRef, source, config}` instance — the UI and the
-worker resolve the template's pipeline shape. The owner label is stamped from
-the authenticated identity, so the instance is always visible to its creator.
-There is no GitOps/YAML workflow path (dismantled); the chart, CRDs,
-templates, tasks, and plugins remain Flux-managed.
+1. `go run ./cmd/harmostes-ui -fixture` and open the wall. Three cards:
+   two review subjects (⟡) and one deterministic subject. One review card
+   is mid-flight.
+2. Click into the mid-flight run (`attempt-pr-review-demo-43c2`). The
+   graph shows `prepare` settled, `agent` pulsing (the live position),
+   `gate`/`deploy` pending. The waterfall — if present — only shows
+   settled work.
+3. Open the terminal run (`attempt-pr-review-demo-42a1`). All four nodes
+   settled; the waterfall shows five lanes (queue+pod + four nodes) with
+   the 13-minute agent bar visibly dominant. Hover a node: the panel
+   shows its state, duration, and run.
+4. Without reloading, from another terminal inject an event exactly the
+   way daprd would:
 
-## API
+   ```bash
+   curl -s -X POST localhost:8083/dapr/events -H 'Content-Type: application/json' -d '{
+     "specversion": "1.0", "id": "t1", "source": "tutorial",
+     "type": "harmostes.lifecycle",
+     "data": {"event": "node.completed", "pipeline": "pr-review-demo",
+              "attempt": "attempt-pr-review-demo-43c2", "node": "agent",
+              "outputs": {"model": "demo-model", "attempts": 1, "turns": 42,
+                          "usage": {"input_tokens": 123, "output_tokens": 456}}}
+   }'
+   ```
 
-The UI also exposes a JSON API (used by the canvas editor and programmatic
-access):
-
-| Method | Path | Description |
-|---|---|---|
-| GET | `/api/workflows` | List workflows (filtered by owner) |
-| POST | `/api/workflows` | Create a new graph-native workflow (canvas) |
-| GET | `/api/workflows/{name}/graph` | Get the workflow's graph (compiled or native) |
-| GET | `/api/gates` | List the gate catalog |
-| POST | `/api/workflows/{name}/trigger` | Trigger an immediate run |
-| POST | `/api/workflows/{name}/toggle` | Enable/disable |
-| DELETE | `/api/workflows/{name}` | Delete a workflow |
-| GET | `/api/workflows/{name}/runs` | List runs |
-| GET | `/api/workflows/{name}/runs/{run}/logs` | Stream logs |
-| GET | `/api/workflows/{name}/events` | SSE event stream |
-
-All API endpoints require authentication (same Authentik forward-auth).
-
----
-
-## See also
-
-- [Getting Started](./Getting-Started) — creating workflows
-- [Workflow CRD Reference](./Workflow-CRD-Reference) — the `owner` label
-- [Deployment](./Deployment) — configuring the UI in the Helm chart
-- [Architecture](./Architecture) — the UI component
+   The wall re-renders with `demo-model` and the turn count — no reload.
+   That is ADR-0006 observed end-to-end: the browser is told, it never
+   asks.
+5. Trace what you just saw: the event ingress published to the hub, the
+   hub woke the wall's SSE stream, the stream re-rendered the fragment
+   from the ledger (plus the event-sourced usage cache). Same one-template
+   truth the page used on first paint.
