@@ -849,9 +849,9 @@ fragmenting history.'
       }
 
       // internal/attempt/lifecycle.go
-      // Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome
+      // Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult
       lifecycle = component 'lifecycle.go' {
-        description 'No doc comment. Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome'
+        description 'No doc comment. Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult'
       }
     }
 
@@ -990,7 +990,7 @@ Component CR) so this client never talks to Valkey directly.'
       }
 
       // internal/graph/executor.go
-      // Exports: MaxIterations, DefaultStateStore, DefaultPubSub, LifecycleTopic, DeadLetterTopic, type LifecycleEvent, type DeadLetterEvent, type ExecutionResult, type GraphExecutor, type WorkflowContext, type GraphExecutorOption, func WithTimeline, func WithStateStore, func WithPubSub, func WithLogger, func WithProvenance, func WithBindings, func WithRunID, func WithAttemptName, func WithWorkflowContext
+      // Exports: MaxIterations, DefaultStateStore, DefaultPubSub, LifecycleTopic, DeadLetterTopic, type LifecycleEvent, type DeadLetterEvent, type ExecutionResult, type GraphExecutor, type WorkflowContext, type GraphExecutorOption, func WithTimeline, func WithStateStore, func WithPubSub, func WithLogger, func WithProvenance, func WithBindings, func WithRunID, func WithAttemptName, func WithOnNodeResult
       executor = component 'executor.go' {
         description 'Package graph - graph executor: walks the pipeline graph, resolves node
 inputs, executes nodes via the registry, follows conditional edges (including
