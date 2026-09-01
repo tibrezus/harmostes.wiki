@@ -190,8 +190,10 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_naming_go["`naming.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_pipeline_view_go["`pipeline_view.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_platforms_go["`platforms.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_run_graph_go["`run_graph.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_runs_go["`runs.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_server_go["`server.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_sse_go["`sse.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_templates_ui_go["`templates_ui.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_wall_go["`wall.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_workflow_graph_go["`workflow_graph.go`"]
@@ -1153,7 +1155,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-18: github.com/tibrezus/harmostes/internal/ui (package_library, go)
     githubComTibrezusHarmostesInternalUi = container 'github.com/tibrezus/harmostes/internal/ui' {
-      description 'RIG comp-18: package_library. (go). 17 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
+      description 'RIG comp-18: package_library. (go). 19 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1203,7 +1205,7 @@ interface for managing Workflow CRs. It reads user identity from Authentik
 forward-auth headers and proxies to the Kubernetes API, filtering all queries
 by the harmostes.dev/owner label so each user sees only their own workflows.'
       }
-      // 10 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, runs.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go
+      // 12 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, run_graph.go, runs.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go
     }
 
     // RIG comp-19: github.com/tibrezus/harmostes/internal/webhook (package_library, go)
