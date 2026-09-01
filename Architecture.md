@@ -552,7 +552,7 @@ model {
       description 'RIG comp-1: package_library. (go). 11 source files. 1 test.'
 
       // api/v1alpha1/attempt_types.go
-      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type ReviewClaimStatus, type RunRecord, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
+      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type ReviewClaimStatus, type RunRecord, func TotalRuns, func TotalNodeResults, func TotalEvidence, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
       attemptTypes = component 'attempt_types.go' {
         description 'Package v1alpha1 - Attempt CRD (ADR-0005).
 
