@@ -56,6 +56,22 @@ attempt.
   semantics and the clean completion rule (validated / superseded / terminally
   failed).
 
+## Incremental arrival (amended by #297)
+
+Before the first run finishes, the history is still authoritative but thin. The
+ledger therefore accepts **incremental writes**: the worker records each node
+result into `status.nodeResults` as its envelope is synthesized — not only at
+attempt completion. Semantics:
+
+- The ledger is keyed `(NodeID, RunID)`; appending a new key preserves retry
+  history (one pod = one run = one envelope), replacing an existing key is
+  idempotent (a re-delivered outcome upserts, never duplicates).
+- `RecordRunOutcome` uses the same upsert path — completion is a write like any
+  other, so the ledger cannot diverge from what arrived incrementally.
+- Consumers (the run-detail timeline graph, live position) read the ledger
+  directly and advance node-by-node; the graph stream accelerates freshness,
+  never determines state.
+
 ## Consequences
 
 - Harmostes is the system of orchestration record; it does not try to replace the

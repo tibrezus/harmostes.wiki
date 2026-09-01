@@ -54,3 +54,7 @@ comment exists on the bound issue tracker.
   is reference-backed and binding-linked.
 - The UI, policy engine, and dead-letter/retry paths all read the same envelope
   contract.
+- Amended by #298: every envelope carries `durationMs` (measured by the
+  executor, persisted through the Attempt CR — the CRD schema must carry the
+  field or the API server prunes it; guarded by the CRD-conformance test,
+  #300). The run-detail timing waterfall renders wall-clock share from it.
