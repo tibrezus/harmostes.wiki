@@ -990,7 +990,7 @@ Component CR) so this client never talks to Valkey directly.'
       }
 
       // internal/graph/executor.go
-      // Exports: MaxIterations, DefaultStateStore, DefaultPubSub, LifecycleTopic, DeadLetterTopic, type LifecycleEvent, type DeadLetterEvent, type ExecutionResult, type GraphExecutor, type WorkflowContext, type GraphExecutorOption, func WithTimeline, func WithStateStore, func WithPubSub, func WithLogger, func WithProvenance, func WithBindings, func WithRunID, func WithWorkflowContext, func NewGraphExecutor
+      // Exports: MaxIterations, DefaultStateStore, DefaultPubSub, LifecycleTopic, DeadLetterTopic, type LifecycleEvent, type DeadLetterEvent, type ExecutionResult, type GraphExecutor, type WorkflowContext, type GraphExecutorOption, func WithTimeline, func WithStateStore, func WithPubSub, func WithLogger, func WithProvenance, func WithBindings, func WithRunID, func WithAttemptName, func WithWorkflowContext
       executor = component 'executor.go' {
         description 'Package graph - graph executor: walks the pipeline graph, resolves node
 inputs, executes nodes via the registry, follows conditional edges (including
@@ -1172,9 +1172,9 @@ for state, secrets, and pub/sub operations.'
       }
 
       // internal/ui/events.go
-      // Exports: type Event, type EventHub, func NewEventHub, func Subscribe, func Publish, func SubscriberCount
+      // Exports: type Event, type EventHub, func NewEventHub, func Subscribe, func SubscribeFilter, func Publish, func SubscriberCount
       events = component 'events.go' {
-        description 'No doc comment. Exports: type Event, type EventHub, func NewEventHub, func Subscribe, func Publish, func SubscriberCount'
+        description 'No doc comment. Exports: type Event, type EventHub, func NewEventHub, func Subscribe, func SubscribeFilter, func Publish, func SubscriberCount'
       }
 
       // internal/ui/k8s.go
