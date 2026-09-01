@@ -14,6 +14,7 @@ graph TB
     Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-ui" }
     Harmostes.GithubComTibrezusHarmostesInternalController@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/controller" }
     Harmostes.GithubComTibrezusHarmostesInternalWebhook@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/webhook" }
+    Harmostes.GithubComTibrezusHarmostesInternalUiFixture@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ui/fixture" }
     Harmostes.GithubComTibrezusHarmostesInternalUi@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ui" }
     Harmostes.GithubComTibrezusHarmostesInternalGraph@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/graph" }
     Harmostes.GithubComTibrezusHarmostesVersion@{ shape: rectangle, label: "github.com/tibrezus/harmostes/version" }
@@ -39,6 +40,7 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesInternalK8s -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalReview -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
+  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalWebhook -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
@@ -53,6 +55,7 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalUi
+  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalUiFixture
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAttempt
@@ -84,11 +87,13 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
   Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalWorker
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalGraph
+  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalReview
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
+  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalUi
 ```
 
 ## Source Files
@@ -199,6 +204,9 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_workflow_graph_go["`workflow_graph.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_workflows_go["`workflows.go`"]
   end
+  subgraph comp_github_com_tibrezus_harmostes_internal_ui_fixture["`github.com/tibrezus/harmostes/internal/ui/fixture (package_library)`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_fixture_fixture_go["`fixture.go`"]
+  end
   subgraph comp_github_com_tibrezus_harmostes_internal_webhook["`github.com/tibrezus/harmostes/internal/webhook (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_webhook_webhook_go["`webhook.go`"]
   end
@@ -233,10 +241,13 @@ graph TB
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_graph
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
   comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
-  comp_github_com_tibrezus_harmostes_internal_webhook -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
+  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
+  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
+  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ui
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
   comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
+  comp_github_com_tibrezus_harmostes_internal_webhook -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
@@ -254,6 +265,7 @@ graph TB
   comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
   comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
   comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ui
+  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ui_fixture
   comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
   comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
@@ -472,6 +484,15 @@ graph TB
   end
 ```
 
+### fixture
+
+```mermaid
+graph TB
+  subgraph HarmostesGithubComTibrezusHarmostesInternalUiFixture["`github.com/tibrezus/harmostes/internal/ui/fixture`"]
+    HarmostesGithubComTibrezusHarmostesInternalUiFixture.Fixture@{ shape: rectangle, label: "fixture.go" }
+  end
+```
+
 ### webhook
 
 ```mermaid
@@ -512,7 +533,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 21 components, 59 edges, 4 entrypoints, 17 test definitions.
+// 22 components, 63 edges, 4 entrypoints, 18 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -524,7 +545,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 21 build-target components (4 executables, 17 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 32 external packages. 17 test definitions covering 17/21 components.'
+    description 'harmostes. 22 build-target components (4 executables, 18 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 35 external packages. 18 test definitions covering 18/22 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -713,7 +734,7 @@ in-cluster identity (service account + image pull secret).'
 
     // RIG comp-4: github.com/tibrezus/harmostes/cmd/harmostes-ui (executable, go)
     githubComTibrezusHarmostesCmdHarmostesUi = container 'github.com/tibrezus/harmostes/cmd/harmostes-ui' {
-      description 'RIG comp-4: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/ui, github.com/tibrezus/harmostes/version.'
+      description 'RIG comp-4: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/ui, github.com/tibrezus/harmostes/internal/ui/fixture, github.com/tibrezus/harmostes/version.'
 
       // cmd/harmostes-ui/main.go
       main3 = component 'main.go' {
@@ -726,8 +747,8 @@ identity headers (X-Authentik-Username, X-Authentik-Email, X-Authentik-Groups)
 on every authenticated request. The UI extracts the username and filters all
 k8s queries by the harmostes.dev/owner label.
 
-For local development without Authentik, set HARMOSTES_DEV_USER to bypass
-identity extraction.
+For local development without Authentik, run with -fixture (identity is
+injected as the fixture dev user) or send the X-Harmostes-Dev-User header.
 
 Flags:
 
@@ -1208,9 +1229,26 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
       // 12 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, run_graph.go, runs.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go
     }
 
-    // RIG comp-19: github.com/tibrezus/harmostes/internal/webhook (package_library, go)
+    // RIG comp-19: github.com/tibrezus/harmostes/internal/ui/fixture (package_library, go)
+    githubComTibrezusHarmostesInternalUiFixture = container 'github.com/tibrezus/harmostes/internal/ui/fixture' {
+      description 'RIG comp-19: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/ui.'
+
+      // internal/ui/fixture/fixture.go
+      // Exports: DevUser, func Objects, func Attempts, func Scheme, func DevIdentity, func NewServer
+      fixture = component 'fixture.go' {
+        description 'Package fixture seeds a deterministic synthetic world through the same
+construction path production uses (ui.New over a controller-runtime
+client.Client). It powers three consumers at once - harmostes-ui -fixture
+local development, the goquery component tests, and (later) the Playwright
+E2E target - so all three exercise identical data. Milestone  of #290.
+The world is deliberately synthetic: nothing here copies a real
+repositorys workflow spec.'
+      }
+    }
+
+    // RIG comp-20: github.com/tibrezus/harmostes/internal/webhook (package_library, go)
     githubComTibrezusHarmostesInternalWebhook = container 'github.com/tibrezus/harmostes/internal/webhook' {
-      description 'RIG comp-19: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+      description 'RIG comp-20: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/webhook/webhook.go
       // Exports: type Handler, func NewHandler, type PushEvent, type PullRequestEvent, func ServeHTTP
@@ -1220,9 +1258,9 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
     }
 
-    // RIG comp-20: github.com/tibrezus/harmostes/internal/worker (package_library, go)
+    // RIG comp-21: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-20: package_library. (go). 5 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-21: package_library. (go). 5 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1261,9 +1299,9 @@ with the Workflows spec.agent.'
       }
     }
 
-    // RIG comp-21: github.com/tibrezus/harmostes/version (package_library, go)
+    // RIG comp-22: github.com/tibrezus/harmostes/version (package_library, go)
     githubComTibrezusHarmostesVersion = container 'github.com/tibrezus/harmostes/version' {
-      description 'RIG comp-21: package_library. (go). 1 source file. no tests.'
+      description 'RIG comp-22: package_library. (go). 1 source file. no tests.'
 
       // version/version.go
       // Exports: func String
@@ -1288,6 +1326,7 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalDapr 'imports'
   githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalK8s 'imports'
   githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalUi 'imports'
+  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalUiFixture 'imports'
   githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesVersion 'imports'
   githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalDapr 'imports'
@@ -1326,6 +1365,9 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalGraph 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesVersion 'imports'
   githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalAgent 'imports'
+  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesApiV1alpha1 'imports'
+  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesInternalK8s 'imports'
+  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesInternalUi 'imports'
   githubComTibrezusHarmostesInternalWebhook -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalDapr 'imports'
@@ -1430,6 +1472,11 @@ views {
 
   view viewGithubcomtibrezusharmostesinternalui of githubComTibrezusHarmostesInternalUi {
     title 'github.com/tibrezus/harmostes/internal/ui — Components'
+    include *
+  }
+
+  view viewGithubcomtibrezusharmostesinternaluifixture of githubComTibrezusHarmostesInternalUiFixture {
+    title 'github.com/tibrezus/harmostes/internal/ui/fixture — Components'
     include *
   }
 
