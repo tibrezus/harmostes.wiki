@@ -102,11 +102,25 @@ record time (oversize opaque payloads dropped; oversize summaries
 truncated).
 
 **What the amendment changes:** "canonical history on the CR" means *the
-render window plus totals* on the CR; the *durable log* is the timeline
-store, which receives node-boundary events per run regardless of
-compaction. Every CR consumer was audited tail-safe: the run graph resolves
-latest-envelope-per-node by `ProducedAt` (the current cycle is always
-inside the window), the live-position pulse scans only for a running run
-(recent by definition), and counts read the totals helpers. Direct log
-links into runs compacted beyond the 400-deep window return 404 — the one
-disclosed loss, acceptable at that depth.
+render window plus totals* on the CR, with `compactedThrough` marking the
+boundary of what the ledger retains.
+
+**Retention honesty (r2 correction):** the CR tail + counters are the only
+durable record. The timeline store receives node-boundary events per run but
+is explicitly "evidence, not audit" with a 7-day TTL (DefaultTTL) — it
+bridges compaction for about a week, then those events expire too. Beyond
+that window, compacted-away entries are genuinely gone; the counters say how
+many, `compactedThrough` says until when, and nothing says which. This is an
+accepted trade: an unbounded ledger kills the attempt outright (etcd 1.5MB —
+the failure that motivated this amendment), while bounded loss degrades
+history depth only.
+
+Every CR consumer was audited tail-safe: the run graph resolves
+latest-envelope-per-node by `ProducedAt` (count caps aside, byte-side
+eviction may enter the current cycle on extreme fan-out graphs — nodes then
+render pending mid-run, the disclosed degradation), the live-position pulse
+scans only for a running run (recent by definition), and counts read the
+totals helpers. Direct log links and run redirects into names compacted
+beyond the 400-deep window return 404 — disclosed loss, acceptable at that
+depth. The envelope byte budget (1MiB estimated, whole-status ≈1.1MB) keeps
+every patch structurally under etcd's 1.5MB request limit.
