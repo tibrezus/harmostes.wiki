@@ -1269,9 +1269,9 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
 
       // internal/worker/dispatch.go
-      // Exports: type Dispatcher, type DispatchConfig, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow
+      // Exports: type Dispatcher, type DispatchConfig, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow
       dispatch = component 'dispatch.go' {
-        description 'No doc comment. Exports: type Dispatcher, type DispatchConfig, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow'
+        description 'No doc comment. Exports: type Dispatcher, type DispatchConfig, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow'
       }
 
       // internal/worker/pipeline.go
