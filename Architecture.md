@@ -1054,9 +1054,9 @@ Registry.Register.'
       description 'RIG comp-13: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/k8s/job.go
-      // Exports: type AttemptJobParams, func BuildJob, func ListActiveJobs
+      // Exports: type AttemptJobParams, type ConfigMapMount, func BuildJob, func ListActiveJobs
       job = component 'job.go' {
-        description 'No doc comment. Exports: type AttemptJobParams, func BuildJob, func ListActiveJobs'
+        description 'No doc comment. Exports: type AttemptJobParams, type ConfigMapMount, func BuildJob, func ListActiveJobs'
       }
 
       // internal/k8s/k8s.go
