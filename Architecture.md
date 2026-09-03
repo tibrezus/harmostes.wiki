@@ -666,9 +666,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/reviewready.go
-      // Exports: OneShotRunBound, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
+      // Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
       reviewready = component 'reviewready.go' {
-        description 'No doc comment. Exports: OneShotRunBound, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
+        description 'No doc comment. Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
       }
 
       // api/v1alpha1/template.go
@@ -877,9 +877,9 @@ fragmenting history.'
       }
 
       // internal/attempt/claim.go
-      // Exports: func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func LiveReviewClaims
+      // Exports: ErrDeadDispatchBreaker, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims
       claim = component 'claim.go' {
-        description 'No doc comment. Exports: func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func LiveReviewClaims'
+        description 'No doc comment. Exports: ErrDeadDispatchBreaker, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims'
       }
 
       // internal/attempt/lifecycle.go
