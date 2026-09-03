@@ -8,7 +8,9 @@ The UI is a Go HTTP server (HTMX + server-side templates, no JavaScript
 build) that renders the Canonical Orchestration History (ADR-0005): the
 wall, the runs spine, and the read-only workflow catalog. It is
 **observe-only by construction** — it has no write routes; configuration
-happens in GitOps YAML, execution happens in the kernel.
+happens in GitOps YAML, execution happens in the kernel. Its visual
+language is the v2 operations console — see
+[UI Design System](./UI-Design-System).
 
 ---
 
@@ -27,11 +29,15 @@ non-external node in topological order while a RunRecord is `running`. It
 pulses (`rg-pulse`). When the attempt settles, the ticker behind the stream
 stops — an idle open tab costs nothing.
 
-**Multi-tenancy is a label filter.** Authentik's proxy injects
-`X-Authentik-Username` on every request; the UI filters all queries by the
-`harmostes.dev/owner` label. No identity header ⇒ 401. There is no
-authorization logic beyond the owner label, because there are no write
-surfaces to authorize.
+**Multi-tenancy is a label filter with an admin bypass.** Authentik's
+proxy injects `X-Authentik-Username` on every request; the UI scopes all
+queries by the `harmostes.dev/owner` label. No identity header ⇒ 401
+(rendered as a sign-in page for browsers). Members of
+`HARMOSTES_UI_ADMIN_GROUPS` (chart `ui.adminGroups`, default
+`harmostes-admins`, Authentik-authoritative headers only) see across all
+owner labels — the bypass exists because the label has churned
+historically and ownerless automation CRs would otherwise be invisible to
+everyone (#325). There are no write surfaces to authorize.
 
 **Duration is measured once, at the source.** Each envelope carries
 `durationMs` (executor-measured); the run-detail timing waterfall renders

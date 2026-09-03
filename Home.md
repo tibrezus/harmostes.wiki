@@ -39,6 +39,7 @@ Task-oriented recipes for specific goals.
 | [**Credential Management**](./Credential-Management) | Secrets, Dapr secret store, per-user tokens, ExternalSecrets |
 | [**Observability Setup**](./Observability) | OTel traces, metrics, logs, SigNoz integration |
 | [**Web UI & Multi-Tenancy**](./Web-UI) | The web interface, Authentik SSO, per-user isolation |
+| [**UI Design System**](./UI-Design-System) | The v2 operations-console principles — table-first, failed-first, copied from the orchestration canon |
 | [**Cut a Stable Release**](./How-to-Cut-a-Stable-Release) | Tag → release.yml → artifacts (images, chart, CLI) |
 | [**Pin Prod to a Stable Image**](./How-to-Pin-Prod-to-a-Stable-Image) | Take prod off the dev channel (and back) |
 | [**Backport a Fix**](./How-to-Backport-a-Fix) | Carry an upstream fix onto the release row |
