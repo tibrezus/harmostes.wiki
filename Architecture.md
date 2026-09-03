@@ -1258,7 +1258,7 @@ for managing Workflows, Jobs, and Secrets.'
       }
 
       // internal/ui/server.go
-      // Exports: type Server, func New, func SetDaprClient, func Routes
+      // Exports: type Server, func SetAdminGroups, func ParseAdminGroups, func New, func SetDaprClient, func Routes
       server = component 'server.go' {
         description 'Package ui implements the harmostes-ui HTTP server: a self-service web
 interface for managing Workflow CRs. It reads user identity from Authentik
