@@ -34,6 +34,23 @@ completes or fails on its own; the kernel never kills it. A finite duration
   covers deaths we cannot prevent — crashes, OOM, node loss — by making the
   successor continue rather than restart.
 
+## Decision 3 (2026-09-04, #336): the 5–10 minute review budget
+
+Measured on a live session: 29.6 min = 71 sequential LLM round-trips (~25 s
+each) — chunked file re-reads, full-filesystem methodology hunts, and a cold
+Go toolchain (`go test -race` with empty caches; the single longest op).
+Prepare itself takes 6 s. The lever is **round-trip count**, not model speed:
+
+- `spec.cache` is now **implemented**: `cache.pvc` + `cache.go`/`cache.npm`
+  mounts the shared cache at `/toolchain-cache` and points GOCACHE/
+  GOMODCACHE/npm_config_cache at it — warm verification in seconds.
+- The agent handoff brief carries the **run clock** (hard bound or the
+  ~10-minute soft target) so the model paces itself and always writes the
+  review.
+- Task contract (ops config): precomputed architecture context (wiki/RIG
+  attached to the workflow), whole-file reads, ≤2 mutation probes, skill
+  path stated inline, review written by minute 8.
+
 ## Safety properties
 
 - **Single writer**: exactly-once dispatch (ADR-0006) means one alive run per attempt — resume never faces concurrent writers.
