@@ -101,6 +101,8 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0003 — External System Bindings](./ADR-0003-external-system-bindings)
 - [ADR-0004 — Node Result Envelope and Claims](./ADR-0004-node-result-envelope-and-claims)
 - [ADR-0005 — Canonical Orchestration History](./ADR-0005-canonical-orchestration-history)
+- [ADR-0006 — Event-Armed Review-Ready Gate](./ADR-0006-Event-Armed-Review-Ready-Gate)
+- [ADR-0008 — Attempt-Scoped Resumption](./ADR-0008-Attempt-Scoped-Resumption)
 
 ## Legacy & reference docs
 
