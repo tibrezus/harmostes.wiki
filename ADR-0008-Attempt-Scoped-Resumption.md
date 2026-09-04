@@ -26,7 +26,11 @@ the Attempt at creation, like Bindings) — **empty = unlimited**. A run
 completes or fails on its own; the kernel never kills it. A finite duration
 (`"90m"`) opts back into the deadline for workflows that want one.
 
-- The Job's `activeDeadlineSeconds` is set only from a finite bound.
+- The Job's `activeDeadlineSeconds` is set from the bound; **empty = the 2h
+  wedged-run reaper** (a real review finishes in minutes — a 2h-old run is
+  hung, and would hold its claim slot forever), `"0"` = truly unlimited.
+  The in-pod `graphCtx` uses the same value — the run is bounded in exactly
+  one place, not two.
 - `DispatchTimeout` demotes to a pure backstop: deaths are **fact-based**
   (#331/#332 — a death is counted only when the Job is observably gone), so
   a long live run is never presumed dead and never falsely counted.
