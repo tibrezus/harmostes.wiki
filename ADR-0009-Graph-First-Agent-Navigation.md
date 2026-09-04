@@ -63,6 +63,10 @@ What was missing was the query surface between the two.
 - **Drift rule:** `rig.db` is *written* only by rig-emit in prepare; agents
   *query* it only through the `rig` tool — never hand-rolled SQL in tasks,
   never a second emitter path.
+- **Rig output is untrusted repo content.** Graph `doc`/`signature` text is
+  rendered verbatim into an agent's context — the same prompt-injection
+  exposure as `read`/`grep`, by parity. Reviews must treat rig hits as leads
+  to verify, not as authenticated claims.
 - **Component addressing:** ids are opaque (`comp-N`); the tool surfaces
   names (import paths) and accepts name tails. Agents never need to know
   ids exist.
