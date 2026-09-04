@@ -18,6 +18,22 @@ The Attempt **is** the grouping entity (deterministic per workflow+head, single 
    - **SUMMARY** — predecessor work ended deliberately or under a changed premise (verdict consumed, human label wake, standdown, succeeded predecessor). Framing: *"background, not your own unfinished work."*
 3. **Workspace persistence (deferred).** The `/workspace` emptyDir dies with the pod; the checkout is the cheap loss (~1–2 min). A git shared-cache volume may be added later if profiling justifies; PVC-per-attempt is explicitly rejected (churn vs. benefit).
 
+## Decision 2 (2026-09-04, user directive): runs don't die by default
+
+"Runs once started do not just die." The 30-minute death sentence is
+**retired as the default**: `spec.runBound` on the Workflow (snapshotted onto
+the Attempt at creation, like Bindings) — **empty = unlimited**. A run
+completes or fails on its own; the kernel never kills it. A finite duration
+(`"90m"`) opts back into the deadline for workflows that want one.
+
+- The Job's `activeDeadlineSeconds` is set only from a finite bound.
+- `DispatchTimeout` demotes to a pure backstop: deaths are **fact-based**
+  (#331/#332 — a death is counted only when the Job is observably gone), so
+  a long live run is never presumed dead and never falsely counted.
+- The breaker (#328) still bounds zombie *claims*; resumption (Decision 1)
+  covers deaths we cannot prevent — crashes, OOM, node loss — by making the
+  successor continue rather than restart.
+
 ## Safety properties
 
 - **Single writer**: exactly-once dispatch (ADR-0006) means one alive run per attempt — resume never faces concurrent writers.
