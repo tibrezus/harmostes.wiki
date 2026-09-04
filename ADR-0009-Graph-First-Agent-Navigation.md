@@ -1,0 +1,74 @@
+# ADR-0009: Graph-First Agent Navigation
+
+**Status:** accepted (2026-09-04)
+**Decides:** how workflow agents locate code — structured queries over the
+project graph instead of filesystem grep expeditions.
+**Evidence:** #336 measurement — a focused review session spends ~93% of wall
+clock in LLM inference and ~13 of 33 tool calls on code archaeology; #337 is
+the implementation.
+
+## Context
+
+Minimal initial context was a deliberate choice: the task carries the diff and
+facts, not bulk code. The cost showed up in the session transcripts: agents
+answered "where is X / what uses Y" with grep expeditions — 10+ round trips of
+~25 s each, mostly spent re-deriving architecture the project already knows.
+
+The pieces to fix this already existed:
+
+- `rig.db` — the RIG standard's canonical SQLite artifact (components as
+  build targets, dependency edges, files, symbols with an FTS5 index),
+  written by `emit-rig.py` next to the rig.json it already produces. The
+  worker image ships the emitter plus the Go toolchain and python3 it needs.
+- pi extensions — loaded via `-e` in `PiArgs` (the `litellm-provider`
+  pattern); the worker image stages them under `/extensions`.
+
+What was missing was the query surface between the two.
+
+## Decision
+
+1. **One tool, structured commands.** `extensions/rig-query` registers a
+   single `rig` tool: `overview | component | search | files | deps`.
+   Every result is token-capped (~1.6 KB). A targeted question costs a few
+   hundred tokens — "file:line precision for a few hundred tokens" is the
+   contract the tool is measured against.
+2. **Search is substring-honest.** FTS5 ranks exact tokens; a LIKE sweep is
+   merged in so camelCase names are findable (`envelope` must find
+   `NodeResultEnvelope` — FTS alone tokenizes on non-alphanumerics only).
+3. **SHA-exact by construction.** The graph a review navigates is generated
+   from the PR's head-SHA checkout in prepare (ops configmap `workspace.sh`),
+   never from the wiki's synced copy — that one describes the default branch
+   and may be stale by any number of merged PRs. Reviews navigate the code
+   they review. Best-effort + time-boxed (180 s): a graph-less review
+   proceeds on bash; prepare never fails here.
+4. **Always loaded, graceful degradation.** `PiArgs` loads the extension
+   unconditionally; with no `rig.db` in the workspace the tool reports
+   absence and the agent navigates as before. No workflow config is needed
+   to adopt it; nothing breaks when the graph is absent.
+5. **The task owns the contract.** The pr-review task instructs: `rig
+   overview` first, `rig search` for location, read only the ranges search
+   names, no grep/find expeditions for "where is X". The call budget drops
+   25 → ~12 accordingly. The tool replaces *orientation* greps — bash stays
+   for reading ranges, targeted probes, and everything a graph cannot see.
+
+## Consequences
+
+- **Expected:** the archaeology class (~13 calls) collapses to 2–3 rig
+  queries; with the call budget at ~12, review sessions approach the
+  5-minute target at current model latencies.
+- **The wiki's rig artifacts keep their job** — durable, CI-synced copies
+  published through wiki-lint (deterministic skip). Reviews do not consume
+  them for navigation; `rig_path`/`c4_path` in pr-context remain background
+  reading for design-level (huge-scope) reviews.
+- **Drift rule:** `rig.db` is *written* only by rig-emit in prepare; agents
+  *query* it only through the `rig` tool — never hand-rolled SQL in tasks,
+  never a second emitter path.
+- **Component addressing:** ids are opaque (`comp-N`); the tool surfaces
+  names (import paths) and accepts name tails. Agents never need to know
+  ids exist.
+
+## Validation
+
+Live acceptance: a pr-review run on rhesadox #1800 after deploy, read from
+the session transcript — archaeology calls must collapse to 2–3 `rig` calls
+without a verdict-quality regression.

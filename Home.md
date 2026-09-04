@@ -103,6 +103,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0005 — Canonical Orchestration History](./ADR-0005-canonical-orchestration-history)
 - [ADR-0006 — Event-Armed Review-Ready Gate](./ADR-0006-Event-Armed-Review-Ready-Gate)
 - [ADR-0008 — Attempt-Scoped Resumption](./ADR-0008-Attempt-Scoped-Resumption)
+- [ADR-0009 — Graph-First Agent Navigation](./ADR-0009-Graph-First-Agent-Navigation)
 
 ## Legacy & reference docs
 
