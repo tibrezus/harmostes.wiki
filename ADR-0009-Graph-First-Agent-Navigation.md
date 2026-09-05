@@ -29,8 +29,11 @@ What was missing was the query surface between the two.
 
 1. **One tool, structured commands.** `extensions/rig-query` registers a
    single `rig` tool: `overview | component | search | files | deps`.
-   Every result is token-capped (~1.6 KB). A targeted question costs a few
-   hundred tokens — "file:line precision for a few hundred tokens" is the
+   Every result is char-capped at 6000 chars (recalibrated r25: a full
+   overview of a 23-component repo renders ~2.7k chars ≈ 700 tokens — the
+   cap bounds the worst case, not the typical one). A targeted question
+   costs a few hundred tokens — "file:line precision for a few hundred
+   tokens" is the
    contract the tool is measured against.
 2. **Search is substring-honest.** FTS5 ranks exact tokens; a LIKE sweep is
    merged in so camelCase names are findable (`envelope` must find
