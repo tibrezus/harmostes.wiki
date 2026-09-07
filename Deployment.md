@@ -40,6 +40,13 @@ chart/
     rbac.yaml                    # controller + worker RBAC
     service.yaml                 # controller Service (webhook + metrics)
     serviceaccount.yaml          # ServiceAccounts
+    workflow-templates.yaml      # WorkflowTemplate CRs — rendered from values.workflowTemplates (ADR-0011)
+    tasks-configmap.yaml         # agent prompts — rendered from values.tasks (ADR-0011)
+    fork-maintenance.yaml        # fork-sync engine ConfigMaps — chart payload + values.forkMaintenance.defs (ADR-0011)
+    fork-conflict-resolver.yaml  # conflict resolver Deployment + Service — values.forkMaintenance.resolver (ADR-0011)
+    externalsecrets.yaml         # ExternalSecret CRs — rendered from values.credentials (ADR-0011)
+  fork-maintenance/              # the sync engine payload (scripts, checks, hooks, skill)
+  files/litellm-provider/        # pinned copy of extensions/litellm-provider/ (drift-gated in CI)
 ```
 
 Installing the chart once gives you:
@@ -48,8 +55,14 @@ Installing the chart once gives you:
 - The UI (always-on)
 - Dapr components (state store + pub/sub + secret store)
 - All CRDs
+- The WorkflowTemplate registry (from `values.workflowTemplates`)
+- The agent task prompts (from `values.tasks`)
+- The fork-maintenance engine + conflict resolver (from `values.forkMaintenance`)
+- The credentials (from `values.credentials`)
 
-Workflows are applied separately as `Workflow` CRs.
+Workflows (instances) are applied separately — created in the UI (ADR-0011:
+the chart + values carry everything else; see
+[ADR-0011](./ADR-0011-Helm-Chart-Owned-Deployment)).
 
 ---
 
@@ -138,6 +151,82 @@ skills:
 
 The worker's init container clones this repo into `/skills` on every pod. The
 agent reads its SKILL.md from there.
+
+---
+
+## The declarative layer (ADR-0011)
+
+Everything the workflows need beyond the kernel ships as chart values —
+k8s-config's `platform/harmostes/` is only the HelmRelease plus genuine
+infrastructure (valkey, HTTPRoute, CRD bootstrap, image automation). If a
+file there contains `bash`, `python`, or `typescript`, it is in the wrong
+repository.
+
+### `workflowTemplates` — the archetype registry
+
+```yaml
+workflowTemplates:
+  pr-review:
+    description: PR review (fetch PR → agent → pr-review → post review)
+    scope:
+    - name: label
+      kind: string
+      ...
+    prepare:
+      plugin:
+        name: workspace        # in-image built-in — no configMap ref
+    agent:
+      model: litellm/...
+      skill: /skills/pr-review/SKILL.md
+      taskTemplate:
+        name: pr-review
+        configMap: harmostes-tasks
+        key: pr-review.txt
+      gate:
+        plugin:
+          name: pr-review      # in-image built-in
+    deploy:
+      plugin:
+        name: post-review      # in-image built-in
+```
+
+Rendered into WorkflowTemplate CRs by `templates/workflow-templates.yaml`.
+Changing a template = change the value, release the chart, Flux reconciles.
+
+### `tasks` — agent task prompts
+
+```yaml
+tasks:
+  pr-review.txt: |
+    You are a pillar-driven adversarial PR reviewer ...
+```
+
+Rendered into the `harmostes-tasks` ConfigMap; `agent.taskTemplate` points at
+it by `configMap` + `key`.
+
+### `forkMaintenance` — engine flag + fork definitions
+
+```yaml
+forkMaintenance:
+  enabled: true
+  defs:                       # rendered into the fork-maintenance-defs ConfigMap
+    forgejo.yaml: |
+      name: forgejo
+      mode: mapping
+      ...
+  resolver:
+    enabled: true
+    image: ghcr.io/tibrezus/llm-wiki-controller:0.3.0
+```
+
+The engine itself (sync/subtree/mapping scripts, checks, hooks, skill) ships
+in the chart (`chart/fork-maintenance/`) — see
+[Fork Maintenance](./Fork-Maintenance).
+
+### `credentials` — ExternalSecrets as values
+
+See [Credential Management](./Credential-Management). Empty by default; the
+credential set is deployment-specific and lives in the GitOps HelmRelease.
 
 ---
 
@@ -237,10 +326,10 @@ The chart installs four CRDs:
 | `attempts.harmostes.dev` | Implementation Attempt history (ADR-0005) |
 | `connectionprofiles.harmostes.dev` | Connection profiles for external system bindings (ADR-0003) |
 
-> **Production note:** In production, the cluster CRDs are often managed by the
-> GitOps config repository (k8s-config), not the chart's `crds/` directory.
-> When the chart CRD and the cluster CRD differ, the cluster CRD wins (it was
-> applied first). Always sync both when changing CRD schema.
+> **Production note:** the cluster CRDs are synced from the kernel repo's
+> `chart/crds/` via the `harmostes-crds` Flux source — k8s-config holds zero
+> CRD bytes. When the chart CRD and the cluster CRD differ, the cluster CRD
+> wins (it was applied first). Always sync both when changing CRD schema.
 
 ---
 

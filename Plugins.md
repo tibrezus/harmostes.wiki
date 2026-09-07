@@ -41,7 +41,7 @@ prepare:
 The worker image ships reference plugins at `/usr/local/lib/harmostes/plugins/`.
 This is the simplest form — no extra setup needed.
 
-### 2. ConfigMap script
+### 2. ConfigMap script (legacy exception)
 
 ```yaml
 prepare:
@@ -50,9 +50,12 @@ prepare:
     configMap: harmostes-plugins    # script mounted into the worker image
 ```
 
-The worker resolves the plugin from a ConfigMap mounted at `/plugins`. Fastest
-to iterate; the worker image must already contain the script's runtime (bash,
-python, etc.).
+The worker resolves the plugin from a ConfigMap mounted at `/plugins`. Since
+ADR-0011 this form is a **legacy exception** for out-of-tree plugins that
+cannot ship in the image — every production plugin (`workspace`, `pr-review`,
+`post-review`, `fork-sync`) is a built-in. The chart's `pluginConfigMaps`
+value is the escape hatch; an unlisted ConfigMap plugin fails instantly with
+a missing file (#311), which is exactly why built-ins are the default.
 
 ### 3. Container image
 
@@ -212,12 +215,20 @@ Shipped in the worker image (`plugins/`):
 | Plugin | Role | Used by | Description |
 |---|---|---|---|
 | `rig-emit` | prepare | documentation-sync workflows | Universal multi-language RIG (Repo Intelligence Graph) generator. Clones the source repo, generates a structured code graph. |
+| `workspace` | prepare | pr-review workflows | Provisions the review workspace: PR context (metadata, diff, files, CI), clone at the reviewed head SHA, wiki + RIG when configured (ADR-0006/0009). |
+| `pr-review` | gate | pr-review workflows | Enforces the review.json output contract: decision, reviewed_sha == PR head, body ends with the verdict trailer. |
+| `post-review` | deploy | pr-review workflows | Posts the verdict comment, removes the trigger label; moved-head guard refuses to post a stale verdict (ADR-0006). |
+| `fork-sync` | prepare | fork-maintenance workflows | The sync engine entry point: merge/subtree/mapping modes over the fork definition. |
 | `wiki-lint` | gate | documentation-sync workflows | Full validation: markdownlint, RIG compliance, mermaid, likec4, health checks. |
-| `git-push` | deploy | documentation-sync workflows | Rebases onto `FETCH_HEAD`, union-merges changelog, pushes `HEAD:main`. |
-| `merge-sync` | prepare | fork-maintenance workflows | Merges the upstream release branch into the fork's release line. |
 | `fork-maintenance` | gate | fork-maintenance workflows | Validates conflict markers, patch signatures, build. |
+| `git-push` | deploy | documentation-sync workflows | Rebases onto `FETCH_HEAD`, union-merges changelog, pushes `HEAD:main`. |
 | `fork-merge-deploy` | deploy | fork-maintenance workflows | Merges the sync branch into the release branch, tags `v…-rezus.N`. |
 | `noop` | any | testing | Does nothing, returns `{"status":"ok"}`. |
+
+`workspace`, `pr-review`, `post-review`, and `fork-sync` moved into the
+kernel's `plugins/` tree and ship as worker-image built-ins (ADR-0011) —
+resolved by bare name, no ConfigMap wiring. The kernel repo is their home;
+the GitOps repo carries no plugin scripts.
 
 ---
 

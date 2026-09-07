@@ -67,9 +67,12 @@ prod continuously. Four files in the fork repo, zero platform machinery.
 whose definitions stay engine-shaped. Mapping-table defs are recognized
 and politely declined by the engine (self-hosted pointer).
 
-The def in k8s-config (`platform/harmostes/fork-maintenance/forks/`) is the
-**registry**: it states the mapping table, the patches/signatures, and the
-transport per row — one place where branch names exist.
+The def in the GitOps values (`values.forkMaintenance.defs` in the
+k8s-config HelmRelease, rendered into the `fork-maintenance-defs` ConfigMap
+by the chart — ADR-0011) is the **registry**: it states the mapping table,
+the patches/signatures, and the transport per row — one place where branch
+names exist. The engine itself (scripts, checks, hooks, skill) ships in the
+chart, not in GitOps.
 
 ## Why it collapsed to this shape
 

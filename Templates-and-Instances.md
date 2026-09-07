@@ -18,7 +18,7 @@ what each CRD holds and exactly how they merge.
 | **Kind** | `workflowtemplates.harmostes.dev/v1alpha1` | `workflows.harmostes.dev/v1alpha1` |
 | **Role** | Reusable **logic**: pipeline shape + its declared config dialect | Applied **configuration**: an instance of one template |
 | **Holds** | `spec.prepare/agent/deploy` + `spec.scope` | `spec.templateRef` + `spec.source` + `spec.config` |
-| **Who writes it** | Operators — k8s-config MR → Flux (GitOps YAML) | **Only the UI** — owner label stamped from the session |
+| **Who writes it** | Operators — chart values (`values.workflowTemplates`), shipped by chart release → Flux (ADR-0011) | **Only the UI** — owner label stamped from the session |
 | **Lifecycle** | Long-lived; improving it upgrades every instance | Cheap, disposable: create/trigger/toggle/delete in the UI |
 
 ```
@@ -56,8 +56,10 @@ owner of the instance-config surface:
 The pipeline shape — same field structure as the Workflow CR's declarative
 form ([Workflow CRD Reference](./Workflow-CRD-Reference)). A template must
 carry **full executable defaults** (model, taskTemplate with `configMap` +
-`key`, plugin configMaps) because instances inherit everything they don't
-override.
+`key`, plugin references) because instances inherit everything they don't
+override. Since ADR-0011 the plugins reference in-image built-ins by bare
+name — a `configMap:` ref in a plugin spec is a legacy exception, not the
+norm.
 
 ### Example
 

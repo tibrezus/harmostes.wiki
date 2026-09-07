@@ -107,10 +107,11 @@ Click **Create Workflow**. You land on the workflow detail page. Verify:
 
 ### What if no template fits?
 
-Templates are operator-maintained (k8s-config `workflow-templates.yaml`,
-visible in the UI under **Templates**). Add or change a template there via MR;
-instances pick it up on their next run. Templates are the reusable shapes —
-instances are cheap and always UI-created.
+Templates are operator-maintained **in the chart**
+(`values.workflowTemplates` in `chart/values.yaml`, visible in the UI under
+**Templates**). Add or change a template there, release the chart, and Flux
+reconciles it (ADR-0011); instances pick it up on their next run. Templates
+are the reusable shapes — instances are cheap and always UI-created.
 
 ---
 

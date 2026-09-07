@@ -105,6 +105,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0008 — Attempt-Scoped Resumption](./ADR-0008-Attempt-Scoped-Resumption)
 - [ADR-0009 — Graph-First Agent Navigation](./ADR-0009-Graph-First-Agent-Navigation)
 - [ADR-0010 — PR-Scoped Agent Sessions: Resume, Don't Rebuild](./ADR-0010-PR-Scoped-Agent-Sessions)
+- [ADR-0011 — Helm-Chart-Owned Deployment](./ADR-0011-Helm-Chart-Owned-Deployment)
 
 ## Legacy & reference docs
 
