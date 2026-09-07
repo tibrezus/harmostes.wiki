@@ -81,6 +81,18 @@ outright. A plain issue comment always renders, always carries the trailer
 (the merge currency), and is always pollable. The review event is best-effort
 UI sugar.
 
+## Session continuity (ADR-0010)
+
+Each PR owns **one agent session lineage**. A re-review round (new head SHA,
+re-label) and any interrupted run **resume** the lineage — the agent starts
+with its prior orientation and findings and receives a delta prompt ("head
+moved, re-review" / "previous run was interrupted — continue"), so the
+expensive prefix (repo map, CI reads, skill load) is paid once per PR, not
+once per round; the matching prefix also lets the provider-side prompt/KV
+cache hit. Fresh conversations start only on the first round, a corrupt
+session store, or an explicit human dismissal. Details:
+[ADR-0010](ADR-0010-PR-Scoped-Agent-Sessions.md).
+
 ## Related
 
 - [How-to-Run-PR-Review](How-to-Run-PR-Review.md) — the two-step procedure

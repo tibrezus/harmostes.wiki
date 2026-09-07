@@ -104,6 +104,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0006 — Event-Armed Review-Ready Gate](./ADR-0006-Event-Armed-Review-Ready-Gate)
 - [ADR-0008 — Attempt-Scoped Resumption](./ADR-0008-Attempt-Scoped-Resumption)
 - [ADR-0009 — Graph-First Agent Navigation](./ADR-0009-Graph-First-Agent-Navigation)
+- [ADR-0010 — PR-Scoped Agent Sessions: Resume, Don't Rebuild](./ADR-0010-PR-Scoped-Agent-Sessions)
 
 ## Legacy & reference docs
 
