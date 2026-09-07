@@ -300,6 +300,7 @@ graph TB
 ```
 
 ## Component Views
+
 ### v1alpha1
 
 ```mermaid
@@ -555,20 +556,6 @@ graph TB
     HarmostesGithubComTibrezusHarmostesVersion.Version@{ shape: rectangle, label: "version.go" }
   end
 ```
-
-### Session Association (ADR-0010)
-
-The state component that binds a PR to **one pi session lineage**. The
-review gate records it on the Attempt status at dispatch
-(`agent.harmostes.dev/session`); the agent node **resumes** the lineage
-(same session id + a delta prompt) instead of starting a fresh conversation
-— for every new round on the same PR and for every **interrupted** run.
-Fresh starts happen only on first round, corrupt store, or human dismissal.
-The win is twofold: the model does not repeat its tool-call orientation
-(repo map, CI reads), and the request prefix matches the previous turn, so
-the provider's prompt/KV cache hits and round N+1 pays only the delta.
-Workflow-state resume (ADR-0008) and conversation-state resume (ADR-0010)
-compose. See [ADR-0010](./ADR-0010-PR-Scoped-Agent-Sessions).
 
 ## Appendix: LikeC4 Model
 
