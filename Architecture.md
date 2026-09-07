@@ -226,6 +226,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_worker_pipeline_go["`pipeline.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_plugin_go["`plugin.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_review_gate_go["`review_gate.go`"]
+    comp_github_com_tibrezus_harmostes_internal_worker_telemetry_go["`telemetry.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_version["`github.com/tibrezus/harmostes/version (package_library)`"]
     comp_github_com_tibrezus_harmostes_version_version_go["`version.go`"]
@@ -575,7 +576,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 24 build-target components (4 executables, 20 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 37 external packages. 20 test definitions covering 20/24 components.'
+    description 'harmostes. 24 build-target components (4 executables, 20 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker. Test runner: go test ./.... 39 external packages. 20 test definitions covering 20/24 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -683,9 +684,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/reviewready.go
-      // Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
+      // Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
       reviewready = component 'reviewready.go' {
-        description 'No doc comment. Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
+        description 'No doc comment. Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
       }
 
       // api/v1alpha1/template.go
@@ -894,9 +895,9 @@ fragmenting history.'
       }
 
       // internal/attempt/claim.go
-      // Exports: ErrDeadDispatchBreaker, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims
+      // Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims
       claim = component 'claim.go' {
-        description 'No doc comment. Exports: ErrDeadDispatchBreaker, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims'
+        description 'No doc comment. Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims'
       }
 
       // internal/attempt/lifecycle.go
@@ -1335,7 +1336,7 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
 
     // RIG comp-23: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-23: package_library. (go). 5 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-23: package_library. (go). 6 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1372,6 +1373,7 @@ with the Workflows spec.agent.'
       reviewGate = component 'review_gate.go' {
         description 'No doc comment. Exports: type GateDeps, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake'
       }
+      // 1 file(s) without doc comments or exports: telemetry.go
     }
 
     // RIG comp-24: github.com/tibrezus/harmostes/version (package_library, go)
