@@ -107,6 +107,7 @@ Every source file in the repository, grouped by build target:
 ```mermaid
 graph TB
   subgraph comp_github_com_tibrezus_harmostes_api_v1alpha1["`github.com/tibrezus/harmostes/api/v1alpha1 (package_library)`"]
+    comp_github_com_tibrezus_harmostes_api_v1alpha1_actions_go["`actions.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_attempt_types_go["`attempt_types.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_binding_types_go["`binding_types.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_connectionprofile_types_go["`connectionprofile_types.go`"]
@@ -305,6 +306,7 @@ graph TB
 ```mermaid
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesApiV1alpha1["`github.com/tibrezus/harmostes/api/v1alpha1`"]
+    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Actions@{ shape: rectangle, label: "actions.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.AttemptTypes@{ shape: rectangle, label: "attempt_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.BindingTypes@{ shape: rectangle, label: "binding_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.ConnectionprofileTypes@{ shape: rectangle, label: "connectionprofile_types.go" }
@@ -580,7 +582,13 @@ model {
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
-      description 'RIG comp-1: package_library. (go). 11 source files. 1 test.'
+      description 'RIG comp-1: package_library. (go). 12 source files. 1 test.'
+
+      // api/v1alpha1/actions.go
+      // Exports: PullRequestWakeActions, func RequestShaped
+      actions = component 'actions.go' {
+        description 'No doc comment. Exports: PullRequestWakeActions, func RequestShaped'
+      }
 
       // api/v1alpha1/attempt_types.go
       // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type ReviewClaimStatus, type RunRecord, func TotalRuns, func TotalNodeResults, func TotalEvidence, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
@@ -1369,9 +1377,9 @@ with the Workflows spec.agent.'
       }
 
       // internal/worker/review_gate.go
-      // Exports: type GateDeps, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake
+      // Exports: type GateDeps, type GateWake, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake
       reviewGate = component 'review_gate.go' {
-        description 'No doc comment. Exports: type GateDeps, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake'
+        description 'No doc comment. Exports: type GateDeps, type GateWake, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake'
       }
       // 1 file(s) without doc comments or exports: telemetry.go
     }
