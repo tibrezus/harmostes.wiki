@@ -84,11 +84,14 @@ automation, and the workflow instances.
   exchange every change passes lint/tests/CI that ConfigMap edits never had.
 - **The `#311` failure class is structurally gone** for built-ins: there is no
   mount wiring to forget.
-- **One host abstraction to consolidate** remains as follow-up: the three
-  bash implementations of the GitHub/Forgejo/Codeberg mapping
-  (`workspace.sh`, `post-review.sh`, `git-host.sh`) moved as-is; unifying
-  them is deferred (behavior-identical move first, per the safeguards
-  principle).
+- **The host abstraction is consolidated where lifecycles coincide**
+  (#368 finding 7): `plugins/lib/git-host.sh` is the single bash mapping
+  (API base / Forgejo-ness / token chain / clone URL) for the image builtins
+  (`workspace`, `post-review`), mirroring the kernel's Go resolver
+  (`internal/review/review.go`) with a CI-enforced Go↔bash mirror test. The
+  engine's `chart/fork-maintenance/scripts/git-host.sh` stays a separate copy
+  **by design**: it ships via the chart's engine ConfigMap, not the worker
+  image — unifying it would couple image releases to chart releases.
 - **The drift gate is the invariant**: `cmp` between `chart/files/` copies and
   their kernel sources runs in CI; helm renders ConfigMaps byte-identical to
   the previous kustomize output (verified during the migration).
