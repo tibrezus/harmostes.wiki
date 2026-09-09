@@ -962,9 +962,9 @@ fragmenting history.'
       }
 
       // internal/attempt/lifecycle.go
-      // Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult, func ReapStuckAttempts
+      // Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult, func GCAttempts, func ReapStuckAttempts
       lifecycle = component 'lifecycle.go' {
-        description 'No doc comment. Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult, func ReapStuckAttempts'
+        description 'No doc comment. Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult, func GCAttempts, func ReapStuckAttempts'
       }
     }
 
