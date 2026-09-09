@@ -956,9 +956,9 @@ fragmenting history.'
       }
 
       // internal/attempt/claim.go
-      // Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims
+      // Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func DispatchLostWindowOpen, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims
       claim = component 'claim.go' {
-        description 'No doc comment. Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims'
+        description 'No doc comment. Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func DispatchLostWindowOpen, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims'
       }
 
       // internal/attempt/lifecycle.go
