@@ -713,9 +713,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/reviewready.go
-      // Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
+      // Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
       reviewready = component 'reviewready.go' {
-        description 'No doc comment. Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
+        description 'No doc comment. Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
       }
 
       // api/v1alpha1/template.go
