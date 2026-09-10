@@ -65,6 +65,12 @@ CRD YAML is gone and cannot drift again.
 ### The creation invariant
 
 > **Workflows are created in the harmostes UI and nowhere else.**
+>
+> **Status (2026-09-12):** the UI creation path was pruned by #291
+> (observe-only contract); between #291 and the `ui-v3` milestone there is
+> **no sanctioned creation surface**. [ADR-0012](./ADR-0012-UI-v3-Temporal-Chassis-Console)
+> restores this invariant — this section describes the target, not the
+> deployed state.
 
 The reason is not aesthetics — it is ownership. The UI stamps the
 `harmostes.dev/owner` label from your authenticated identity

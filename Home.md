@@ -102,10 +102,12 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0004 — Node Result Envelope and Claims](./ADR-0004-node-result-envelope-and-claims)
 - [ADR-0005 — Canonical Orchestration History](./ADR-0005-canonical-orchestration-history)
 - [ADR-0006 — Event-Armed Review-Ready Gate](./ADR-0006-Event-Armed-Review-Ready-Gate)
+- [ADR-0007 — Job-Per-Attempt Concurrent Reviews](./ADR-0007-Job-Per-Attempt-Concurrent-Reviews)
 - [ADR-0008 — Attempt-Scoped Resumption](./ADR-0008-Attempt-Scoped-Resumption)
 - [ADR-0009 — Graph-First Agent Navigation](./ADR-0009-Graph-First-Agent-Navigation)
 - [ADR-0010 — PR-Scoped Agent Sessions: Resume, Don't Rebuild](./ADR-0010-PR-Scoped-Agent-Sessions)
 - [ADR-0011 — Helm-Chart-Owned Deployment](./ADR-0011-Helm-Chart-Owned-Deployment)
+- [ADR-0012 — UI v3: Temporal-Chassis Console with Schema-Driven Projections](./ADR-0012-UI-v3-Temporal-Chassis-Console)
 
 ## Legacy & reference docs
 
@@ -115,6 +117,7 @@ supersedes it.
 - [Legacy Architecture — Phase Loop](./How-Harmostes-Works) — superseded by ADR-0001
 - [Plugin Interface (legacy)](./Plugins) — superseded as a result shape by ADR-0004
 - [Design Note — Event-Driven Triggers](./Webhook-Triggers) — implemented in v0.15.0
+- [Observe-only UI contract (#290/#291)](./Web-UI) — superseded by [ADR-0012](./ADR-0012-UI-v3-Temporal-Chassis-Console) (accepted 2026-09-12, implementation gated on the `ui-v3` milestone)
 
 ## External resources
 

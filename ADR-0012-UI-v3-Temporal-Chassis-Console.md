@@ -1,0 +1,147 @@
+# ADR-0012 — UI v3: Temporal-Chassis Console with Schema-Driven Projections
+
+## Status
+
+Accepted (2026-09-12).
+
+Supersedes: the **observe-only UI contract** (#290/#291, recorded in
+`PRODUCT.md` principle 5 and [Web UI](./Web-UI)) and the **stale
+UI-creation-invariant documentation** (the `harmostes` skill, the creation
+section of [How Harmostes Works](./How-Harmostes-Works), and the
+`platform/harmostes/kustomization.yaml` comment — all of which described UI
+creation routes that #291 deleted). Amends none of ADR-0001–0011; builds on
+ADR-0001 (graph-native CRs), ADR-0005 (canonical history), ADR-0011
+(templates as chart values).
+
+Implementation is gated on the ephemeral dev environment (milestone
+`ui-v3`); every change lands and is exercised there before production.
+
+## Context
+
+The v2 console observes well — wall, runs spine, run detail with live
+position, waterfall, sessions — but three gaps remain, verified against the
+tree on 2026-09-11:
+
+1. **No sanctioned creation/change path exists.** The GitOps creation path
+   was dismantled (owner-less workflows invisible in the UI), then #291
+   pruned all UI write surfaces. At HEAD: zero Workflow CRs in k8s-config,
+   zero UI write routes, and three doc layers describing a path that no
+   longer exists. The platform cannot author its own subject matter.
+2. **Workflows are not properly represented.** Thin instances render the
+   merged template shape read-only; there is no definition view, no
+   revision history, no diffing, no editing surface for the graph.
+3. **Execution history is ledger-shaped, not timeline-shaped.** The Attempt
+   CR is canonical (ADR-0005) but the UI renders derived aggregates
+   (waterfall, cards), not the append-only event stream a debugger wants.
+
+Four orchestrators were analyzed as pattern donors (operator comparison
+workspace, 2026-09-10 checkouts):
+
+| Donor | Pattern taken | Provenance |
+|---|---|---|
+| Temporal | Console chassis: list schema, filter tabs, typed states; **Event History** as the execution debugger; input/output display | `temporalio/temporal` (UI patterns; history service event model) |
+| Kestra | **Workflow Code view**: Monaco + monaco-yaml editor with schema completion; topology as projection of the YAML; flow revisions | `kestra/ui` (`monaco-yaml`, `components/executions/Topology.vue`, `flows/FlowRevisions.vue`) |
+| Windmill | Typed node-inspector **forms**; **graph diff between revisions**; git-sync bridge for definitions; approvals | `windmill/frontend` (`FlowGraphDiffViewer.svelte`, step settings, `wmill sync`) |
+| Conductor | Definition **version switcher**; **run-with-inputs** form | `conductor/ui-next` (version switching, execution input forms) |
+
+## Decision
+
+**One document, one schema, many projections — no canvas.**
+
+1. **Chassis stays Temporal-style.** The v2 operations console
+   ([UI Design System](./UI-Design-System), `DESIGN.md` tokens) remains the
+   shell: tables, chips, failed-first, one state vocabulary, density. Every
+   new list view follows the existing implementation contract. The retro
+   RezusCloud aesthetic is unchanged.
+
+2. **The WorkflowTemplate CR YAML is the canonical authoring document; the
+   CRD OpenAPI schema is the single schema.** One schema drives three
+   projections: (a) `monaco-yaml` completion/validation in the Workflow
+   Code view, (b) the topology projection's node palette and edge rules,
+   (c) typed forms (instance scope from `spec.scope`, node params in the
+   inspector). The schema is served to the browser from the cluster's CRDs
+   (`GET /api/schema`), never hand-written in the frontend.
+
+3. **Template authoring is the Workflow Code view (Kestra pattern), not a
+   canvas.** Monaco + monaco-yaml island; the YAML is the review artifact.
+   The topology projection is **read-only and auto-layouted** (dagre over
+   the existing Cytoscape asset) — it renders `internal/graph` output,
+   which already exists for the run graph. Revision diffs render as graph
+   diffs (Windmill pattern: two auto-layouts with diff classes) plus YAML
+   diffs. A drag-drop canvas island (svelte-flow) is explicitly deferred:
+   it becomes warranted only if template graphs grow past ~8 nodes with
+   real fan-out — the projection architecture makes it an addable island,
+   not a rewrite.
+
+4. **Execution gets an Event Timeline view (Temporal pattern).** Per
+   Attempt: an append-only event stream projected from the canonical
+   ledger — trigger, dispatch, node started/completed (envelope summary),
+   gate evaluation with stderr feedback, claim trust transitions, evidence
+   references, supersede/cancel. No new storage: the ledger (ADR-0005)
+   stays the truth; SSE wakes re-renders; reload equals live (design
+   principle 10 preserved). It sits beside the graph and waterfall as a
+   tab on run detail.
+
+5. **The creation/change model is restored — deliberately.** The UI writes
+   **thin Workflow CRs** with server-set owner stamping (the
+   `StampOwnerLabel` pattern; the four load-bearing pieces from the skill's
+   contract: creation routes, owner stamping, template resolution, read-path
+   resolution + RBAC). The #291-deleted `internal/rbac` and
+   `ui-rbac-configmap.yaml` are design input, not code to resurrect
+   blindly. **Templates are never mutated in-cluster**: post-ADR-0011 they
+   are chart values; the UI composes the MR against their git source
+   (Windmill git-sync pattern) and Flux/chart reconciliation remains the
+   shape's source of truth. Instances: UI-only creation, owner-scoped
+   visibility — the ownership coupling invariant returns.
+
+6. **Frontend architecture: HTMX console + islands.** The server-rendered
+   console is unchanged; interactivity arrives as isolated islands —
+   Monaco (Workflow Code), Cytoscape (topology), Alpine.js for local glue
+   state. Cytoscape is already vendored; Monaco is vendored the same way
+   or shipped as one small esbuild bundle (decision per implementation
+   issue). No SPA rewrite. The `data-testid` contract, the fixture world
+   (extended with multi-revision templates and lifecycle events), and both
+   test tiers (goquery + Playwright) govern the islands like any DOM.
+
+7. **Run-with-inputs (Conductor pattern) is the instance surface.** The
+   creation form renders from the template's declared `spec.scope`;
+   submission creates the thin CR, stamps the owner, and offers Trigger.
+   A version switcher on templates selects which revision the form and
+   topology render.
+
+8. **Dev-first rollout.** Every change in this ADR deploys to and is
+   exercised on the ephemeral dev environment (KubeVela Application +
+   Flux, `harmostes-dev` namespace, isolated Valkey) before production;
+   production remains pinned per
+   [How-to-Pin-Prod-to-a-Stable-Image](./How-to-Pin-Prod-to-a-Stable-Image)
+   until promoted.
+
+## Consequences
+
+**Positive.** Authoring without a second editing grammar; schema
+single-sourced from CRDs (completion, palette, and forms cannot diverge);
+the Event Timeline is a projection of existing storage; the creation
+invariant is restorable with known load-bearing pieces; the no-JS-build
+property survives except for one vendored island; all donors are cited so
+reviewers can trace provenance.
+
+**Costs and risks.** Monaco's weight (vendor or single bundle — bounded,
+one island); write-path RBAC must be rebuilt deliberately with tests at
+both tiers; YAML⇄form round-trips need CI diff-tests (structured edits
+server-side, never text diffs); the stale doc layers (skill,
+`PRODUCT.md`, k8s-config comment) must be reconciled in the same PRs that
+make them true, not before.
+
+**Rejected alternatives.** Windmill's canvas-first builder (second editing
+grammar, lossy bidirectional-transform risk, shapes too shallow to pay for
+it); a Svelte/React SPA rewrite (abandons the HTMX console and its test
+tiers); Temporal's workflow-as-code execution model (contradicts ADR-0001
+CRD model, GitOps, and template/instance separation — the YAML *is* the
+"workflow code" experience in a declarative platform); fat instances and
+Go-side archetype catalogs (previously rejected, remain rejected).
+
+**Milestone.** Implemented as milestone `ui-v3` (GitHub,
+`tibrezus/harmostes`): dev environment first, then doc reconciliation,
+schema endpoint + write-path foundations, Event Timeline (read-only value
+first), Workflow Code editor, topology + graph diff, run-with-inputs,
+inspector + versioning, MR round-trip bridge, test-tier extension.
