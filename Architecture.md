@@ -728,9 +728,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/reviewready.go
-      // Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
+      // Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
       reviewready = component 'reviewready.go' {
-        description 'No doc comment. Exports: OneShotRunBound, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
+        description 'No doc comment. Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
       }
 
       // api/v1alpha1/template.go
@@ -971,9 +971,9 @@ fragmenting history.'
       }
 
       // internal/attempt/claim.go
-      // Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func DispatchLostWindowOpen, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims
+      // Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func DispatchLostWindowOpen, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func FinalizeCancelledClaim, func LiveReviewClaims
       claim = component 'claim.go' {
-        description 'No doc comment. Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func DispatchLostWindowOpen, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func LiveReviewClaims'
+        description 'No doc comment. Exports: ErrDeadDispatchBreaker, ErrRecentlyDismissed, ErrChurnBudgetExhausted, func DispatchLostWindowOpen, func ArmClaim, func MarkClaimDispatched, func ReleaseClaim, func ReleaseClaimDead, func FinalizeCancelledClaim, func LiveReviewClaims'
       }
 
       // internal/attempt/lifecycle.go
@@ -1187,9 +1187,9 @@ Registry.Register.'
       description 'RIG comp-15: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/k8s/job.go
-      // Exports: type AttemptJobParams, type ConfigMapMount, func BuildJob, func ListActiveJobs
+      // Exports: type AttemptJobParams, type ConfigMapMount, func BuildJob, func ListActiveJobs, func DeleteJob
       job = component 'job.go' {
-        description 'No doc comment. Exports: type AttemptJobParams, type ConfigMapMount, func BuildJob, func ListActiveJobs'
+        description 'No doc comment. Exports: type AttemptJobParams, type ConfigMapMount, func BuildJob, func ListActiveJobs, func DeleteJob'
       }
 
       // internal/k8s/k8s.go
@@ -1436,9 +1436,9 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
 
       // internal/worker/dispatch.go
-      // Exports: type Dispatcher, type DispatchConfig, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow
+      // Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow
       dispatch = component 'dispatch.go' {
-        description 'No doc comment. Exports: type Dispatcher, type DispatchConfig, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow'
+        description 'No doc comment. Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow'
       }
 
       // internal/worker/pipeline.go
