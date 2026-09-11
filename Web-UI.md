@@ -1,22 +1,16 @@
 # Web UI
 
 > **Reference + How-to + Explanation + Tutorial** for the harmostes web
-> interface (`harmostes-ui`) — rewritten for the post-prune observe-only UI
-> (milestones ①–⑤ of #290).
->
-> **Direction (2026-09-12):** the observe-only contract is **superseded by
-> [ADR-0012 — UI v3](./ADR-0012-UI-v3-Temporal-Chassis-Console)** (accepted,
-> implementation gated on the `ui-v3` milestone). This page documents the
-> deployed console as it exists until those changes ship; the creation and
-> editing surfaces it says do not exist are being rebuilt under ADR-0012.
+> interface (`harmostes-ui`) — v2 operations console (milestones ①–⑤ of
+> #290) plus the ADR-0012 write path (milestone `ui-v3`).
 
 The UI is a Go HTTP server (HTMX + server-side templates, no JavaScript
 build) that renders the Canonical Orchestration History (ADR-0005): the
-wall, the runs spine, and the read-only workflow catalog. It is
-**observe-only by construction** — it has no write routes; configuration
-happens in GitOps YAML, execution happens in the kernel. Its visual
-language is the v2 operations console — see
-[UI Design System](./UI-Design-System).
+wall, the runs spine, and the workflow catalog. Creation is a sanctioned
+surface (ADR-0012 §5): thin, owner-stamped, inert-by-default template
+instances via `/workflows/new`; templates themselves are chart values and
+are never mutated in-cluster. Its visual language is the v2 operations
+cosole — see [UI Design System](./UI-Design-System).
 
 ---
 
