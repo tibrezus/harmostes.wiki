@@ -214,13 +214,13 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_dapr_go["`dapr.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_events_go["`events.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_handlers_go["`handlers.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_k8s_go["`k8s.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_logs_go["`logs.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_naming_go["`naming.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_pipeline_view_go["`pipeline_view.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_platforms_go["`platforms.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_run_graph_go["`run_graph.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_runs_go["`runs.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_schema_go["`schema.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_server_go["`server.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_sse_go["`sse.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_templates_ui_go["`templates_ui.go`"]
@@ -329,6 +329,7 @@ graph TB
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.ConnectionprofileTypes@{ shape: rectangle, label: "connectionprofile_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.Gates@{ shape: rectangle, label: "gates.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.GraphTypes@{ shape: rectangle, label: "graph_types.go" }
+    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Labels@{ shape: rectangle, label: "labels.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.ResultTypes@{ shape: rectangle, label: "result_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.Reviewready@{ shape: rectangle, label: "reviewready.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.Template@{ shape: rectangle, label: "template.go" }
@@ -546,7 +547,6 @@ graph TB
     HarmostesGithubComTibrezusHarmostesInternalUi.Auth@{ shape: rectangle, label: "auth.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Dapr@{ shape: rectangle, label: "dapr.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Events@{ shape: rectangle, label: "events.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.K8s2@{ shape: rectangle, label: "k8s.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.PipelineView@{ shape: rectangle, label: "pipeline_view.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Platforms@{ shape: rectangle, label: "platforms.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Server@{ shape: rectangle, label: "server.go" }
@@ -614,7 +614,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 26 build-target components (5 executables, 21 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 39 external packages. 21 test definitions covering 21/26 components.'
+    description 'harmostes. 26 build-target components (5 executables, 21 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 40 external packages. 21 test definitions covering 21/26 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -706,6 +706,12 @@ The Pipeline CRD has been removed (superseded by Workflow.spec.graph);
 these graph types survive because the Workflow CRD embeds them directly.'
       }
 
+      // api/v1alpha1/labels.go
+      // Exports: func StampOwnerLabel
+      labels = component 'labels.go' {
+        description 'No doc comment. Exports: func StampOwnerLabel'
+      }
+
       // api/v1alpha1/result_types.go
       // Exports: type NodeResultEnvelope, type Claim, type Artifact, type EvidenceReference, type Provenance
       resultTypes = component 'result_types.go' {
@@ -763,7 +769,6 @@ renders an auto-generated graph showing what each template does.
 This is the Kubernetes-native replacement for the hardcoded gateCatalog:
 adding a new workflow archetype is a YAML change, not a code change.'
       }
-      // 1 file(s) without doc comments or exports: labels.go
     }
 
     // RIG comp-2: github.com/tibrezus/harmostes/cmd/harmostes-agent (executable, go)
@@ -1365,14 +1370,6 @@ for state, secrets, and pub/sub operations.'
         description 'No doc comment. Exports: type Event, type EventHub, func NewEventHub, func Subscribe, func SubscribeFilter, func Publish, func SubscriberCount'
       }
 
-      // internal/ui/k8s.go
-      // Exports: type K8sClient, func NewK8sClient, func GetWorkflow, func ListWorkflows, func GetAttempt, func ListAttempts, func CreateWorkflow, func UpdateWorkflow, func DeleteWorkflow, func ListJobs, func CreateSecret, func GetSecret, func DeleteSecret
-      k8s2 = component 'k8s.go' {
-        description 'Package ui provides the K8s client wrapper for harmostes-ui.
-This wraps the controller-runtime client with UI-specific helpers
-for managing Workflows, Jobs, and Secrets.'
-      }
-
       // internal/ui/pipeline_view.go
       // Exports: type PipelineNode, type PipelineNodeMeta, type PipelineView
       pipelineView = component 'pipeline_view.go' {
@@ -1386,14 +1383,14 @@ for managing Workflows, Jobs, and Secrets.'
       }
 
       // internal/ui/server.go
-      // Exports: type Server, func SetAdminGroups, func ParseAdminGroups, func New, func SetDaprClient, func Routes
+      // Exports: type Server, func SetAdminGroups, DevOwnerPrefix, func ParseAdminGroups, func SetDevWriteEnabled, func New, func SetDaprClient, func Routes
       server = component 'server.go' {
         description 'Package ui implements the harmostes-ui HTTP server: a self-service web
 interface for managing Workflow CRs. It reads user identity from Authentik
 forward-auth headers and proxies to the Kubernetes API, filtering all queries
 by the harmostes.dev/owner label so each user sees only their own workflows.'
       }
-      // 12 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, run_graph.go, runs.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go
+      // 13 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go
     }
 
     // RIG comp-23: github.com/tibrezus/harmostes/internal/ui/fixture (package_library, go)
