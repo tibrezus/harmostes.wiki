@@ -7,10 +7,19 @@
 ## What it is
 
 A complete second harmostes stack (controller, worker pool, UI, Dapr
-components, dedicated Valkey) in the `harmostes-dev` namespace, composed by a
-KubeVela Application and reconciled by a Flux Kustomization that the
-production sync **cannot see** (the FluxInstance watches `./clusters/production`
-only; the dev root lives at `clusters/dev/harmostes-dev.yaml` in k8s-config).
+components, dedicated Valkey) in the `harmostes-dev` namespace, deployed as
+plain Flux HelmReleases (the forgejo house pattern) and reconciled by a Flux
+Kustomization that the production sync **cannot see** (the FluxInstance
+watches `./clusters/production` only; the dev root lives at
+`clusters/dev/harmostes-dev.yaml` in k8s-config).
+
+> **Why not a KubeVela Application wrapper** (verified live, 2026-09-11):
+> wrapping Flux HelmReleases as KubeVela raw components gives the objects two
+> lifecycle owners — Flux prune/remediation and KubeVela resource-tracker GC.
+> After a failed chart install they contended and teardown wedged on double
+> finalizers, fatal for an environment whose defining property is clean
+> destruction. KubeVela Applications remain the pattern for raw-manifest apps
+> with no other controller involved.
 
 Channel semantics ([ADR-0012](./ADR-0012-UI-v3-Temporal-Chassis-Console) §8):
 
@@ -66,13 +75,17 @@ Bump the pin in `platform/harmostes/gitrepository.yaml`
 
 ```bash
 kubectl delete -f clusters/dev/harmostes-dev.yaml
-# prune removes everything it applied, incl. the namespace; the Application
-# GCs its HelmReleases. Respawning = spin up again from step 1.
+# prune removes everything it applied, incl. the namespace. Namespace
+# termination can take a few minutes (finalizer sweep) — WAIT until
+# `kubectl get ns harmostes-dev` returns NotFound before respawning:
+until ! kubectl get ns harmostes-dev >/dev/null 2>&1; do sleep 10; done
+# Respawning = spin up again from step 1 (ns → secret → root).
 ```
 
 Teardown never affects prod: no prod object references anything in
 `harmostes-dev` (separate Valkey, separate keyspace, CRDs are cluster-scoped
-and shared read-only).
+and shared read-only). The full cycle (teardown → termination → respawn →
+green) was verified live on 2026-09-11.
 
 ## Notes
 
