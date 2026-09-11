@@ -1241,7 +1241,7 @@ a short-lived worker Job flushes its telemetry before os.Exit.'
       description 'RIG comp-17: package_library. (go). 1 source file. 1 test.'
 
       // internal/piargs/piargs.go
-      // Exports: func RenderExtensions, Extensions, RigGraphPath, func PiArgs
+      // Exports: func RenderExtensions, Extensions, func LoadedExtensions, func ExtensionsLogLine, RigGraphPath, func PiArgs
       piargs = component 'piargs.go' {
         description 'Package piargs owns the pi invocation shape: which extensions load
 (-e), which tools they register (--tools allowlists are over tool names),
