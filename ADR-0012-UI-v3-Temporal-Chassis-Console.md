@@ -22,11 +22,14 @@ The v2 console observes well — wall, runs spine, run detail with live
 position, waterfall, sessions — but three gaps remain, verified against the
 tree on 2026-09-11:
 
-1. **No sanctioned creation/change path exists.** The GitOps creation path
-   was dismantled (owner-less workflows invisible in the UI), then #291
-   pruned all UI write surfaces. At HEAD: zero Workflow CRs in k8s-config,
-   zero UI write routes, and three doc layers describing a path that no
-   longer exists. The platform cannot author its own subject matter.
+1. **Workflow authoring does not live in the product.** The original GitOps
+   creation path was dismantled (owner-less workflows invisible in the UI),
+   then #291 pruned all UI write surfaces — leaving no creation path at all.
+   The interim answer re-adopted thin instances into GitOps (owner-labeled
+   Workflow CRs in k8s-config, after the #348 live-drift incident): creation
+   works again, but through MRs — workflows are not authorable, editable, or
+   operable in the UI itself, and stale doc layers (the skill, the
+   creation-invariant texts) describe UI routes that no longer exist.
 2. **Workflows are not properly represented.** Thin instances render the
    merged template shape read-only; there is no definition view, no
    revision history, no diffing, no editing surface for the graph.
@@ -91,8 +94,11 @@ workspace, 2026-09-10 checkouts):
    blindly. **Templates are never mutated in-cluster**: post-ADR-0011 they
    are chart values; the UI composes the MR against their git source
    (Windmill git-sync pattern) and Flux/chart reconciliation remains the
-   shape's source of truth. Instances: UI-only creation, owner-scoped
-   visibility — the ownership coupling invariant returns.
+   shape's source of truth. The GitOps instance files
+   (`k8s-config/platform/harmostes/workflow-instances-*.yaml`) are retired
+   by the run-with-inputs issue when UI creation ships. Instances: UI-only
+   creation, owner-scoped visibility — the ownership coupling invariant
+   returns.
 
 6. **Frontend architecture: HTMX console + islands.** The server-rendered
    console is unchanged; interactivity arrives as isolated islands —

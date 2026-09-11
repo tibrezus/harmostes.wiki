@@ -67,10 +67,11 @@ CRD YAML is gone and cannot drift again.
 > **Workflows are created in the harmostes UI and nowhere else.**
 >
 > **Status (2026-09-12):** the UI creation path was pruned by #291
-> (observe-only contract); between #291 and the `ui-v3` milestone there is
-> **no sanctioned creation surface**. [ADR-0012](./ADR-0012-UI-v3-Temporal-Chassis-Console)
-> restores this invariant — this section describes the target, not the
-> deployed state.
+> (observe-only contract). Since then the sanctioned path is **GitOps**:
+> thin instances (owner-labeled) adopted into `k8s-config` after the #348
+> live-drift incident. [ADR-0012](./ADR-0012-UI-v3-Temporal-Chassis-Console)
+> returns creation to the UI (milestone `ui-v3`) — this section describes
+> that target, not the deployed state.
 
 The reason is not aesthetics — it is ownership. The UI stamps the
 `harmostes.dev/owner` label from your authenticated identity

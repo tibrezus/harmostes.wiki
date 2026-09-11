@@ -17,6 +17,7 @@
 - [Add a Fork Line](./How-to-Add-a-Fork-Line)
 - [Resolve a Sync Conflict](./How-to-Resolve-a-Sync-Conflict)
 - [Run PR Review](./How-to-Run-PR-Review)
+- [Run the Dev Environment](./How-to-Run-the-Dev-Environment)
 - [Update Documentation](./How-to-Update-Documentation)
 
 **Reference**
