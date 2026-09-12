@@ -218,7 +218,9 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_event_timeline_go["`event_timeline.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_events_go["`events.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_handlers_go["`handlers.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_lifecycle_go["`lifecycle.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_logs_go["`logs.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_metrics_go["`metrics.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_naming_go["`naming.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_pipeline_view_go["`pipeline_view.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_platforms_go["`platforms.go`"]
@@ -627,7 +629,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 26 build-target components (5 executables, 21 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 40 external packages. 21 test definitions covering 21/26 components.'
+    description 'harmostes. 26 build-target components (5 executables, 21 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 42 external packages. 21 test definitions covering 21/26 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -1361,7 +1363,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-22: github.com/tibrezus/harmostes/internal/ui (package_library, go)
     githubComTibrezusHarmostesInternalUi = container 'github.com/tibrezus/harmostes/internal/ui' {
-      description 'RIG comp-22: package_library. (go). 22 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
+      description 'RIG comp-22: package_library. (go). 24 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1415,7 +1417,7 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
       topology = component 'topology.go' {
         description 'No doc comment. Exports: RevisionsAnnotation'
       }
-      // 14 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go, yamldiff.go
+      // 16 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, lifecycle.go, logs.go, metrics.go, naming.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go, yamldiff.go
     }
 
     // RIG comp-23: github.com/tibrezus/harmostes/internal/ui/fixture (package_library, go)
