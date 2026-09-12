@@ -67,13 +67,22 @@ workspace, 2026-09-10 checkouts):
 
 3. **Template authoring is the Workflow Code view (Kestra pattern), not a
    canvas.** Monaco + monaco-yaml island; the YAML is the review artifact.
-   The topology projection is **read-only and auto-layouted** (dagre over
-   the existing Cytoscape asset) — it renders `internal/graph` output,
-   which already exists for the run graph. Revision diffs render as graph
-   diffs (Windmill pattern: two auto-layouts with diff classes) plus YAML
-   diffs. A drag-drop canvas island (svelte-flow) is explicitly deferred:
-   it becomes warranted only if template graphs grow past ~8 nodes with
-   real fan-out — the projection architecture makes it an addable island,
+   The topology projection is **read-only and auto-layouted** — it renders
+   `internal/graph` output, which already exists for the run graph.
+   Revision diffs render as graph diffs (Windmill pattern: two auto-layouts
+   with diff classes) plus YAML diffs. A drag-drop canvas island
+   (svelte-flow) is explicitly deferred: it becomes warranted only if
+   template graphs grow past ~8 nodes with real fan-out — the projection
+   architecture makes it an addable island, not a rewrite.
+
+   *Mechanism amendment (#417, implemented):* this ADR named "dagre over the
+   existing Cytoscape asset" on the assumption the SPA's vendored Cytoscape
+   carried over — the console rewrite (#413) removed it. The topology
+   instead **extends the run graph's own server-side SVG renderer** (one
+   layered-layout engine, two paint jobs); the revision diff projects both
+   revisions onto one union layout with delta classes. Same intent, one
+   fewer renderer, zero client JS. Cytoscape is deferred together with the
+   canvas.
    not a rewrite.
 
 4. **Execution gets an Event Timeline view (Temporal pattern).** Per
@@ -102,12 +111,13 @@ workspace, 2026-09-10 checkouts):
 
 6. **Frontend architecture: HTMX console + islands.** The server-rendered
    console is unchanged; interactivity arrives as isolated islands —
-   Monaco (Workflow Code), Cytoscape (topology), Alpine.js for local glue
-   state. Cytoscape is already vendored; Monaco is vendored the same way
-   or shipped as one small esbuild bundle (decision per implementation
-   issue). No SPA rewrite. The `data-testid` contract, the fixture world
-   (extended with multi-revision templates and lifecycle events), and both
-   test tiers (goquery + Playwright) govern the islands like any DOM.
+   Monaco (Workflow Code), Alpine.js for local glue state. Islands are
+   vendored as committed artifacts (Monaco: one small esbuild bundle,
+   decided per implementation issue — see DESIGN.md "Third-party Assets");
+   the topology projection needs no island at all (server-side SVG, #417).
+   No SPA rewrite. The `data-testid` contract, the fixture world (extended
+   with multi-revision templates and lifecycle events), and both test
+   tiers (goquery + Playwright) govern the islands like any DOM.
 
 7. **Run-with-inputs (Conductor pattern) is the instance surface.** The
    creation form renders from the template's declared `spec.scope`;
