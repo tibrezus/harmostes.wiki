@@ -250,6 +250,7 @@ graph TB
   subgraph comp_github_com_tibrezus_harmostes_internal_worker["`github.com/tibrezus/harmostes/internal/worker (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_worker_consumer_go["`consumer.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_dispatch_go["`dispatch.go`"]
+    comp_github_com_tibrezus_harmostes_internal_worker_pi_usage_go["`pi_usage.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_pipeline_go["`pipeline.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_plugin_go["`plugin.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_review_gate_go["`review_gate.go`"]
@@ -600,6 +601,7 @@ graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalWorker["`github.com/tibrezus/harmostes/internal/worker`"]
     HarmostesGithubComTibrezusHarmostesInternalWorker.Consumer@{ shape: rectangle, label: "consumer.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Dispatch@{ shape: rectangle, label: "dispatch.go" }
+    HarmostesGithubComTibrezusHarmostesInternalWorker.PiUsage@{ shape: rectangle, label: "pi_usage.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Pipeline@{ shape: rectangle, label: "pipeline.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Plugin@{ shape: rectangle, label: "plugin.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.ReviewGate@{ shape: rectangle, label: "review_gate.go" }
@@ -1476,7 +1478,7 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
 
     // RIG comp-25: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-25: package_library. (go). 6 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-25: package_library. (go). 7 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1488,6 +1490,12 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       // Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow
       dispatch = component 'dispatch.go' {
         description 'No doc comment. Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func DispatcherFromEnv, func Dispatch, func EnvelopeEnv, func FetchWorkflow'
+      }
+
+      // internal/worker/pi_usage.go
+      // Exports: type ToolUsage
+      piUsage = component 'pi_usage.go' {
+        description 'No doc comment. Exports: type ToolUsage'
       }
 
       // internal/worker/pipeline.go
