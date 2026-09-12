@@ -60,6 +60,7 @@ server would zero unlisted fields in production).
 | `POST /workflows`, `POST /workflows/{name}/enable|disable|trigger|delete` | The write surface (ADR-0012 §5/§7). Every route walks the same guard chain — write-capable identity, owner isolation (foreign = 404, existence not leaked) — and every outcome lands in `harmostes_ui_writes_total`. A trigger sets the `manual-`-prefixed wake annotation; the controller publishes the run and records triggerType `manual`. |
 | `GET /templates`, `GET /templates/{name}` | WorkflowTemplate catalog; the detail page renders the topology projection + revision history. |
 | `GET /templates/{name}/revisions` | **Revision graph diff** (#417) — two aligned panes over one union layout (added/removed/changed + ghosts) and a YAML diff pane. History is annotation-carried until #420's MR-bridge. |
+| `POST /api/inspect` | **Node inspector transform** (#419) — whitelisted typed paths applied to the caller's document (YAML in, YAML out, no text diffs). Stateless: the working document lives in the Workflow Code island; the version switcher (`?rev=`) drives every template-detail projection from the selected revision. Persistence is the MR-bridge's (#420). |
 | `GET /metrics` | Prometheus endpoint (unauthenticated — in-cluster scraper): `harmostes_ui_writes_total{action,result}` among others. |
 | `GET /healthz` | Liveness (unauthenticated — kubelet probes). |
 | `GET /dapr/subscribe`, `POST /dapr/events` | DAPR ingress (unauthenticated — daprd is a trusted in-pod sidecar). Events wake the SSE streams. |
