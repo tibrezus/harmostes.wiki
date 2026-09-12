@@ -143,7 +143,11 @@ workspace, 2026-09-10 checkouts):
    mounts bare `Routes()` and the fixture world's data never exists
    there. It is what let the E2E tier prove real SSE convergence on the
    Event Timeline: inject through the production ingress → row lands →
-   pane updates in place, sentinel intact.
+   pane updates in place, sentinel intact. The fixture world also loads
+   the REAL chart artifacts — CRDs via `crdwalk.LoadSchema` and the
+   `pr-review` template straight from `chart/values.yaml` — so the e2e
+   tier validates against exactly what dev runs, by construction rather
+   than by a lockstep helper (#436).
 
 6. **Frontend architecture: HTMX console + islands.** The server-rendered
    console is unchanged; interactivity arrives as isolated islands —
