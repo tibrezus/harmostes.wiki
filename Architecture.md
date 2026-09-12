@@ -165,6 +165,7 @@ graph TB
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_controller["`github.com/tibrezus/harmostes/internal/controller (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_controller_telemetry_go["`telemetry.go`"]
+    comp_github_com_tibrezus_harmostes_internal_controller_template_history_go["`template_history.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_trigger_go["`trigger.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_workflow_controller_go["`workflow_controller.go`"]
   end
@@ -229,6 +230,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_runs_go["`runs.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_schema_go["`schema.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_server_go["`server.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_source_bridge_go["`source_bridge.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_sse_go["`sse.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_templates_ui_go["`templates_ui.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_topology_go["`topology.go`"]
@@ -445,6 +447,7 @@ graph TB
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalController["`github.com/tibrezus/harmostes/internal/controller`"]
     HarmostesGithubComTibrezusHarmostesInternalController.Telemetry2@{ shape: rectangle, label: "telemetry.go" }
+    HarmostesGithubComTibrezusHarmostesInternalController.TemplateHistory@{ shape: rectangle, label: "template_history.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.Trigger@{ shape: rectangle, label: "trigger.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.WorkflowController@{ shape: rectangle, label: "workflow_controller.go" }
   end
@@ -564,6 +567,7 @@ graph TB
     HarmostesGithubComTibrezusHarmostesInternalUi.PipelineView@{ shape: rectangle, label: "pipeline_view.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Platforms@{ shape: rectangle, label: "platforms.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Server@{ shape: rectangle, label: "server.go" }
+    HarmostesGithubComTibrezusHarmostesInternalUi.SourceBridge@{ shape: rectangle, label: "source_bridge.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Topology@{ shape: rectangle, label: "topology.go" }
   end
 ```
@@ -630,7 +634,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 26 build-target components (5 executables, 21 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 42 external packages. 21 test definitions covering 21/26 components.'
+    description 'harmostes. 26 build-target components (5 executables, 21 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 43 external packages. 21 test definitions covering 21/26 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
@@ -756,9 +760,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/template.go
-      // Exports: func ApplyTemplateDefaults
+      // Exports: func ApplyTemplateDefaults, type TemplateRevision
       template = component 'template.go' {
-        description 'No doc comment. Exports: func ApplyTemplateDefaults'
+        description 'No doc comment. Exports: func ApplyTemplateDefaults, type TemplateRevision'
       }
 
       // api/v1alpha1/workflow_types.go
@@ -1054,7 +1058,7 @@ recorded. The kernel never trusts tea leaves.'
 
     // RIG comp-11: github.com/tibrezus/harmostes/internal/controller (package_library, go)
     githubComTibrezusHarmostesInternalController = container 'github.com/tibrezus/harmostes/internal/controller' {
-      description 'RIG comp-11: package_library. (go). 3 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-11: package_library. (go). 4 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/controller/telemetry.go
       telemetry2 = component 'telemetry.go' {
@@ -1063,6 +1067,12 @@ duration, runs scheduled, and an active-jobs gauge. Instruments are fetched
 from the global meter on each record (agent pattern) so a test that sets a
 manual reader sees them; reconciles are cheap. With telemetry disabled (no
 Init) the meter is no-op and these are free.'
+      }
+
+      // internal/controller/template_history.go
+      // Exports: type TemplateHistoryReconciler, func Reconcile, func SetupWithManager
+      templateHistory = component 'template_history.go' {
+        description 'No doc comment. Exports: type TemplateHistoryReconciler, func Reconcile, func SetupWithManager'
       }
 
       // internal/controller/trigger.go
@@ -1364,7 +1374,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-22: github.com/tibrezus/harmostes/internal/ui (package_library, go)
     githubComTibrezusHarmostesInternalUi = container 'github.com/tibrezus/harmostes/internal/ui' {
-      description 'RIG comp-22: package_library. (go). 25 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
+      description 'RIG comp-22: package_library. (go). 26 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1411,6 +1421,12 @@ for state, secrets, and pub/sub operations.'
 interface for managing Workflow CRs. It reads user identity from Authentik
 forward-auth headers and proxies to the Kubernetes API, filtering all queries
 by the harmostes.dev/owner label so each user sees only their own workflows.'
+      }
+
+      // internal/ui/source_bridge.go
+      // Exports: type TemplateSource, func ParseTemplateSource, func SetTemplateSource, func SetSourceToken, SourceTokenEnv
+      sourceBridge = component 'source_bridge.go' {
+        description 'No doc comment. Exports: type TemplateSource, func ParseTemplateSource, func SetTemplateSource, func SetSourceToken, SourceTokenEnv'
       }
 
       // internal/ui/topology.go
