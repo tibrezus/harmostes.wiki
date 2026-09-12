@@ -228,9 +228,11 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_server_go["`server.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_sse_go["`sse.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_templates_ui_go["`templates_ui.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_topology_go["`topology.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_wall_go["`wall.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_workflow_graph_go["`workflow_graph.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_workflows_go["`workflows.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_yamldiff_go["`yamldiff.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_ui_fixture["`github.com/tibrezus/harmostes/internal/ui/fixture (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_ui_fixture_fixture_go["`fixture.go`"]
@@ -559,6 +561,7 @@ graph TB
     HarmostesGithubComTibrezusHarmostesInternalUi.PipelineView@{ shape: rectangle, label: "pipeline_view.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Platforms@{ shape: rectangle, label: "platforms.go" }
     HarmostesGithubComTibrezusHarmostesInternalUi.Server@{ shape: rectangle, label: "server.go" }
+    HarmostesGithubComTibrezusHarmostesInternalUi.Topology@{ shape: rectangle, label: "topology.go" }
   end
 ```
 
@@ -1358,7 +1361,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-22: github.com/tibrezus/harmostes/internal/ui (package_library, go)
     githubComTibrezusHarmostesInternalUi = container 'github.com/tibrezus/harmostes/internal/ui' {
-      description 'RIG comp-22: package_library. (go). 20 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
+      description 'RIG comp-22: package_library. (go). 22 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1406,7 +1409,13 @@ interface for managing Workflow CRs. It reads user identity from Authentik
 forward-auth headers and proxies to the Kubernetes API, filtering all queries
 by the harmostes.dev/owner label so each user sees only their own workflows.'
       }
-      // 13 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go
+
+      // internal/ui/topology.go
+      // Exports: RevisionsAnnotation
+      topology = component 'topology.go' {
+        description 'No doc comment. Exports: RevisionsAnnotation'
+      }
+      // 14 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, logs.go, naming.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go, yamldiff.go
     }
 
     // RIG comp-23: github.com/tibrezus/harmostes/internal/ui/fixture (package_library, go)
