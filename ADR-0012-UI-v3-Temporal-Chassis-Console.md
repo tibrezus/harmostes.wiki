@@ -130,6 +130,21 @@ workspace, 2026-09-10 checkouts):
    The UI SA's `workflowtemplates` verbs stay exactly `{get, list}` — the
    rendered-RBAC gate audits that shape.
 
+   **Test-tier amendment (with #451/#453, closing #421):** the two tiers
+   stay coherent through one registry — every hook the E2E tier uses is a
+   `data-testid` defined in a template (the template is the source of
+   truth; the registry lives in DESIGN.md and hook renames are code
+   changes), plus the island's two extra surfaces (`data-island-state`,
+   the `window.harmostesCodeIsland` handle). The fixture world has no Dapr
+   sidecar and no store writer, so its `POST /dapr/events` ingress — the
+   same cloud-event route production's daprd posts — also **grows the
+   fake timeline store** (ingest before the hub wake, so the SSE
+   re-render sees the row). This is fixture-only middleware: production
+   mounts bare `Routes()` and the fixture world's data never exists
+   there. It is what let the E2E tier prove real SSE convergence on the
+   Event Timeline: inject through the production ingress → row lands →
+   pane updates in place, sentinel intact.
+
 6. **Frontend architecture: HTMX console + islands.** The server-rendered
    console is unchanged; interactivity arrives as isolated islands —
    Monaco (Workflow Code), Alpine.js for local glue state. Islands are
