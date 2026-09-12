@@ -109,6 +109,27 @@ workspace, 2026-09-10 checkouts):
    creation, owner-scoped visibility — the ownership coupling invariant
    returns.
 
+   **MR bridge amendments (with #446/#448/#451, live-verified):** the bridge
+   (`POST /templates/{name}/propose`) resolves the per-environment source as
+   "the values file this HelmRelease draws `workflowTemplates` from" (dev =
+   kernel `chart/values.yaml`). The commit is a **byte-range splice**: the
+   parse tree only LOCATES the entry (yaml.v3 nodes carry `Line`); the file
+   is edited as text because a tree re-marshal is lossy (it drops blank
+   lines, squeezes comment padding, collapses block scalars — caught live).
+   Everything outside the edited entry survives byte-for-byte; the entry
+   itself is rewritten in the editor's canonical sparse form, so entry-
+   internal YAML comments do not survive a UI edit (they are not part of the
+   document model — the loss is visible in the git diff for review). New
+   specs prune zero-value leaves (`enabled: false` survives — the tri-state
+   is meaningful); old/new sides canonicalize identically, so semantic
+   no-ops are named 400s. Revisions are no longer hand-stamped: the
+   **controller history recorder** appends a revision whenever Flux delivers
+   a spec change (bounded window of 5, spec-compare loop guard), and the UI
+   reader applies the same head-check (a reconciled annotation already ends
+   with the live spec — appending unconditionally duplicates the head).
+   The UI SA's `workflowtemplates` verbs stay exactly `{get, list}` — the
+   rendered-RBAC gate audits that shape.
+
 6. **Frontend architecture: HTMX console + islands.** The server-rendered
    console is unchanged; interactivity arrives as isolated islands —
    Monaco (Workflow Code), Alpine.js for local glue state. Islands are
