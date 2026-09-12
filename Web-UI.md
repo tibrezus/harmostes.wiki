@@ -55,8 +55,12 @@ server would zero unlisted fields in production).
 | `GET /runs` | **Runs list** — attempts grouped by subject, all phases including `superseded`. (`/attempts` deep links redirect here.) |
 | `GET /runs/{name}` | **Run detail** — the centerpiece: metadata, compiled graph with live position + pulse, per-step timing waterfall, hover panel per node (state, duration, summary, run, evidence), per-run logs (live pod stream while running; durable pi-session when terminal). |
 | `GET /runs/{name}/graph/events` | Run-graph SSE stream (`event: rungraph`, fragment swaps into the page; 15s convergence ticker, stops on settle). |
-| `GET /workflows`, `GET /workflows/{name}` | Read-only catalog + compiled graph (`pg-node` classes). |
-| `GET /templates`, `GET /templates/{name}` | WorkflowTemplate catalog. |
+| `GET /workflows`, `GET /workflows/{name}` | **Workflow catalog + detail** — owner-scoped; the detail page carries the topology projection (#417) and the run controls (#418): Arm/Pause, Trigger run, Delete, state-appropriate to the instance. |
+| `GET /workflows/new` | **Creation form** — the template catalog + the selected template's `spec.scope` fields + cadence (schedule/webhook). Created instances are thin, owner-stamped, and paused. |
+| `POST /workflows`, `POST /workflows/{name}/enable|disable|trigger|delete` | The write surface (ADR-0012 §5/§7). Every route walks the same guard chain — write-capable identity, owner isolation (foreign = 404, existence not leaked) — and every outcome lands in `harmostes_ui_writes_total`. A trigger sets the `manual-`-prefixed wake annotation; the controller publishes the run and records triggerType `manual`. |
+| `GET /templates`, `GET /templates/{name}` | WorkflowTemplate catalog; the detail page renders the topology projection + revision history. |
+| `GET /templates/{name}/revisions` | **Revision graph diff** (#417) — two aligned panes over one union layout (added/removed/changed + ghosts) and a YAML diff pane. History is annotation-carried until #420's MR-bridge. |
+| `GET /metrics` | Prometheus endpoint (unauthenticated — in-cluster scraper): `harmostes_ui_writes_total{action,result}` among others. |
 | `GET /healthz` | Liveness (unauthenticated — kubelet probes). |
 | `GET /dapr/subscribe`, `POST /dapr/events` | DAPR ingress (unauthenticated — daprd is a trusted in-pod sidecar). Events wake the SSE streams. |
 
@@ -67,6 +71,23 @@ The DOM carries a test contract: `data-testid` hooks (`wall-card`,
 `wall-card-title`, `run-link`, `graph-node`, `timing-lane`) are load-bearing
 — both test tiers assert through them, so renaming a hook is a code change,
 not a style tweak.
+
+---
+
+## Read vs write identity (the asymmetry is deliberate)
+
+Identity flows in two tiers, and privilege flows only in one. **Authentik
+headers** (`X-Authentik-*`, set by the outpost after real authentication) are
+authoritative: they may read AND write. The **`X-Forwarded-*` fallbacks**
+(oauth2-proxy-style, and any direct client) are client-suppliable: they may
+read — browsing is harmless, every list is owner-filtered anyway — but they
+can never write. `mayWrite` fails them closed, dev identities write only on
+servers explicitly started with dev writes enabled (never in production
+values), and the owner label is stamped server-side from the session, never
+from a form field. Net: a forged header can look, but cannot touch. Writes
+are additionally CSRF-guarded (same-origin check) and counted
+(`harmostes_ui_writes_total`), so rejections are visible in aggregate, not
+just in logs.
 
 ---
 
