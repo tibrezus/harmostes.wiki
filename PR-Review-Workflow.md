@@ -14,7 +14,10 @@ the **Trigger Envelope**; Workspace Provisioning builds the knowns (clone at
 head, PR context, tools, wiki/RIG); the agent investigates only the unknowns
 (architecture fit, security, correctness); the verdict posts as an issue
 comment carrying the trailer `<!-- pr-review: DECISION @ sha -->` and
-consumes the label.
+consumes the label — and, when the runtime identity is not the PR author
+(git.rezus.cloud: `harmostes-bot`), the same decision additionally lands as
+a **native review event** that branch protection enforces at the platform
+level.
 
 ## The pipeline
 
@@ -27,7 +30,7 @@ webhook (pull_request: labeled/unlabeled/synchronize/closed)
       └─ workspace plugin (deterministic provisioning, no decision logic)
            clone @ reviewed SHA · PR context · diff · tools · wiki+RIG
       └─ agent (glm-5.3-flash via LiteLLM's anthropic route; pr-review skill; 2 stances × 8 pillars)
-      └─ post-review (verdict comment + best-effort review event; label
+      └─ post-review (verdict comment + review event keyed on identity; label
            consumed ONLY by a verdict posted at the exact reviewed SHA)
 ```
 
@@ -72,14 +75,31 @@ observability (attempt run history, claim state vocabulary, gate status),
 not on the git host. The recovery machinery is documented in
 [Event-Driven-Worker-Pool](Event-Driven-Worker-Pool.md).
 
-## Why the verdict is a comment (not a review event)
+## Verdict sink — the posting identity decides the mode
 
-On Forgejo, a review event by the PR author never renders in the conversation
-(non-official COMMENT) and its body is absent from the issues/comments API
-(which `dw_wait_review` polls). On GitHub the author review event is rejected
-outright. A plain issue comment always renders, always carries the trailer
-(the merge currency), and is always pollable. The review event is best-effort
-UI sugar.
+Forgejo rejects self-approve and self-reject server-side
+(`routers/api/v1/repo/pull_review.go`: “reject your own pull is not
+allowed”); only `COMMENT` is unrestricted, and a COMMENT review is never
+official. So the same trailer-carrying verdict lands differently depending
+on who posts it:
+
+| Identity | Review event | Enforcement |
+|---|---|---|
+| **Non-author** (git.rezus.cloud: `harmostes-bot`, write on the repo) | `REQUEST_CHANGES` / `APPROVED` with `commit_id` = reviewed SHA, findings as inline `comments[]` | **Platform-level**: branch protection gates on verdicts — `required_approvals` counts the approve, `block_on_rejected_reviews` physically blocks merge, `dismiss_stale_approvals` invalidates approvals on push, and a re-review from the same user auto-dismisses its prior verdict. Applies to admins too where `apply_to_admins` is set (rhesadox `main`). |
+| **The PR author** (fallback; also the only option where no bot account exists) | `COMMENT` only (verdict events 422) | **Automaton-level**: the trailer comment remains the merge currency consumed by gate-12; nothing at the platform layer. |
+
+In both modes the trailer comment is still posted (gate-12 consumes it;
+defense in depth), and the event — when present — carries the same findings
+as inline threads (`{"path":F,"new_position":N,"body":…}`; the wire field
+is `new_position`, `new_line` 500s server-side). For bot-authored PRs
+(e.g. fork-sync PRs) the author-identity constraint applies to the bot
+itself, so those stay on the COMMENT+trailer path.
+
+Historical note: before `harmostes-bot` existed, the runtime posted under
+the requester's own PAT, so every Forgejo verdict was a COMMENT — the
+"verdict is a comment" rule was a consequence of the identity, not a
+design choice. GitHub remains event-rejected for authors and
+identity-scoped for bots the same way.
 
 ## Session continuity (ADR-0010)
 

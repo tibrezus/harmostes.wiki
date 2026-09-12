@@ -129,11 +129,30 @@ triggering a run. Secrets are synced from BSM via ExternalSecret CRs.
 
 Forgejo rejects basic-auth **passwords** for both the API (the `token`
 scheme is mandatory) and git-over-HTTPS (removed upstream —
-forgejo#2809). Machine access therefore uses a PAT, stored in BSM as
-`HARMOSTES_FORGEJO_TOKEN`, synced by the `harmostes-forgejo-token`
-ExternalSecret, and injected into the worker as `HARMOSTES_FORGEJO_TOKEN`
-(API `token`-scheme headers; clone URLs as `https://<user>:<token>@…`).
-The older `harmostes-rzc-token` username/password pair remains for
-transitional fallback only. Gitea allows duplicate label *definitions* on
-create — always check-by-name before creating labels via the API (the
-dev-workflow helpers do; raw curls must too).
+forgejo#2809). Machine access therefore uses a PAT belonging to the
+**`harmostes-bot` service account** (local user, id 6 — a non-author
+identity, so its review verdicts pass Forgejo's self-approve/reject
+server check and count as official; see [PR-Review-Workflow](PR-Review-Workflow.md)).
+The token (`pr-review-2`, scopes `write:repository,write:issue,read:user`)
+is stored in BSM as `HARMOSTES_FORGEJO_TOKEN`, synced by the
+`harmostes-forgejo-token` ExternalSecret, and injected into the worker as
+`HARMOSTES_FORGEJO_TOKEN` (API `token`-scheme headers; clone URLs as
+`https://<user>:<token>@…`). The bot's web-UI password is in BSM as
+`FORGEJO_HARMOSTES_BOT_PASSWORD` (UI/emergency only — basic auth is
+rejected). The older `harmostes-rzc-token` username/password pair remains
+for transitional fallback only. Gitea allows duplicate label
+*definitions* on create — always check-by-name before creating labels via
+the API (the dev-workflow helpers do; raw curls must too).
+
+**Rotation** is SQL-level on the CNPG pod — the token-management API
+endpoints require basic auth, which the fork rejects:
+`kubectl -n forgejo exec forgejo-postgresql-<n> -c postgres -- psql -U
+postgres -d forgejo` → mint the replacement in-pod first
+(`kubectl -n forgejo exec deploy/forgejo -- su git -c "forgejo admin user
+generate-access-token … --config /data/gitea/conf/app.ini"`), update the
+BSM value (`bws secret edit dbe3063c-eedc-4e7a-afb5-b4ab012a5b50 --value …`),
+then `kubectl -n harmostes annotate externalsecret harmostes-forgejo-token
+force-reconcile=<ts>`, then `DELETE FROM access_token WHERE id=<old>`. Gotcha:
+`forgejo admin user change-password` defaults `--must-change-password` to
+true, which 401s **every** token call until `forgejo admin user
+must-change-password <user> --unset`.
