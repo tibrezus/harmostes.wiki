@@ -51,9 +51,14 @@ kubectl -n harmostes-dev get pods -w
 Label a kernel PR `preview` and k8s-config's ResourceSet provisions
 `harmostes-pr<id>` automatically: one vela Application (valkey + the PR's
 chart rendered from the repo at the PR SHA, with the PR's images from the
-preview-artifacts workflow). Deleting/close — the ResourceSet GCs the
-whole namespace. See ADR-0012 §8 (ephemeral-environment amendment); the
-Flux root below remains the standing manual environment.
+preview-artifacts workflow). **External URL: `harmostes-pr<id>.dev.rezus.cloud`**
+(wildcard TLS via the gateway's preview listener — production Let's Encrypt
+since k8s-config#40/!186). Identity is the app's header-credential: pages
+401 without `X-Harmostes-Dev-User` (owner-scoped gate holds publicly);
+writes additionally require the env's `devWrite` (on for previews).
+Closing the PR GCs the whole namespace. See ADR-0012 §8
+(ephemeral-environment amendment); the Flux root below remains the
+standing manual environment.
 
 ## Verify
 
