@@ -16,6 +16,27 @@ ADR-0001 (graph-native CRs), ADR-0005 (canonical history), ADR-0011
 Implementation is gated on the ephemeral dev environment (milestone
 `ui-v3`); every change lands and is exercised there before production.
 
+**Ephemeral-environment amendment (2026-09-13, k8s-config#40/!179-183 +
+harmostes#474):** preview environments are now **per-PR and automated** —
+the rezus.cloud pattern from k8s-config
+(`platform/harmostes/preview/`): a ResourceSetInputProvider watches
+kernel PRs, and every PR labeled **`preview`** (not `preview-ready` —
+that label is the Review-Ready Gate's trigger on the kernel repo)
+provisions `harmostes-pr<id>`: one **KubeVela Application containing all
+the elements** (valkey + the platform chart via the vendored fluxcd-addon
+`helm` component, rendering the PR's chart from the repo at the PR SHA
+with the PR's images from the kernel's preview-artifacts workflow). The
+2026-09-11 finding stands and is now scoped precisely: a vela RAW
+component wrapping a Flux HelmRelease is forbidden (two lifecycle owners;
+teardown wedge, verified live) — the sanctioned form is the first-class
+`helm` component, where vela's resource tracker owns the emitted Flux
+objects and helm-controller renders; the failed-install teardown path is
+a pinned acceptance probe (deleting the app mid-failure unwinds in under
+a second). helm installs `chart/crds` on install only, so previews never
+clobber the cluster's CRDs; CRD-changing PRs reach full fidelity after
+they land on main. `harmostes-dev` remains the standing manual
+environment (Flux root) alongside the preview fleet.
+
 ## Context
 
 The v2 console observes well — wall, runs spine, run detail with live

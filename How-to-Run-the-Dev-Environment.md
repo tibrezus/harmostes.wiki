@@ -45,6 +45,16 @@ kubectl -n harmostes-dev get pods -w
 #         harmostes-valkey-master-0 — all Ready, each workload with its daprd sidecar
 ```
 
+
+### Per-PR preview environments (the automated path, k8s-config#40)
+
+Label a kernel PR `preview` and k8s-config's ResourceSet provisions
+`harmostes-pr<id>` automatically: one vela Application (valkey + the PR's
+chart rendered from the repo at the PR SHA, with the PR's images from the
+preview-artifacts workflow). Deleting/close — the ResourceSet GCs the
+whole namespace. See ADR-0012 §8 (ephemeral-environment amendment); the
+Flux root below remains the standing manual environment.
+
 ## Verify
 
 ```bash
