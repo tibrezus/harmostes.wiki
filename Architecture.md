@@ -915,7 +915,7 @@ observes every tool call. Only a green gate counts.'
       }
 
       // internal/agent/session.go
-      // Exports: type SessionRecord, type TurnRecord, type ToolCall, type GateResult, type TurnCapture, type SessionWriter, type ToolPublisher, type SessionMeta
+      // Exports: type SessionRecord, type TurnRecord, type ToolCall, type GateResult, type BudgetStats, type TurnCapture, type SessionWriter, type ToolPublisher, type SessionMeta
       session = component 'session.go' {
         description 'session.go defines the agent session transcript types. A SessionRecord is the
 full record of one agent.Task run: every prompt sent, every tool call (with
