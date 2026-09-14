@@ -909,9 +909,9 @@ observes every tool call. Only a green gate counts.'
       }
 
       // internal/agent/rpc.go
-      // Exports: type RPC, func SessionFiles, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write, PiSessionMarker, func LoadPiSession
+      // Exports: type RPC, func ChildEnv, func FilterEnv, func SessionFiles, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write, PiSessionMarker, func LoadPiSession
       rpc = component 'rpc.go' {
-        description 'No doc comment. Exports: type RPC, func SessionFiles, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write, PiSessionMarker, func LoadPiSession'
+        description 'No doc comment. Exports: type RPC, func ChildEnv, func FilterEnv, func SessionFiles, type RPCOptions, func NewRPC, func Prompt, func Abort, func Write, PiSessionMarker, func LoadPiSession'
       }
 
       // internal/agent/session.go
