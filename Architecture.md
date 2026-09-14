@@ -770,7 +770,7 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/workflow_types.go
-      // Exports: GroupName, Version, SchemeGroupVersion, SchemeBuilder, AddToScheme, func Resource, type Workflow, type WorkflowList, type WorkflowSpec, type WorkspaceRepoSpec, type SourceSpec, type ForkSource, type WebhookSpec, type SecretRef, type PrepareSpec, func EnabledOrDefault, type AgentSpec, type TaskTemplate, type GateRef, type DeploySpec
+      // Exports: GroupName, Version, SchemeGroupVersion, SchemeBuilder, AddToScheme, func Resource, type Workflow, type WorkflowList, type WorkflowSpec, type WorkspaceRepoSpec, type SourceSpec, type ForkSource, type WebhookSpec, type SecretRef, type PrepareSpec, func EnabledOrDefault, type AgentSpec, type ModelWindow, func ResolveModel, type TaskTemplate
       workflowTypes = component 'workflow_types.go' {
         description 'Package v1alpha1 contains the Go types for the harmostes.dev Workflow CRD.
 
