@@ -255,6 +255,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_worker_plugin_go["`plugin.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_research_go["`research.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_review_gate_go["`review_gate.go`"]
+    comp_github_com_tibrezus_harmostes_internal_worker_sessions_janitor_go["`sessions_janitor.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_telemetry_go["`telemetry.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_version["`github.com/tibrezus/harmostes/version (package_library)`"]
@@ -607,6 +608,7 @@ graph TB
     HarmostesGithubComTibrezusHarmostesInternalWorker.Plugin@{ shape: rectangle, label: "plugin.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Research@{ shape: rectangle, label: "research.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.ReviewGate@{ shape: rectangle, label: "review_gate.go" }
+    HarmostesGithubComTibrezusHarmostesInternalWorker.SessionsJanitor@{ shape: rectangle, label: "sessions_janitor.go" }
   end
 ```
 
@@ -1480,7 +1482,7 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
 
     // RIG comp-25: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-25: package_library. (go). 8 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-25: package_library. (go). 9 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1528,6 +1530,12 @@ with the Workflows spec.agent.'
       // Exports: type GateDeps, type GateWake, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake
       reviewGate = component 'review_gate.go' {
         description 'No doc comment. Exports: type GateDeps, type GateWake, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake'
+      }
+
+      // internal/worker/sessions_janitor.go
+      // Exports: func JanitorSessions
+      sessionsJanitor = component 'sessions_janitor.go' {
+        description 'No doc comment. Exports: func JanitorSessions'
       }
       // 1 file(s) without doc comments or exports: telemetry.go
     }
