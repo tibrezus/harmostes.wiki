@@ -112,8 +112,19 @@ workspace, 2026-09-10 checkouts):
    gate evaluation with stderr feedback, claim trust transitions, evidence
    references, supersede/cancel. No new storage: the ledger (ADR-0005)
    stays the truth; SSE wakes re-renders; reload equals live (design
-   principle 10 preserved). It sits beside the graph and waterfall as a
-   tab on run detail.
+   principle 10 preserved).
+
+   *Amended (#533, 2026-09-19): the tabs are gone. The run detail composes
+   Temporal's reading lesson — **Workflow Code and Event Timeline side by
+   side** in a dual-pane band under the header: the code pane mounts the
+   Monaco island read-only with the run's RESOLVED workflow document
+   (instance overlaid on template defaults — the exact shape the worker
+   compiled, `workflowYAMLOf`), the timeline pane is server-rendered on
+   first paint and converges by SSE with scroll preserved across swaps.
+   The graph (harmostes' native live-position projection — Temporal has no
+   analogue) follows as its own section below. The tab hooks
+   (`graph-tab`, `event-timeline-tab`) died with the tabs; the registry
+   carries the band hooks.*
 
 5. **The creation/change model is restored — deliberately.** The UI writes
    **thin Workflow CRs** with server-set owner stamping (the
