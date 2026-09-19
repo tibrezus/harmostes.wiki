@@ -106,6 +106,20 @@ workspace, 2026-09-10 checkouts):
    canvas.
    not a rewrite.
 
+   *Card amendment (#541, implemented):* the projections carry workflow
+   semantics ON the canvas as **identity cards** (224×92: type chip,
+   headline, up to two fact lines — the model/skill/fix-loop of the agent,
+   the gate plugin, the prepare's detect mode). Facts derive from the
+   compiled `NodeSpec` itself (with the resolved spec as fallback for
+   hand-written explicit graphs) so the run graph and topology can never
+   disagree about what a node IS. Full config stays behind the click —
+   the run graph's panel gains definition rows (plus the run's
+   window-resolved model from session metadata), the topology keeps its
+   inspector. The workflow's source joins the canvas as a **virtual
+   trigger node** (UI projection only — cause, not step; the kernel never
+   sees it) with a dashed cause-edge. Still no canvas library: the
+   deferral clause stands — this is paint, not layout.
+
 4. **Execution gets an Event Timeline view (Temporal pattern).** Per
    Attempt: an append-only event stream projected from the canonical
    ledger — trigger, dispatch, node started/completed (envelope summary),
