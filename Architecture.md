@@ -237,6 +237,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_dapr_go["`dapr.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_event_timeline_go["`event_timeline.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_events_go["`events.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ui_graph_cards_go["`graph_cards.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_handlers_go["`handlers.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_inspect_go["`inspect.go`"]
     comp_github_com_tibrezus_harmostes_internal_ui_lifecycle_go["`lifecycle.go`"]
@@ -1449,7 +1450,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-24: github.com/tibrezus/harmostes/internal/ui (package_library, go)
     githubComTibrezusHarmostesInternalUi = container 'github.com/tibrezus/harmostes/internal/ui' {
-      description 'RIG comp-24: package_library. (go). 26 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
+      description 'RIG comp-24: package_library. (go). 27 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1509,7 +1510,7 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
       topology = component 'topology.go' {
         description 'No doc comment. Exports: RevisionsAnnotation'
       }
-      // 17 file(s) without doc comments or exports: api_helpers.go, attempts.go, handlers.go, inspect.go, lifecycle.go, logs.go, metrics.go, naming.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, workflow_graph.go, workflows.go,
+      // 18 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, lifecycle.go, logs.go, metrics.go, naming.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, workflow_graph.g
     }
 
     // RIG comp-25: github.com/tibrezus/harmostes/internal/ui/fixture (package_library, go)
