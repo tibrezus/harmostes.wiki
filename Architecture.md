@@ -692,9 +692,9 @@ model {
       description 'RIG comp-1: package_library. (go). 12 source files. 1 test.'
 
       // api/v1alpha1/actions.go
-      // Exports: PullRequestWakeActions, func RequestShaped
+      // Exports: PullRequestWakeActions, CIWakeAction, func RequestShaped
       actions = component 'actions.go' {
-        description 'No doc comment. Exports: PullRequestWakeActions, func RequestShaped'
+        description 'No doc comment. Exports: PullRequestWakeActions, CIWakeAction, func RequestShaped'
       }
 
       // api/v1alpha1/attempt_types.go
@@ -1541,7 +1541,7 @@ repositorys workflow spec.'
       description 'RIG comp-26: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/webhook/webhook.go
-      // Exports: type Handler, func NewHandler, type PushEvent, type PullRequestEvent, func ServeHTTP
+      // Exports: type Handler, func NewHandler, type PushEvent, type PullRequestEvent, type CIEvent, func ServeHTTP
       webhook = component 'webhook.go' {
         description 'Package webhook provides HTTP handlers for git push events (GitHub/GitLab/Forgejo)
 that trigger workflow runs immediately instead of waiting for the poll interval.'
