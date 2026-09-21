@@ -805,9 +805,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/reviewready.go
-      // Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus
+      // Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus, MaxReviewRefusals, func RecordReviewRefusal, func ReviewRefusalFor, type ReviewRefusal, func RecordRefusal, func RefusalFor, func Matches
       reviewready = component 'reviewready.go' {
-        description 'No doc comment. Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus'
+        description 'No doc comment. Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus, MaxReviewRefusals, func RecordReviewRefusal, func ReviewRefusalFor, type ReviewRefusal, func RecordRefusal, func RefusalFor, func Matches'
       }
 
       // api/v1alpha1/template.go
@@ -1382,7 +1382,7 @@ restart.'
       description 'RIG comp-21: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/review/review.go
-      // Exports: type Decision, type Envelope, type Evaluation, type ReleaseCode, type API, type PullRequest, func HasLabel, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func GetPullRequest, type IssueComment, func ListComments, func RequiredContexts, func ContextStates, type Params, type Result
+      // Exports: type Decision, type Envelope, type Evaluation, type ReleaseCode, type API, type PullRequest, func HasLabel, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func GetPullRequest, type IssueComment, func ListComments, func ListCommentsAll, func RequiredContexts, func ContextStates, type Params
       review = component 'review.go' {
         description 'Package review implements the Review-Ready Gate (ADR-0006): the
 deterministic decision that a Pull Request may enter adversarial review.
