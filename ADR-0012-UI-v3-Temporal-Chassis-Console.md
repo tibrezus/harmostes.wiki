@@ -16,6 +16,12 @@ ADR-0001 (graph-native CRs), ADR-0005 (canonical history), ADR-0011
 Implementation is gated on the ephemeral dev environment (milestone
 `ui-v3`); every change lands and is exercised there before production.
 
+**Execution-state & retry amendment (2026-09-20, harmostes#556):**
+Decision 9 adds the execution-side contracts this ADR's projections rest
+on: the Attempt ledger as the per-node ended/interrupted oracle, a
+declarative transient-fault retry policy on nodes, and attempt surfacing
+in the run graph's panel and waterfall.
+
 **Ephemeral-environment amendment (2026-09-13, k8s-config#40/!179-183 +
 harmostes#474):** preview environments are now **per-PR and automated** —
 the rezus.cloud pattern from k8s-config
@@ -217,6 +223,52 @@ workspace, 2026-09-10 checkouts):
    production remains pinned per
    [How-to-Pin-Prod-to-a-Stable-Image](./How-to-Pin-Prod-to-a-Stable-Image)
    until promoted.
+
+9. **Execution-state validation and transient-fault retry are kernel
+   contracts surfaced through the projections (#556).** The Attempt
+   ledger already validates step completion: each node's envelope is
+   upserted onto the Attempt as it completes (`WithOnNodeResult` →
+   `attempt.UpsertNodeResult`), `ok | skipped | failed` is the terminal
+   vocabulary, and a crashed run leaves an honest `running` record with
+   envelopes that stop at the last completed node — **absence of a
+   terminal envelope IS the interrupted signal**, and the live-position,
+   waterfall, and Event Timeline projections render it with no new
+   storage. What was missing is the retry half: a transient external
+   fault (git-host 502, registry hiccup) failed the node and the run,
+   and recovery waited for the next external event. The answer is
+   declarative, mechanical, and bounded:
+
+   - **Policy is CRD data**: `spec.graph.nodes[].retry` (`maxAttempts`,
+     `initialDelay`, `maxDelay`) — inert by default (no field, no
+     retry), carried by templates and inherited through `templateRef`
+     resolution like every other spec field. Failure handling remains
+     graph topology (`when: failed` edges, ADR-0001); retry is a
+     scheduling wrapper that runs BEFORE failure routing and folds into
+     it on budget exhaustion.
+   - **Classification is the plugin exit-code contract, never
+     interpretation**: sysexits `EX_TEMPFAIL` (75) and `EX_UNAVAILABLE`
+     (69) mark a plugin failure transient; everything else — including
+     node timeouts and executor errors — is terminal. The kernel maps
+     exit codes to a flag mechanically; it never parses stderr text.
+     LLM failures stay governed by the #504 loud-failure contract; a
+     declared retry on an agent node is the template author's explicit,
+     bounded bet, not a kernel heuristic.
+   - **The projections surface attempts, not mechanics**: the envelope
+     carries `attempt` (>1 = the kernel retried a transient failure);
+     the run graph's panel gains an Attempts row and the waterfall's
+     segment titles name retries. Each retry emits a `node.retry`
+     timeline event, so the Event Timeline tells the backoff story.
+     The manual retry path is unchanged: trigger-run (the dead-letter
+     event was designed for that button).
+
+   Pattern donor: Temporal's server-side RetryPolicy (`temporal/server`
+   `service/history/workflow/retry.go` — exponential backoff, max
+   attempts, retryability classification), with three deliberate
+   differences: retry state lives in the RUN (one Job, single writer —
+   no server timers at this scale); classification is a script contract
+   rather than an error-type taxonomy; and budgets are seconds-capped
+   because long waits belong to the cross-run re-arm (claims,
+   schedules) — not to a sleeping pod holding its claim slot.
 
 ## Consequences
 
