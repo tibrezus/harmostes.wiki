@@ -51,7 +51,7 @@ server would zero unlisted fields in production).
 
 | Route | What it shows |
 |---|---|
-| `GET /` | **The wall** — every subject as a card (⟡ marks review-class), latest-run link, agent usage metadata. SSE-rendered on every lifecycle event. |
+| `GET /` | **The wall** — live state read template → workflow → subject (#554): sections by owning template (`templateRef`; graph-native instances fall under "other workflows"), each workflow block carrying its compiled shape as a step-timing strip (widths ∝ the latest attempt's wall clock; pending nodes as slots; the run-detail waterfall's own state palette), subject rows (⟡ marks review-class) in a rowspan cell beside it, with latest-run link and agent usage metadata. SSE-rendered on every lifecycle event. |
 | `GET /runs` | **Runs list** — attempts grouped by subject, all phases including `superseded`. (`/attempts` deep links redirect here.) |
 | `GET /runs/{name}` | **Run detail** — the centerpiece: metadata, compiled graph with live position + pulse, per-step timing waterfall, hover panel per node (state, duration, summary, run, evidence), per-run logs (live pod stream while running; durable pi-session when terminal). |
 | `GET /runs/{name}/graph/events` | Run-graph SSE stream (`event: rungraph`, fragment swaps into the page; 15s convergence ticker, stops on settle). |
@@ -132,9 +132,13 @@ over SSE without reload.
 
 ## Tutorial — five minutes with the fixture world
 
-1. `go run ./cmd/harmostes-ui -fixture` and open the wall. Three cards:
-   two review subjects (⟡) and one deterministic subject. One review card
-   is mid-flight.
+1. `go run ./cmd/harmostes-ui -fixture` and open the wall. Four subject
+   rows under two sections: **pr-review** (the template-backed instance)
+   and **other workflows** (the graph-native ones). Each workflow block
+   shows its step-timing strip — the demo review's strip paints the live
+   attempt (prepare green, agent in flight, gate/deploy pending). Three
+   review subjects (⟡) and one deterministic subject; one review card is
+   mid-flight.
 2. Click into the mid-flight run (`attempt-pr-review-demo-43c2`). The
    graph shows `prepare` settled, `agent` pulsing (the live position),
    `gate`/`deploy` pending. The waterfall — if present — only shows
