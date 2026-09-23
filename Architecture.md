@@ -698,7 +698,7 @@ model {
       }
 
       // api/v1alpha1/attempt_types.go
-      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type ReviewClaimStatus, type RunRecord, func TotalRuns, func TotalNodeResults, func TotalEvidence, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
+      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type RunProgress, type ReviewClaimStatus, type RunRecord, func TotalRuns, func TotalNodeResults, func TotalEvidence, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
       attemptTypes = component 'attempt_types.go' {
         description 'Package v1alpha1 - Attempt CRD (ADR-0005).
 
@@ -939,7 +939,7 @@ Env (the run form):
       description 'RIG comp-6: package_library. (go). 5 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/pijsonl.'
 
       // internal/agent/agent.go
-      // Exports: type Event, type Logger, type PiSession, type Gate, type CmdGate, func Run, type Result, type TaskOption, func WithSessionWriter, func WithToolPublisher, func WithSessionMeta, func Task
+      // Exports: type Event, type Logger, type PiSession, type Gate, type CmdGate, func Run, type Result, type TaskOption, func WithSessionWriter, func WithToolPublisher, type TurnProgress, type TurnPublisher, func WithTurnPublisher, func WithSessionMeta, func Task
       agent = component 'agent.go' {
         description 'Package agent implements harmostess core: the task  gate  feedback loop
 over a warm pi.dev RPC session. This is the Go port of the proven harmostes.py
@@ -1047,9 +1047,9 @@ fragmenting history.'
       }
 
       // internal/attempt/lifecycle.go
-      // Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult, func GCAttempts, func ReapStuckAttempts, func SupersedePriorAttempts
+      // Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func RecordProgress, func UpsertNodeResult, func GCAttempts, func ReapStuckAttempts, func SupersedePriorAttempts
       lifecycle = component 'lifecycle.go' {
-        description 'No doc comment. Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func UpsertNodeResult, func GCAttempts, func ReapStuckAttempts, func SupersedePriorAttempts'
+        description 'No doc comment. Exports: type ResolveOptions, func ResolveOrCreate, func AttemptSpecFromObjective, func RecordRunStarted, type RunOutcome, func RecordRunOutcome, func RecordProgress, func UpsertNodeResult, func GCAttempts, func ReapStuckAttempts, func SupersedePriorAttempts'
       }
     }
 
