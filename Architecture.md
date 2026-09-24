@@ -186,6 +186,7 @@ graph TB
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_dapr["`github.com/tibrezus/harmostes/internal/dapr (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_dapr_client_go["`client.go`"]
+    comp_github_com_tibrezus_harmostes_internal_dapr_sidecar_go["`sidecar.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_gate["`github.com/tibrezus/harmostes/internal/gate (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_gate_sweep_go["`sweep.go`"]
@@ -206,6 +207,7 @@ graph TB
   subgraph comp_github_com_tibrezus_harmostes_internal_k8s["`github.com/tibrezus/harmostes/internal/k8s (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_k8s_job_go["`job.go`"]
     comp_github_com_tibrezus_harmostes_internal_k8s_k8s_go["`k8s.go`"]
+    comp_github_com_tibrezus_harmostes_internal_k8s_selfpod_go["`selfpod.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_observability["`github.com/tibrezus/harmostes/internal/observability (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_observability_logging_go["`logging.go`"]
@@ -499,6 +501,7 @@ graph TB
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalDapr["`github.com/tibrezus/harmostes/internal/dapr`"]
     HarmostesGithubComTibrezusHarmostesInternalDapr.Client@{ shape: rectangle, label: "client.go" }
+    HarmostesGithubComTibrezusHarmostesInternalDapr.Sidecar@{ shape: rectangle, label: "sidecar.go" }
   end
 ```
 
@@ -536,6 +539,7 @@ graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalK8s["`github.com/tibrezus/harmostes/internal/k8s`"]
     HarmostesGithubComTibrezusHarmostesInternalK8s.Job@{ shape: rectangle, label: "job.go" }
     HarmostesGithubComTibrezusHarmostesInternalK8s.K8s@{ shape: rectangle, label: "k8s.go" }
+    HarmostesGithubComTibrezusHarmostesInternalK8s.Selfpod@{ shape: rectangle, label: "selfpod.go" }
   end
 ```
 
@@ -1166,7 +1170,7 @@ round-trip. The acceptance matrix is derived from the same walk, so new
 
     // RIG comp-13: github.com/tibrezus/harmostes/internal/dapr (package_library, go)
     githubComTibrezusHarmostesInternalDapr = container 'github.com/tibrezus/harmostes/internal/dapr' {
-      description 'RIG comp-13: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/internal/observability.'
+      description 'RIG comp-13: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/observability.'
 
       // internal/dapr/client.go
       // Exports: type Client, type HTTPClient, func New, func GetState, func InvokeActor, func GetActorState, func SaveActorState, func SaveState, func SaveStateTTL, func GetBulkState, func DeleteState, func Publish, func GetSecret, func Tracing, func InvokeActor, func GetActorState, func SaveActorState, func GetState, func SaveState, func SaveStateTTL
@@ -1176,6 +1180,12 @@ localhost:3500. It is the deterministic event-system application layer that
 surrounds harmostes: state for skip/dedup, pub/sub for choreography +
 observability. Dapr abstracts the backend (Valkey today; swap by changing the
 Component CR) so this client never talks to Valkey directly.'
+      }
+
+      // internal/dapr/sidecar.go
+      // Exports: ErrSidecarMissing, func Required, func Injected, func WaitForSidecar, func StartupGuard
+      sidecar = component 'sidecar.go' {
+        description 'No doc comment. Exports: ErrSidecarMissing, func Required, func Injected, func WaitForSidecar, func StartupGuard'
       }
     }
 
@@ -1272,7 +1282,7 @@ Registry.Register.'
 
     // RIG comp-16: github.com/tibrezus/harmostes/internal/k8s (package_library, go)
     githubComTibrezusHarmostesInternalK8s = container 'github.com/tibrezus/harmostes/internal/k8s' {
-      description 'RIG comp-16: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/sessionstore.'
+      description 'RIG comp-16: package_library. (go). 3 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/sessionstore.'
 
       // internal/k8s/job.go
       // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, type ConfigMapMount, func BuildJob, func ListActiveJobs, func DeleteJob
@@ -1286,6 +1296,12 @@ Registry.Register.'
         description 'Package k8s holds controller-runtime-backed implementations of the workers
 collaborator interfaces: StatusPatcher (status-subresource patches on the
 Workflow CR) and a ConfigMap-backed TaskResolver.'
+      }
+
+      // internal/k8s/selfpod.go
+      // Exports: ErrNoPodIdentity, func DeleteOwnPod, func DeleteOwnPodInCluster
+      selfpod = component 'selfpod.go' {
+        description 'No doc comment. Exports: ErrNoPodIdentity, func DeleteOwnPod, func DeleteOwnPodInCluster'
       }
     }
 
