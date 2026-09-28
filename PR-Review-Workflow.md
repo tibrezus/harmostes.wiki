@@ -41,6 +41,7 @@ webhook (pull_request: labeled/unlabeled/synchronize/closed)
 | Label present, all required contexts green | **proceed** — envelope, review runs |
 | CI pending | **waiting** — stays armed; the poll re-evaluates (~5 min) |
 | CI red | **waiting, silent** — a red-CI verdict is noise; the next push re-arms |
+| Label ABSENT (push/removal wake on an unlabeled PR) | **waiting, NOT armed** (#629) — an unlabeled PR can never dispatch (proceed requires the label) and would hold its slot until the horizon; the labeled scan or a label wake arms it when the contract is met |
 | Head moved (push after label) | re-arm at the new SHA; horizon clock resets |
 | Label removed / PR closed | **standdown** — disarm |
 | CI pending > horizon (default 6h) | **standdown** — re-label to re-arm |
