@@ -182,6 +182,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_claim_trust_go["`trust.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_controller["`github.com/tibrezus/harmostes/internal/controller (package_library)`"]
+    comp_github_com_tibrezus_harmostes_internal_controller_attempt_trigger_go["`attempt_trigger.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_telemetry_go["`telemetry.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_template_history_go["`template_history.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_trigger_go["`trigger.go`"]
@@ -497,6 +498,7 @@ graph TB
 ```mermaid
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalController["`github.com/tibrezus/harmostes/internal/controller`"]
+    HarmostesGithubComTibrezusHarmostesInternalController.AttemptTrigger@{ shape: rectangle, label: "attempt_trigger.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.Telemetry2@{ shape: rectangle, label: "telemetry.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.TemplateHistory@{ shape: rectangle, label: "template_history.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.Trigger@{ shape: rectangle, label: "trigger.go" }
@@ -707,7 +709,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 29 build-target components (5 executables, 24 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 44 external packages. 24 test definitions covering 24/29 components.'
+    description 'harmostes. 29 build-target components (5 executables, 24 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 48 external packages. 24 test definitions covering 24/29 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes (package_library, go)
     githubComTibrezusHarmostes = container 'github.com/tibrezus/harmostes' {
@@ -737,7 +739,7 @@ build compiled.'
       }
 
       // api/v1alpha1/attempt_types.go
-      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type RunProgress, type ReviewClaimStatus, type RunRecord, func TotalRuns, func TotalNodeResults, func TotalEvidence, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
+      // Exports: type Attempt, type AttemptList, type AttemptSpec, type ObjectiveSpec, type Subject, type AttemptStatus, type RunProgress, type ReviewClaimStatus, type RunRecord, func RunTerminalPhase, func TotalRuns, func TotalNodeResults, func TotalEvidence, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func AttemptResource
       attemptTypes = component 'attempt_types.go' {
         description 'Package v1alpha1 - Attempt CRD (ADR-0005).
 
@@ -1142,7 +1144,13 @@ recorded. The kernel never trusts tea leaves.'
 
     // RIG comp-12: github.com/tibrezus/harmostes/internal/controller (package_library, go)
     githubComTibrezusHarmostesInternalController = container 'github.com/tibrezus/harmostes/internal/controller' {
-      description 'RIG comp-12: package_library. (go). 4 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-12: package_library. (go). 5 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/attempt.'
+
+      // internal/controller/attempt_trigger.go
+      // Exports: func Create, func Delete, func Generic, func Update
+      attemptTrigger = component 'attempt_trigger.go' {
+        description 'No doc comment. Exports: func Create, func Delete, func Generic, func Update'
+      }
 
       // internal/controller/telemetry.go
       telemetry2 = component 'telemetry.go' {
