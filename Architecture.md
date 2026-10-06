@@ -183,6 +183,7 @@ graph TB
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_controller["`github.com/tibrezus/harmostes/internal/controller (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_controller_attempt_trigger_go["`attempt_trigger.go`"]
+    comp_github_com_tibrezus_harmostes_internal_controller_janitor_go["`janitor.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_telemetry_go["`telemetry.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_template_history_go["`template_history.go`"]
     comp_github_com_tibrezus_harmostes_internal_controller_trigger_go["`trigger.go`"]
@@ -499,6 +500,7 @@ graph TB
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalController["`github.com/tibrezus/harmostes/internal/controller`"]
     HarmostesGithubComTibrezusHarmostesInternalController.AttemptTrigger@{ shape: rectangle, label: "attempt_trigger.go" }
+    HarmostesGithubComTibrezusHarmostesInternalController.Janitor@{ shape: rectangle, label: "janitor.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.Telemetry2@{ shape: rectangle, label: "telemetry.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.TemplateHistory@{ shape: rectangle, label: "template_history.go" }
     HarmostesGithubComTibrezusHarmostesInternalController.Trigger@{ shape: rectangle, label: "trigger.go" }
@@ -1144,12 +1146,18 @@ recorded. The kernel never trusts tea leaves.'
 
     // RIG comp-12: github.com/tibrezus/harmostes/internal/controller (package_library, go)
     githubComTibrezusHarmostesInternalController = container 'github.com/tibrezus/harmostes/internal/controller' {
-      description 'RIG comp-12: package_library. (go). 5 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-12: package_library. (go). 6 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/controller/attempt_trigger.go
       // Exports: func Create, func Delete, func Generic, func Update
       attemptTrigger = component 'attempt_trigger.go' {
         description 'No doc comment. Exports: func Create, func Delete, func Generic, func Update'
+      }
+
+      // internal/controller/janitor.go
+      // Exports: type Janitor, DefaultJanitorEvery, func Start
+      janitor = component 'janitor.go' {
+        description 'No doc comment. Exports: type Janitor, DefaultJanitorEvery, func Start'
       }
 
       // internal/controller/telemetry.go
