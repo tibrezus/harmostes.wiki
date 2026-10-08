@@ -860,7 +860,7 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/workflow_types.go
-      // Exports: GroupName, Version, SchemeGroupVersion, SchemeBuilder, AddToScheme, func Resource, type Workflow, type WorkflowList, type WorkflowSpec, type WorkspaceRepoSpec, type SourceSpec, type ForkSource, type WebhookSpec, type SecretRef, type PrepareSpec, func EnabledOrDefault, type AgentSpec, type ModelWindow, func ResolveModel, type TaskTemplate
+      // Exports: GroupName, Version, SchemeGroupVersion, SchemeBuilder, AddToScheme, func Resource, type Workflow, type WorkflowList, type WorkflowSpec, type WorkspaceRepoSpec, type SourceSpec, type ForkSource, type WebhookSpec, type SecretRef, type PrepareSpec, func EnabledOrDefault, type AgentSpec, func NoMCPOrDefault, type ModelWindow, func ResolveModel
       workflowTypes = component 'workflow_types.go' {
         description 'Package v1alpha1 contains the Go types for the harmostes.dev Workflow CRD.
 
@@ -1391,7 +1391,7 @@ a short-lived worker Job flushes its telemetry before os.Exit.'
       description 'RIG comp-19: package_library. (go). 1 source file. 1 test.'
 
       // internal/piargs/piargs.go
-      // Exports: func RenderExtensions, Extensions, func LoadedExtensions, func ExtensionsLogLine, RigGraphPath, func PiArgs
+      // Exports: func RenderExtensions, Extensions, func LoadedExtensions, func ExtensionsLogLine, RigGraphPath, func PiArgs, type Loadout, func PiArgsLoadout
       piargs = component 'piargs.go' {
         description 'Package piargs owns the pi invocation shape: which extensions load
 (-e), which tools they register (--tools allowlists are over tool names),
