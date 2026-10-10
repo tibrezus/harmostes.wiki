@@ -825,7 +825,7 @@ share one profile.'
       }
 
       // api/v1alpha1/graph_types.go
-      // Exports: type GraphSpec, type NodeSpec, type RetryPolicy, type EdgeSpec
+      // Exports: type GraphSpec, type NodeSpec, func IsBackground, type RetryPolicy, type EdgeSpec
       graphTypes = component 'graph_types.go' {
         description 'Package v1alpha1 - Graph types for the graph-native workflow model (ADR-0001).
 
