@@ -9,30 +9,60 @@ harmostes uses an **event-driven worker pool** for workflow execution, replacing
 ## Architecture
 
 ```
-TRIGGER LAYER (event sources)
-  Git webhooks ─────────────┐
-  Flux GitRepository ───────┤──► Controller
-  Cron timer ───────────────┘    validates + publishes CloudEvent
-  Manual trigger (UI)             to Dapr pub/sub
-                                        │
-                                        ▼
-EXECUTION LAYER (worker pool = DISPATCHER, ADR-0007)
+TRIGGER LAYER (event sources → controller → Dapr pub/sub)
+  PR/push webhook wakes ──────┐
+  CI completion wakes ────────┤  (#556/#557 — Forgejo sends no status
+  Manual trigger (UI) ────────┤   webhooks, so CI green is observed
+  Cron timer / spec change ───┘   by the polls below until then)
+  Attempt run terminal ────────  (#647 consume-on-completion: watch on
+                                  Attempt status, terminal transitions)
+            │
+            ▼
+  Controller: isDue + trigger-slot CAS
+  (LastRunAt watermark + per-source cooldown — the anti-rapid-fire)
+            │ publish
+            ▼
+       harmostes-triggers (Dapr pub/sub)
+            │
+            ▼
+EXECUTION LAYER (worker pool)
   Worker Deployment (daprd sidecar)
     subscribes to harmostes-triggers
-    validates each trigger through the Review-Ready Gate (in-process, ms)
-    applies capacity (maxConcurrent live claims per workflow)
-    creates Attempt (the claim) + Job (one pod per run) and ACKs in ms
-    the Job pod runs `harmostes-worker run` with its own dapr sidecar,
-      its own /workspace, and activeDeadlineSeconds = OneShotRunBound
-    ACK on accepted dispatch / NACK on failure (at-least-once; the gate
-      and claim state make redelivery idempotent)
+    each replica consumes ONE event at a time (replicas scale horizontally)
+    execs /proc/self/exe in one-shot mode
+    ACK on success / NACK on failure (at-least-once)
+
+BACKSTOP POLLS (for what no event can announce)
+  Worker fast-poll: armed claims not yet dispatched
+    (armedBackoffLoop: 30s base, ×2 backoff, 30m cap)
+  Controller armed carve-out: live claims or waiting decision
+    (isDue, ≤ PollInterval — default 5m): re-evaluates verdict
+    standing, CI pending, scan-inconclusive strands
 ```
+
+### Trigger sources
+
+| Source | Carries | Cadence | Slot cooldown |
+|---|---|---|---|
+| Webhook wake | trigger annotation (revision) | event | 10s (`webhookMinTriggerInterval`) |
+| Run terminal (#647) | Attempt watch → reconcile | event | 10s — never the poll anchor |
+| Manual (UI) | `manual-<unixnano>` annotation | event | 10s |
+| Spec change | generation bump | event | PollInterval |
+| Cron | cron activation | schedule | PollInterval |
+| Armed carve-out | ReviewReady aggregates | poll backstop | PollInterval |
+| Worker fast-poll | armed, undispatched claims | 30s→30m backoff | worker-side, not a slot |
+
+All sources converge on the same reconcile; `claimTriggerSlot`'s compare-and-set on
+`LastRunAt` decides who publishes. The run-terminal wake is keyed to the short
+floor so a completion dispatches a sweep in seconds even seconds after an armed
+sweep stamped the anchor (#646 evidence 4); its watermark (`EndedAt` vs
+`LastRunAt`) de-arms after one win — no storm from a single completion.
 
 ## How It Works
 
 ### Trigger Publishing (Controller)
 
-When a workflow is due (webhook, schedule, or spec change), the controller publishes the raw **TriggerEvent** JSON to the `harmostes-triggers` Dapr pub/sub topic. Dapr wraps it in a CloudEvent on delivery — the consumer receives `event.data = TriggerEvent`.
+When a workflow is due (webhook, run-terminal, schedule, or spec change), the controller publishes the raw **TriggerEvent** JSON to the `harmostes-triggers` Dapr pub/sub topic. Dapr wraps it in a CloudEvent on delivery — the consumer receives `event.data = TriggerEvent`.
 
 ```json
 {
@@ -55,10 +85,10 @@ The worker pool is a Kubernetes Deployment with a Dapr sidecar. On startup:
 1. daprd calls `GET /dapr/subscribe` on the worker → discovers the `harmostes-triggers` subscription
 2. When a trigger event arrives, daprd delivers it as a CloudEvent via `POST /triggers`
 3. The worker parses the CloudEvent, extracts the TriggerEvent from `event.data`
-4. **Gate → capacity → dispatch** (ADR-0007 phases 3-4): the dispatcher runs the Review-Ready Gate in-process, applies the workflow's `maxConcurrent` against live claims (Attempts), and creates the Attempt + Job. The run-scoped single-flight mutex is GONE — graphs run in Job pods, never in the pool. A create-section mutex + live-Job-per-Attempt check dedupes racing wakes.
-5. Claims live on Attempt CRs (`status.review`): PR pointer, head SHA, horizon clock, dispatch marker, release state. `status.reviewReady` on the Workflow carries aggregates only.
-6. On success: returns 200 (ACK — daprd removes from Redis Streams); waiting/standdown/at-capacity also ACK (the claim state is the durable queue)
-7. On failure: returns 500 (NACK — daprd re-delivers; the gate is idempotent)
+4. **Single-flight**: only one concurrent run per pod (mutex). If busy, returns 503 so daprd re-delivers to another pod or retries later
+5. The worker execs `/proc/self/exe` in one-shot mode with a scrubbed environment (process isolation per run)
+6. On success: returns 200 (ACK — daprd removes from Redis Streams)
+7. On failure: returns 500 (NACK — daprd re-delivers, at-least-once semantics)
 
 ### Credential Injection
 
@@ -72,7 +102,7 @@ The consumer-exec'd one-shot worker inherits the pod's environment. The worker p
 | `LITELLM_URL` | `harmostes-litellm-token` | `url` |
 | `LITELLM_API_KEY` | `harmostes-litellm-token` | `key` |
 
-The `buildChildEnv()` function passes the parent environment through and adds the per-trigger fields (`HARMOSTES_WORKFLOW`, `HARMOSTES_NAMESPACE`, `HARMOSTES_SOURCE`, `HARMOSTES_ATTEMPT`, `HARMOSTES_TRACEPARENT`).
+The `buildChildEnv()` function scrubs `HARMOSTES_CONSUMER_MODE` from the child process env (so it runs in one-shot mode, not consumer mode) and adds the per-trigger fields (`HARMOSTES_WORKFLOW`, `HARMOSTES_NAMESPACE`, `HARMOSTES_SOURCE`, `HARMOSTES_ATTEMPT`, `HARMOSTES_TRACEPARENT`).
 
 > **Per-user tokens**: not yet supported in pool mode. Workflows with a `spec.workspaceRepo.tokenRef` fall back to the shared cluster token. Phase 3 will carry per-user tokens in the TriggerEvent payload.
 
@@ -84,48 +114,6 @@ The pub/sub component is `pubsub.redis` (Redis Streams), which provides:
 - **ACK-based consumption**: unacked messages are re-delivered
 
 Dedup is handled by the Attempt CR lifecycle: each trigger carries an `attemptName`, and the worker checks whether the attempt already has a terminal status before re-processing.
-
-## Attempt Failure & Retry Semantics
-
-When a run inside an attempt Job fails — the agent crashes, an LLM provider
-error kills the node, a plugin dies — the recovery is **at the gate level,
-not inside the process**:
-
-1. **No in-process retry.** The agent loop has no transport retry/backoff; a
-   transient provider interruption (5xx, connection reset) fails the agent
-   node immediately (`NodeResult{Status: failed}`) and the run ends red.
-   The post-review step never runs on a red graph, so nothing partial is
-   ever posted to the PR.
-2. **Two timeout bounds prevent a hang.** The agent runs under a per-run
-   context (`agent.timeout`, default 1800s) that cancels a stalled provider
-   connection; the attempt Job carries
-   `activeDeadlineSeconds: OneShotRunBound` (30m) as the kube-side backstop.
-   `backoffLimit: 0` — kube never restarts the container in place.
-3. **The gate refills.** A terminal-failed (or deleted) Job leaves the
-   active-Job list. The next sweep sees *claim dispatched, no live Job,
-   past `jobDeathGrace` (2 min)* and releases the claim as `dispatch-lost`,
-   refilling a fresh attempt **in the same sweep**. A run that hangs to the
-   bound instead releases as `dispatch-timeout` (default 45m,
-   `spec.reviewReady.dispatchTimeout`). Sweeps fire on the workflow schedule
-   (typically */10) plus every PR webhook, so effective retry cadence is
-   ~5–10 minutes.
-4. **Attempt reuse keeps history coherent.** Attempt names derive from the
-   objective identity (the reviewed head SHA), so a re-dispatch resolves to
-   the same Attempt CR and `upsertRun` appends the retry as a new run
-   record — the attempt's history shows fail → fail → success without
-   duplicate objects.
-
-> **No backoff on the retry loop (known gap).** While a provider is down,
-> the gate re-dispatches every sweep — each retry pays a fresh clone +
-> prepare + one failed LLM call, and the runs accumulate on the attempt
-> (see also the status-size bound, [ADR-0005](ADR-0005-Canonical-Orchestration-History.md)).
-> Bounded by the review horizon (6h), but an outage produces churn rather
-> than quiet patience. A `provider-unavailable` release reason with a
-> cool-down is the candidate hardening.
-
-For what the PR itself sees during these retries, see
-[PR-Review-Workflow](PR-Review-Workflow.md) — short version: retries are
-silent on the PR; the verdict arrives from whichever attempt succeeds.
 
 ## Dapr Components
 
@@ -157,7 +145,7 @@ workerPool:
 
 | Env Var | Default | Description |
 |---------|---------|-------------|
-| *(argv)* | — | The pool pod runs `harmostes-worker consumer`; per-run children and per-Attempt Jobs run `harmostes-worker run` (ADR-0007 phase 2) |
+| `HARMOSTES_CONSUMER_MODE` | (unset) | Set to `true` to start in consumer mode |
 | `HARMOSTES_CONSUMER_PORT` | `8084` | HTTP server port (daprd calls this) |
 | `HARMOSTES_PUBSUB_NAME` | `pubsub` | Dapr pub/sub component name |
 | `HARMOSTES_TRIGGER_TOPIC` | `harmostes-triggers` | Topic to subscribe to |

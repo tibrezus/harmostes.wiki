@@ -108,6 +108,9 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0010 — PR-Scoped Agent Sessions: Resume, Don't Rebuild](./ADR-0010-PR-Scoped-Agent-Sessions)
 - [ADR-0011 — Helm-Chart-Owned Deployment](./ADR-0011-Helm-Chart-Owned-Deployment)
 - [ADR-0012 — UI v3: Temporal-Chassis Console with Schema-Driven Projections](./ADR-0012-UI-v3-Temporal-Chassis-Console)
+- [ADR-0013 — Event-Driven Condition Convergence](./ADR-0013-Event-Driven-Condition-Convergence)
+- [ADR-0014 — Verdicts Are Advisory](./ADR-0014-Verdicts-Are-Advisory)
+- [ADR-0015 — pi Runtime Version Pinning](./ADR-0015-pi-runtime-version-pinning)
 
 ## Legacy & reference docs
 
