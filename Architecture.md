@@ -975,7 +975,7 @@ Flags:
       description 'RIG comp-6: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/piargs, github.com/tibrezus/harmostes/internal/sessionstore, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/worker, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/agentlineage, github.com/tibrezus/harmostes/internal/attempt.'
 
       // cmd/harmostes-worker/main.go
-      // Exports: ReviewPostTokenEnvKey, func Get
+      // Exports: func Get
       main4 = component 'main.go' {
         description 'Command harmostes-worker runs harmostes execution plane (ADR-0007):
 
