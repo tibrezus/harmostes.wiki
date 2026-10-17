@@ -290,6 +290,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_worker_pi_usage_go["`pi_usage.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_pipeline_go["`pipeline.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_plugin_go["`plugin.go`"]
+    comp_github_com_tibrezus_harmostes_internal_worker_procgroup_unix_go["`procgroup_unix.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_research_go["`research.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_sessions_janitor_go["`sessions_janitor.go`"]
   end
@@ -695,6 +696,7 @@ graph TB
     HarmostesGithubComTibrezusHarmostesInternalWorker.PiUsage@{ shape: rectangle, label: "pi_usage.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Pipeline@{ shape: rectangle, label: "pipeline.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Plugin@{ shape: rectangle, label: "plugin.go" }
+    HarmostesGithubComTibrezusHarmostesInternalWorker.ProcgroupUnix@{ shape: rectangle, label: "procgroup_unix.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Research@{ shape: rectangle, label: "research.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.SessionsJanitor@{ shape: rectangle, label: "sessions_janitor.go" }
   end
@@ -1659,7 +1661,7 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
 
     // RIG comp-29: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-29: package_library. (go). 7 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-29: package_library. (go). 8 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1695,6 +1697,11 @@ The deterministic phases (prepare, deploy, gate) invoke PLUGINS - scripts or
 images - under a fixed contract (see the wiki Plugin Interface page). The agent
 phase is framework-native: it runs internal/agent (the Go harmostes primitive)
 with the Workflows spec.agent.'
+      }
+
+      // internal/worker/procgroup_unix.go
+      procgroupUnix = component 'procgroup_unix.go' {
+        description 'go:build !windows'
       }
 
       // internal/worker/research.go
