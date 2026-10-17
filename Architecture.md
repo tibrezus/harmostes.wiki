@@ -1357,9 +1357,9 @@ Registry.Register.'
       description 'RIG comp-17: package_library. (go). 3 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/sessionstore.'
 
       // internal/k8s/job.go
-      // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, type ConfigMapMount, func BuildJob, func ListActiveJobs, func DeleteJob
+      // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed
       job = component 'job.go' {
-        description 'No doc comment. Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, type ConfigMapMount, func BuildJob, func ListActiveJobs, func DeleteJob'
+        description 'No doc comment. Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed'
       }
 
       // internal/k8s/k8s.go
