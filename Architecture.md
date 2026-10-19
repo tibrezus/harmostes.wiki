@@ -734,7 +734,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 30 build-target components (5 executables, 25 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 48 external packages. 25 test definitions covering 25/30 components.'
+    description 'harmostes. 30 build-target components (5 executables, 25 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 49 external packages. 25 test definitions covering 25/30 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes (package_library, go)
     githubComTibrezusHarmostes = container 'github.com/tibrezus/harmostes' {
@@ -1359,9 +1359,9 @@ Registry.Register.'
       description 'RIG comp-17: package_library. (go). 3 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/sessionstore.'
 
       // internal/k8s/job.go
-      // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed
+      // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, func ReservedAttemptMountPaths, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed
       job = component 'job.go' {
-        description 'No doc comment. Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed'
+        description 'No doc comment. Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, type AttemptJobParams, func AttachmentSubPath, func ReservedAttemptMountPaths, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed'
       }
 
       // internal/k8s/k8s.go
@@ -1677,9 +1677,9 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
 
       // internal/worker/dispatch.go
-      // Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func Namespace, func ArmedWaitingWorkflows, func DispatcherFromEnv, func Dispatch, func SpawnSafeEnv, func EnvAllowlistNames, func EnvelopeEnv, func FetchWorkflow
+      // Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func Namespace, func ArmedWaitingWorkflows, func DispatcherFromEnv, func ValidateAttachments, func Dispatch, func SpawnSafeEnv, func EnvAllowlistNames, func EnvelopeEnv, func FetchWorkflow
       dispatch = component 'dispatch.go' {
-        description 'No doc comment. Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func Namespace, func ArmedWaitingWorkflows, func DispatcherFromEnv, func Dispatch, func SpawnSafeEnv, func EnvAllowlistNames, func EnvelopeEnv, func FetchWorkflow'
+        description 'No doc comment. Exports: type Dispatcher, type DispatchConfig, func CancelOnSupersedeFromEnv, func DispatchConfigFromEnv, func Validate, func JobParams, func NewDispatcher, func Namespace, func ArmedWaitingWorkflows, func DispatcherFromEnv, func ValidateAttachments, func Dispatch, func SpawnSafeEnv, func EnvAllowlistNames, func EnvelopeEnv, func FetchWorkflow'
       }
 
       // internal/worker/pi_usage.go
