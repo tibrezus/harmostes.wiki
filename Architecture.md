@@ -242,6 +242,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_review_review_go["`review.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_sessionstore["`github.com/tibrezus/harmostes/internal/sessionstore (package_library)`"]
+    comp_github_com_tibrezus_harmostes_internal_sessionstore_mountpoint_unix_go["`mountpoint_unix.go`"]
     comp_github_com_tibrezus_harmostes_internal_sessionstore_sessionstore_go["`sessionstore.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_timeline["`github.com/tibrezus/harmostes/internal/timeline (package_library)`"]
@@ -637,6 +638,7 @@ graph TB
 ```mermaid
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalSessionstore["`github.com/tibrezus/harmostes/internal/sessionstore`"]
+    HarmostesGithubComTibrezusHarmostesInternalSessionstore.MountpointUnix@{ shape: rectangle, label: "mountpoint_unix.go" }
     HarmostesGithubComTibrezusHarmostesInternalSessionstore.Sessionstore@{ shape: rectangle, label: "sessionstore.go" }
   end
 ```
@@ -1516,10 +1518,15 @@ Trigger Envelope and let the pipeline continue (the kernel
 
     // RIG comp-24: github.com/tibrezus/harmostes/internal/sessionstore (package_library, go)
     githubComTibrezusHarmostesInternalSessionstore = container 'github.com/tibrezus/harmostes/internal/sessionstore' {
-      description 'RIG comp-24: package_library. (go). 1 source file. 1 test.'
+      description 'RIG comp-24: package_library. (go). 2 source files. 1 test.'
+
+      // internal/sessionstore/mountpoint_unix.go
+      mountpointUnix = component 'mountpoint_unix.go' {
+        description 'go:build !windows'
+      }
 
       // internal/sessionstore/sessionstore.go
-      // Exports: ErrNotAPR, func SanitizeRepo, func SanitizePR, func LineageDir, func LineageSessionPath, func FindLineageSession, func ResolveSession, func ActorID, func ValidID, type Lineage, func Advance, type ActorInvoker, ActorType, type Store, func Fetch, func Publish, func Materialize
+      // Exports: ErrNotAPR, func SanitizeRepo, func SanitizePR, func LineageDir, func LineageSessionPath, func FindLineageSession, func ResolveSession, func ActorID, func ValidID, type Lineage, func Advance, type ActorInvoker, ActorType, type Store, func Fetch, func Publish, func Materialize, LinkComponent, func LinkSharedStore, ErrStoreRootMissing
       sessionstore = component 'sessionstore.go' {
         description 'Package sessionstore owns the durable per-PR agent lineage (ADR-0010):
 identity, scoping, fetch, publish, the monotonic generation counter, and
