@@ -122,6 +122,7 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesInternalPiargsGen -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalPiargs
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalReview
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalReview
+  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalSessionstore
   Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
   Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
   Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
@@ -346,6 +347,7 @@ graph TB
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_review
+  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_sessionstore
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
   comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_attempt
@@ -722,7 +724,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 30 components, 88 edges, 5 entrypoints, 25 test definitions.
+// 30 components, 89 edges, 5 entrypoints, 25 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -1526,7 +1528,7 @@ Trigger Envelope and let the pipeline continue (the kernel
       }
 
       // internal/sessionstore/sessionstore.go
-      // Exports: ErrNotAPR, func SanitizeRepo, func SanitizePR, func LineageDir, func LineageSessionPath, func FindLineageSession, func ResolveSession, func ActorID, func ValidID, type Lineage, func Advance, type ActorInvoker, ActorType, type Store, func Fetch, func Publish, func Materialize, LinkComponent, func LinkSharedStore, ErrStoreRootMissing
+      // Exports: ErrNotAPR, func SanitizeRepo, func SanitizePR, func LineageDir, func LineageSessionPath, func FindLineageSession, func ResolveSession, func ActorID, func ValidID, type Lineage, func Advance, type ActorInvoker, ActorType, type Store, func Fetch, func Publish, func Materialize, LinkComponent, func ReservedStoreNames, func IsReservedStoreName
       sessionstore = component 'sessionstore.go' {
         description 'Package sessionstore owns the durable per-PR agent lineage (ADR-0010):
 identity, scoping, fetch, publish, the monotonic generation counter, and
@@ -1668,7 +1670,7 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
 
     // RIG comp-29: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-29: package_library. (go). 8 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-29: package_library. (go). 8 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/sessionstore, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1824,6 +1826,7 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalObservability 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesApiV1alpha1 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalReview 'imports'
+  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalSessionstore 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalTimeline 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalAgent 'imports'
   githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalAttempt 'imports'
