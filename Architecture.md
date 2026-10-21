@@ -1221,7 +1221,7 @@ owns the run outcome.'
       description 'RIG comp-13: package_library. (go). 1 source file. 1 test.'
 
       // internal/crdwalk/crdwalk.go
-      // Exports: type Root, type Leaf, func LoadSchema, func Analyze, func Check, func Collect
+      // Exports: type Root, type Leaf, func LoadSchema, func Analyze, func Check, func Collect, func CheckReverse, type SchemaLeaf, func SchemaLeaves
       crdwalk = component 'crdwalk.go' {
         description 'Package crdwalk holds the CRD-conformance walk: it traverses a Go CRD root
 type and the charts CRD schema together, reporting (a) every Go field the
