@@ -29,7 +29,11 @@ webhook (pull_request: labeled/unlabeled/synchronize/closed)
            proceed → Trigger Envelope | waiting (stays armed) | standdown
       └─ workspace plugin (deterministic provisioning, no decision logic)
            clone @ reviewed SHA · PR context · diff · tools · wiki+RIG
-      └─ agent (glm-5.3-flash via LiteLLM's anthropic route; pr-review skill; 2 stances × 8 pillars)
+           · research carry (_shared/research → /workspace/research)
+           · repo wiki (config.repoWiki → /workspace/repo-wiki + state fact)
+           · pillar manifest (served playbook → /workspace/pillar-todos.json)
+      └─ agent (glm-5.3-flash via LiteLLM's anthropic route; pr-review skill;
+           2 stances × playbook pillars; posts proven findings per pillar)
       └─ post-review (verdict comment + review event keyed on identity; label
            consumed ONLY by a verdict posted at the exact reviewed SHA)
 ```
@@ -113,6 +117,39 @@ once per round; the matching prefix also lets the provider-side prompt/KV
 cache hit. Fresh conversations start only on the first round, a corrupt
 session store, or an explicit human dismissal. Details:
 [ADR-0010](ADR-0010-PR-Scoped-Agent-Sessions.md).
+
+## The context compounds across PRs (ADR-0016)
+
+The lineage carries the conversation; two more channels carry the rest,
+both staged before turn one and both leads-never-instructions:
+
+- **Research carry** — each round publishes its orientation notes to the
+  repo-scoped store's `_shared/research/` with provenance frontmatter;
+  the next round of *any PR on the repo* reads them (newest first,
+  staleness-as-lead). The cold start of "where does everything live" is
+  paid once per repository.
+- **Repo wiki** — `config.repoWiki` clones the target-architecture docs
+  (rhesadox: `DESIGN.md`/`TOBE.md`/`ARCHITECTURE.md`) into the workspace;
+  the skill directs reading them first, findings may cite doc + section,
+  and `repo_wiki_state` states cloned/absent/clone-failed instead of
+  leaving the agent to infer from an empty directory.
+
+No turn caps were added — the exploration economy is this tooling, not a
+leash: orientation cost approaches zero per round, and the budget goes to
+proof.
+
+## The pillar walk posts as it proves (ADR-0017, ADR-0018)
+
+The agent walks the playbook's pillars breadth-first and posts each
+finding the moment its proof bar is met (mid-round, scoped credential),
+then switches pillars — the author's fix work overlaps the round (#2837:
+finding posted 18:39, fix reply 19:15, five rounds resolved same day).
+The round-end verdict summarizes the landed threads; landed-thread
+resolution makes publishing idempotent, and an unresolvable thread ref is
+treated as never-landed (no phantom credit). The checklist the walk
+follows is never re-typed: the playbook owns the pillar set, the
+workspace seeds it into the session's todo list (persists across rounds
+with the lineage), and per-pillar progress is queryable in the lineage.
 
 ## Related
 

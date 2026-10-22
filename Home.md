@@ -110,7 +110,12 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0012 — UI v3: Temporal-Chassis Console with Schema-Driven Projections](./ADR-0012-UI-v3-Temporal-Chassis-Console)
 - [ADR-0013 — Event-Driven Condition Convergence](./ADR-0013-Event-Driven-Condition-Convergence)
 - [ADR-0014 — Verdicts Are Advisory](./ADR-0014-Verdicts-Are-Advisory)
+- [ADR-0013 — Event-Driven Condition Convergence](./ADR-0013-Event-Driven-Condition-Convergence)
+- [ADR-0014 — Verdicts Are Advisory](./ADR-0014-Verdicts-Are-Advisory)
 - [ADR-0015 — pi Runtime Version Pinning](./ADR-0015-pi-runtime-version-pinning)
+- [ADR-0016 — The Review Context Compounds](./ADR-0016-Compounding-Review-Context)
+- [ADR-0017 — The Pillar Walk Is Asynchronous](./ADR-0017-Asynchronous-Pillar-Scan)
+- [ADR-0018 — The Pillar Checklist Is Owned by the Skill and Seeded by Machinery](./ADR-0018-The-Pillar-Checklist-Is-Seeded)
 
 ## Legacy & reference docs
 

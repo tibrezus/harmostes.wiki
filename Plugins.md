@@ -215,7 +215,7 @@ Shipped in the worker image (`plugins/`):
 | Plugin | Role | Used by | Description |
 |---|---|---|---|
 | `rig-emit` | prepare | documentation-sync workflows | Universal multi-language RIG (Repo Intelligence Graph) generator. Clones the source repo, generates a structured code graph. |
-| `workspace` | prepare | pr-review workflows | Provisions the review workspace: PR context (metadata, diff, files, CI), clone at the reviewed head SHA, wiki + RIG when configured (ADR-0006/0009). |
+| `workspace` | prepare | pr-review workflows | Provisions the review workspace: PR context (metadata, diff, files, CI), clone at the reviewed head SHA, wiki + RIG when configured (ADR-0006/0009), research carry (`_shared/research` → `/workspace/research`), repo wiki clone + `repo_wiki_state` fact (`config.repoWiki`, ADR-0016), pillar manifest from the served playbook (`/workspace/pillar-todos.json`, ADR-0018). |
 | `pr-review` | gate | pr-review workflows | Enforces the review.json output contract: decision, reviewed_sha == PR head, body ends with the verdict trailer. |
 | `post-review` | deploy | pr-review workflows | Posts the verdict comment, removes the trigger label; moved-head guard refuses to post a stale verdict (ADR-0006). |
 | `fork-sync` | prepare | fork-maintenance workflows | The sync engine entry point: merge/subtree/mapping modes over the fork definition. |
