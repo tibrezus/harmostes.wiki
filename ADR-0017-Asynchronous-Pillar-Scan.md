@@ -3,14 +3,13 @@
 Status: Accepted · Date: 2026-10-22 · Relates: ADR-0014 (verdicts are advisory), ADR-0016 (compounding context), #727 (pillar-scan posting)
 
 > **Amendment (2026-10-22, #749):** the posting *channel* described here is
-> superseded by the #749 uniform contract — proof-time artifacts are
-> **issue-level comments on every host** (comment-class by capability on
-> Forgejo, by code on GitHub), with anchored threads, the verdict event,
-> and consumption at the deterministic seal (gate sweep). The cadence this
-> ADR names — prove, post, switch — is unchanged; its assumption that the
-> agent posts *threads* mid-round was wrong on Forgejo (capability) and
-> unsafe as a default on GitHub (approve-capable token in the agent
-> process). See #742 for the observed 403 evidence.
+> superseded by #749's consolidated contract — native anchored threads at
+> proof time on every host (tokens adapted to the architecture), with the
+> verdict event and consumption at the deterministic seal (gate sweep).
+> The cadence this ADR names — prove, post, switch — is unchanged; its
+> assumption that Forgejo rounds could not post threads mid-round held
+> only for the then-current token scopes. Channel details are owned by
+> #749 / ADR-0019, not here. See #742 for the observed 403 evidence.
 
 ## Context
 
