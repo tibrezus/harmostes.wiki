@@ -28,6 +28,7 @@
 - [Plugins](./Plugins)
 - [Gate Catalog](./Gate-Catalog)
 - [Fork Registry](./Fork-Registry)
+- [Runtime Environment](./Runtime-Environment-Reference)
 
 **Explanation**
 - [How Harmostes Works](./How-Harmostes-Works)

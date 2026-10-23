@@ -89,6 +89,11 @@ Each workflow that accepts webhook triggers has a per-workflow HMAC secret:
 The controller verifies webhook signatures using these secrets before
 triggering a run. Secrets are synced from BSM via ExternalSecret CRs.
 
+For how credential *values* reach the runtime processes (the dispatcher
+allowlists, review-scoped forwarding, and the frozen-at-pod-start rule
+pi extensions build on), see
+[Runtime-Environment-Reference](Runtime-Environment-Reference.md).
+
 ---
 
 ## How to add a new credential
