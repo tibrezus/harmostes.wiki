@@ -141,15 +141,34 @@ proof.
 ## The pillar walk posts as it proves (ADR-0017, ADR-0018)
 
 The agent walks the playbook's pillars breadth-first and posts each
-finding the moment its proof bar is met (mid-round, scoped credential),
-then switches pillars — the author's fix work overlaps the round (#2837:
-finding posted 18:39, fix reply 19:15, five rounds resolved same day).
-The round-end verdict summarizes the landed threads; landed-thread
-resolution makes publishing idempotent, and an unresolvable thread ref is
-treated as never-landed (no phantom credit). The checklist the walk
-follows is never re-typed: the playbook owns the pillar set, the
-workspace seeds it into the session's todo list (persists across rounds
-with the lineage), and per-pillar progress is queryable in the lineage.
+finding the moment its proof bar is met, then switches pillars — the
+author's fix work overlaps the round (#2837: finding posted 18:39, fix
+reply 19:15, five rounds resolved same day). The round-end verdict
+summarizes the landed threads; landed-thread resolution makes publishing
+idempotent, and an unresolvable thread ref is treated as never-landed
+(no phantom credit). The checklist the walk follows is never re-typed:
+the playbook owns the pillar set, the workspace seeds it into the
+session's todo list (persists across rounds with the lineage), and
+per-pillar progress is queryable in the lineage.
+
+## The posting path is the review-post tools (ADR-0019, #749 Phase 2)
+
+Since image 1.2.0-352 the reviewer posts with `extensions/review-post` —
+five tools, one contract on every host: `review_finding_post` (native
+anchored thread at proof time), `review_findings_list`,
+`review_thread_reply`/`review_thread_resolve`, `review_verdict_post`
+(the trailer COMMENT — the review EVENT stays gate-sweep-only, #680 by
+code + identity). Live evidence (rhesadox #2834, six threads spread
+across 20 minutes of round time, zero 403s, refs host-issued).
+
+`review.json` is the extension-written export: while armed, the tools
+maintain `findings[]`, `decision`, `reviewed_sha` (foreign keys
+preserved, atomic write); the agent hand-writes only `todos[]` and
+`coverage`. Unarmed rounds hand-write the whole ledger — the supported
+inert mode. The pipeline publisher remains as session-death resilience
+only (it publishes remainders — ledger entries whose threads never
+landed); its trailer-only double verdict comment is transitional and
+dies with post-review.sh in the convergence phase.
 
 ## Related
 

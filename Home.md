@@ -116,6 +116,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0016 — The Review Context Compounds](./ADR-0016-Compounding-Review-Context)
 - [ADR-0017 — The Pillar Walk Is Asynchronous](./ADR-0017-Asynchronous-Pillar-Scan)
 - [ADR-0018 — The Pillar Checklist Is Owned by the Skill and Seeded by Machinery](./ADR-0018-The-Pillar-Checklist-Is-Seeded)
+- [ADR-0019 — The Reviewer's Machinery Is the Reviewer's Tools](./ADR-0019-The-Reviewers-Machinery-Is-The-Reviewers-Tools)
 
 ## Legacy & reference docs
 

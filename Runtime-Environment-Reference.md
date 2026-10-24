@@ -28,8 +28,9 @@ Extension code (e.g. review-post, pillar-todo)
 
 | Env var | Source secret | Scope | Purpose |
 |---|---|---|---|
+| `HARMOSTES_FORGEJO_TOKEN` | `harmostes-forgejo-token` (BSM) | all sessions (spawnSafeEnv-justified, #749) | fleet-wide Forgejo credential, owner-designated (#749). Deliberately broad — safe because review-post's extension has no verdict-event path on any host (#680 by code+identity, ADR-0019); the reviewer's posting credential |
 | `HARMOSTES_REVIEW_POST_TOKEN` | `harmostes-review-post-token` (BSM) | review attempts only | comment-scoped posting credential, github.com half (#680) |
-| `HARMOSTES_REVIEW_POST_TOKEN_FJ` | `harmostes-review-post-token-forgejo` (BSM) | review attempts only | comment-scoped posting credential, Forgejo half (#687); issue-comments only — the reviews API 403s by forge design (#742) |
+| `HARMOSTES_REVIEW_POST_TOKEN_FJ` | `harmostes-review-post-token-forgejo` (BSM) | review attempts only | comment-scoped posting credential, Forgejo half (#687); superseded by `HARMOSTES_FORGEJO_TOKEN` for Forgejo posting (#749); issue-comments only — the reviews API 403s by forge design (#742) |
 | `LITELLM_URL` / `LITELLM_API_KEY` / `LITELLM_FALLBACKS` | `harmostes-litellm-token` + values | all sessions | model endpoint + key + fallback chains (#358/#359) |
 | `PI_TOOL_BUDGET` / `_ALLOW` / `_NUDGE` | values (not secrets) | all sessions | turn-budget extension knobs (#484/#487); absent = inert |
 | `HARMOSTES_SKILLS_REPO` / `_REV` | values | all sessions | served-skills git pin |
