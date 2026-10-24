@@ -44,9 +44,23 @@ host-issued refs in #2834, spread across 20 minutes, zero 403s.
    hand-write the whole ledger — the supported inert mode.
 5. **One contract, every host**: no channel maps, no per-deployment
    capability flags, no per-host profiles in the skill. Tokens are
-   adapted to the architecture, not the reverse: the fleet-wide Forgejo
-   credential is deliberately broad, which is safe because the code is
-   narrow (decision 2).
+   adapted to the architecture, not the reverse. **Amended (owner
+   ruling, 2026-10-24): ONE credential serves every workflow —
+   `HARMOSTES_FORGEJO_TOKEN` (tibrez). The harmostes-bot entry is
+   retired; native review EVENTS on author-owned PRs 422 by forge rule
+   (#480) and the trailer COMMENT — which authors may post and the gate
+   consumes — is the binding verdict. The verdict-event rework is Phase
+   3 scope.**
+6. **Hard requirements are immutable and machinery-enforced** (owner
+   ruling, 2026-10-24, after rhesadox#2843 landed as a single 11KB
+   comment): `requirements/workflows.yaml` states the hard requirement
+   per workflow — changed only by explicit owner statement. Every
+   requirement carries enforcement pointers that CI verifies
+   mechanically (`requirements/conformance.py`); a deleted test or a
+   reworded-away marker REDS. PR-REVIEW-1: every finding is a native
+   anchored thread on its snippet, posted the moment it is confirmed —
+   aggregation into one long comment violates the requirement even if
+   the content is identical.
 6. **Phasing** (each shippable): 1 extension tools → 2 playbook/task-text
    flip + export → 3 sweep gains verdict-event-from-ledger → 4 delete
    post-review.sh. Live gate per phase: one rhesadox round, lineage as
