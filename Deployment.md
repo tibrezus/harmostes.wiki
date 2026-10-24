@@ -287,18 +287,22 @@ The chart and images are published together at the **same version** on every
 release:
 
 ```
-git tag v0.23.0-34
-  → GitHub Actions builds:
-    - ghcr.io/tibrezus/harmostes-controller:0.23.0-34
-    - ghcr.io/tibrezus/harmostes-worker:0.23.0-34
-    - ghcr.io/tibrezus/harmostes-ui:0.23.0-34
-    - oci://ghcr.io/tibrezus/harmostes:harmostes (chart version 0.23.0-34)
+feat/fix/deps merged to main (conventional subject, squash-merge)
+  → release-please opens/updates "chore(main): release X.Y.Z"
+  → release PR auto-merges when green → tag vX.Y.Z
+  → GitHub Actions builds (release.yml, tag-triggered):
+    - ghcr.io/tibrezus/harmostes-controller:X.Y.Z
+    - ghcr.io/tibrezus/harmostes-worker:X.Y.Z
+    - ghcr.io/tibrezus/harmostes-ui:X.Y.Z
+    - oci://ghcr.io/tibrezus/harmostes:harmostes (chart version X.Y.Z)
   → Flux auto-upgrades on the next reconcile (version: ">=0.0.0-0")
 ```
 
 The chart and its images can never drift — they advance as one unit. The
-GoReleaser-driven release pipeline is tag-triggered and publishes all four
-artifacts atomically.
+release pipeline is Conventional-Commits-driven via release-please
+(ADR-0020): `feat:` bumps minor, `fix:`/`deps` bump patch, breaking
+changes bump major, and `chore`/`ci`/`docs` ride along without releasing
+(skills bumps are `fix(skills):` — ship-worthy content is never a chore).
 
 ---
 
