@@ -1497,7 +1497,7 @@ restart.'
       description 'RIG comp-23: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/review/review.go
-      // Exports: type Decision, type Envelope, type Evaluation, type ReleaseCode, type HoldCause, func HoldCauseOf, type API, type PullRequest, func HasLabel, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func PostComment, func Error, func GetPullRequest, type IssueComment, func ListComments, func ListCommentsAll
+      // Exports: type Decision, type Envelope, type Evaluation, type ReleaseCode, type HoldCause, func HoldCauseOf, type API, type ReviewThread, type PullRequest, func HasLabel, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func PostComment, func DeleteLabel, func PostCommitStatus, func ListReviewThreads
       review = component 'review.go' {
         description 'Package review implements the Review-Ready Gate (ADR-0006): the
 deterministic decision that a Pull Request may enter adversarial review.
