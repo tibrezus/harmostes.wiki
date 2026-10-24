@@ -165,10 +165,19 @@ across 20 minutes of round time, zero 403s, refs host-issued).
 maintain `findings[]`, `decision`, `reviewed_sha` (foreign keys
 preserved, atomic write); the agent hand-writes only `todos[]` and
 `coverage`. Unarmed rounds hand-write the whole ledger — the supported
-inert mode. The pipeline publisher remains as session-death resilience
-only (it publishes remainders — ledger entries whose threads never
-landed); its trailer-only double verdict comment is transitional and
-dies with post-review.sh in the convergence phase.
+inert mode.
+
+**Phase 3 (image 1.2.0-355+): post-review.sh is deleted.** The
+convergence moved worker-side: on a standing verdict the sweep removes
+the review label and sets the `pr-review/verdict` commit status from
+the decision + the open-root count (success ⇔ APPROVE with every
+thread resolved or carried; a failed thread listing posts nothing —
+missing blocks like failing where required). The carry
+(`review_carry_file`), coverage merge (`review_coverage_publish`) and
+research publish (`review_research_publish`) are extension tools —
+minting stays exception-gated with the #717 exact-title milestone
+opt-in. There is no publisher: nothing re-posts what the agent
+posted.
 
 ## Related
 

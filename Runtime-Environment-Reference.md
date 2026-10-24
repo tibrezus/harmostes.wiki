@@ -30,7 +30,7 @@ Extension code (e.g. review-post, pillar-todo)
 |---|---|---|---|
 | `HARMOSTES_FORGEJO_TOKEN` | `harmostes-forgejo-token` (BSM) | all sessions (spawnSafeEnv-justified, #749) | **THE one credential (owner ruling 2026-10-24)** — fleet-wide Forgejo token, tibrez identity, deliberately broad; safe because review-post's extension has no verdict-event path on any host (#680 by code, ADR-0019). The reviewer's posting credential and the pipeline's write path |
 | `HARMOSTES_REVIEW_POST_TOKEN` | `harmostes-review-post-token` (BSM) | review attempts only | github.com posting half (the tools resolve it for github.com hosts) |
-| ~~`HARMOSTES_FORGEJO_BOT_TOKEN`~~ | — | — | **RETIRED (owner ruling 2026-10-24)**: BSM item removed; the worker's bot env is optional and stays absent; native review events on author-owned PRs 422 (forge self-review rule, #480) — the trailer COMMENT is the binding verdict the gate consumes |
+| ~~`HARMOSTES_FORGEJO_BOT_TOKEN`~~ / ~~`HARMOSTES_REVIEW_POST_TOKEN_FJ`~~ | — | — | **RETIRED (owner ruling 2026-10-24)**: BSM item removed; the worker's bot env is optional and stays absent; native review events on author-owned PRs 422 (forge self-review rule, #480) — the trailer COMMENT is the binding verdict the gate consumes |
 | `LITELLM_URL` / `LITELLM_API_KEY` / `LITELLM_FALLBACKS` | `harmostes-litellm-token` + values | all sessions | model endpoint + key + fallback chains (#358/#359) |
 | `PI_TOOL_BUDGET` / `_ALLOW` / `_NUDGE` | values (not secrets) | all sessions | turn-budget extension knobs (#484/#487); absent = inert |
 | `HARMOSTES_SKILLS_REPO` / `_REV` | values | all sessions | served-skills git pin |
