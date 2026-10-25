@@ -65,3 +65,21 @@ rounds hand-write the whole ledger — the supported inert mode.
 A carried finding is closed out by a reply on its thread and a resolve.
 Unresolved threads — this round's or any prior round's — count against
 the verdict.
+
+## PR-REVIEW-7 — The review starts only when CI is green
+
+A review round is armed only at a head whose CI is green. Deterministic
+checks are the DEVELOPER's job before the review ever runs — a round
+that starts on red or running CI is a violation even if its findings
+are good.
+
+*Ruling (2026-10-24, after rhesadox#2845's round dispatched on red
+CI):* "a hard prerequisite is that the review only starts when the CI
+is green, before that is the job of the developer to ensure the
+deterministic checks are ok."
+
+Mechanics: the merge rules' required contexts are the primary
+definition of green; a repo whose merge rules declare none derives its
+required set from every status context OBSERVED at the head (the
+gate's own `pr-review/*` statuses excluded) — red holds, running
+holds, skipped is deliberate and green.
