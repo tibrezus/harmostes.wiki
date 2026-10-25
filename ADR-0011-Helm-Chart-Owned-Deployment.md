@@ -2,7 +2,9 @@
 
 ## Status
 
-Accepted (2026-09-07)
+Accepted (2026-09-07). **Amended 2026-10-25**: the empty-default rule of Decision
+§5 (credentials) is generalized to **every configuration value** — see the
+Amendment section below.
 
 ## Context
 
@@ -100,6 +102,45 @@ automation, and the workflow instances.
   [Templates and Instances](./Templates-and-Instances) were updated to teach
   the new path; procedures describing a `k8s-config workflow-templates.yaml`
   are drift.
+
+## Amendment 2026-10-25 — configuration is deployment-owned
+
+Trigger: a model flip was attempted as a kernel PR (#777, withdrawn) because the
+production model id sat in `chart/values.yaml` as a "default" and seven kernel
+assertion surfaces (UI fixture markers, e2e specs, the fallbacks composition
+pin, the golden) hard-coded it — a pure configuration flip appeared to require a
+source change, full CI, and a release.
+
+Decision §5's pattern is therefore **generalized from credentials to every
+decision value**:
+
+1. `chart/values.yaml` carries schema, one-line per-parameter documentation, and
+   **empty defaults** — no production decision, no decision-history prose.
+2. Decision fields (models, time windows, thinking, timeouts, budgets, caps) are
+   wrapped in Helm `required` whose message carries the documentation; the
+   deployment physically cannot render harmostes without deciding. Plumbing
+   (storage classes, sizes) keeps documented zero-values. *Documented deviation*
+   from Helm's "sane defaults" chart convention — the kernel default would be a
+   phantom fleet decision.
+3. The strip line is **per-field**: what the logic IS stays in the kernel (skill,
+   taskTemplate, tools, gate/deploy plugins); how much / how long / which model
+   is configuration and belongs to the HelmRelease values.
+4. The skills pin, fallback chains, and fleet sampling policy remain **logic**
+   (atomic chart=image release; ops escape hatch: `LITELLM_FALLBACKS`).
+5. Preview environments carry their own inline values (obviously-test ids) in
+   the k8s-config ResourceSet — they validate kernel code, never fleet config.
+6. Four-layer mechanism so the operation stays boring: **L1** kernel CI boundary
+   guard (config literals back into decision fields cannot merge);
+   **L2** `AGENTS.md` at both repo roots (routing only); **L3** the wiki pages
+   [Configuration Contract](./Configuration-Contract) and
+   [Change a Configuration Value](./How-to-Change-a-Configuration-Value), one
+   hop from Home; **L4** k8s-config CI render-conformance (`helm template` over
+   the repo's values, assert the resolved decision values — a typo'd merge path
+   fails visibly instead of silently doing nothing).
+
+Companion: [Configuration Contract](./Configuration-Contract) ·
+[Change a Configuration Value](./How-to-Change-a-Configuration-Value) ·
+harmostes#778 · k8s-config#57.
 
 ## See also
 

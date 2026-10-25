@@ -47,6 +47,7 @@ Task-oriented recipes for specific goals.
 | [**Resolve a Sync Conflict**](./How-to-Resolve-a-Sync-Conflict) | Handle the needs-conflict-resolution PR |
 | [**Run PR Review**](./How-to-Run-PR-Review) | Label a PR for the agent reviewer; read the verdict envelope |
 | [**Update Documentation**](./How-to-Update-Documentation) | Edit this wiki; Diátaxis rules; per-workflow doc sets |
+| [**Change a Configuration Value**](./How-to-Change-a-Configuration-Value) | Models, windows, timeouts, budgets — k8s-config MR, Flux rolls it; never the kernel |
 
 ## Reference — look it up
 
@@ -64,6 +65,7 @@ Technical description of the machinery. No instruction — just facts.
 | [**Execution Model**](./Graph-Native-Workflows) | How a workflow runs end-to-end: trigger → controller → pub/sub → worker → pipeline |
 | [**Fork Registry**](./Fork-Registry) | Every fork's mapping table, transport, validation, images |
 | [**Workflow Catalog**](./Workflow-Catalog) | Every workflow that exists, where it lives, how it fires |
+| [**Configuration Contract**](./Configuration-Contract) | What is config (k8s-config) vs logic (kernel); mandatory parameters; decision log |
 
 ## Explanation — understand why
 
@@ -118,6 +120,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0018 — The Pillar Checklist Is Owned by the Skill and Seeded by Machinery](./ADR-0018-The-Pillar-Checklist-Is-Seeded)
 - [ADR-0019 — The Reviewer's Machinery Is the Reviewer's Tools](./ADR-0019-The-Reviewers-Machinery-Is-The-Reviewers-Tools)
 - [ADR-0021 — The Compound Is Served, Not Searched For](./ADR-0021-The-Compound-Is-Served-Not-Searched-For)
+- [ADR-0011 — Helm-Chart-Owned Deployment *(Amended 2026-10-25: configuration is deployment-owned)*](./ADR-0011-Helm-Chart-Owned-Deployment)
 
 ## Legacy & reference docs
 

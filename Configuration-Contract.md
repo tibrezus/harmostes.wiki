@@ -1,0 +1,62 @@
+# Configuration Contract
+
+**What is configuration, where it lives, and who decides.** The doctrine is
+[ADR-0011 (Amendment 2026-10-25)](./ADR-0011-Helm-Chart-Owned-Deployment);
+this page is the reference. To *change* a value, follow
+[Change a Configuration Value](./How-to-Change-a-Configuration-Value).
+
+## The layering rule
+
+> **harmostes (GitHub) ships logic and documentation only. Every configuration
+> decision lives in k8s-config (GitLab).**
+
+- **Configuration** = any value ops may change without a kernel release: model
+  ids, time windows, thinking depth, timeouts, budgets, caps, feature flags,
+  storage knobs. Set per environment in the HelmRelease values; Flux re-renders
+  in minutes.
+- **Logic** = behavior and contracts: workflow shapes, plugins, gates, skills,
+  extensions, task prompts, resilience policies (fallback chains, sampling),
+  the skills pin. Versioned, tested, released atomically as chart=images.
+
+The merge chain: **HelmRelease values → chart render → WorkflowTemplate →
+Workflow instance (field-wise merge — empty instance fields inherit the
+template)**. The chart's own defaults are **empty**: decision fields are
+`required` and the render fails without a deployment decision (the error text
+is the parameter's documentation). This deliberately inverts Helm's
+"sane defaults" convention — recorded in ADR-0011.
+
+## Mandatory parameters (seeded; CI extracts the authoritative set)
+
+| Path (under `workflowTemplates.pr-review.agent`) | Meaning | Type | Consequence of unset |
+|---|---|---|---|
+| `model` | The primary execution model, `litellm/`-prefixed | string | render fails |
+| `models` | Time-windowed model overrides (night window); `[]` = day model always | list | render fails if key absent |
+| `thinking` | Reasoning-depth declaration + sampling-intent signal | string | render fails |
+| `timeout` | Attempt wall clock (seconds) | int | render fails |
+| `toolBudget` | Per-attempt tool-call cap; `0` = uncapped (managed conceptually) | int | render fails |
+| `maxFixes` | Fix-round bound for the gate loop | int | render fails |
+
+The same pattern applies to every workflow's agent block and to any future
+decision field. The authoritative list is what `required()` appears in the
+rendered templates; the kernel CI boundary guard fails a PR that reintroduces
+config literals into these fields.
+
+## Not configuration (kernel-owned logic)
+
+- **Skills pin** (`values.skills.rev`) — supply-chain-verified code riding the
+  atomic chart=image release.
+- **Fallback chains** (`fallbacks.ts`) and **fleet sampling policy** —
+  resilience contracts; ops escape hatch: `LITELLM_FALLBACKS` whole-map env.
+- **Plugins, gates, task prompts, tools lists** — what the logic *is*.
+
+## Decision log
+
+- **2026-09-16/17** — deepseek-v4.1-flash (night window) failed to finalize;
+  #536 pinned flash.
+- **2026-09-20** — qwen3.8-max night-window experiment (#542/#543, Token Plan
+  Night Plan clock) failed its first live round (empty 0-token completion, no
+  proxy chain can catch an empty 200); window reverted to the day model.
+- **2026-10-25** — **primary switched to `litellm/mtplx/anthropic/qwen38-27b-optimized-speed-fp16`** (day + night, owner directive #776). Net:
+  `ali/anthropic/qwen3.8-flash` — green fleet history; a #373-class stall
+  becomes a mid-run failover, not a dead stream. The discount clock
+  (Asia/Shanghai 22:00–08:00) stays.
