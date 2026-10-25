@@ -56,7 +56,4 @@ config literals into these fields.
 - **2026-09-20** — qwen3.8-max night-window experiment (#542/#543, Token Plan
   Night Plan clock) failed its first live round (empty 0-token completion, no
   proxy chain can catch an empty 200); window reverted to the day model.
-- **2026-10-25** — **primary switched to `litellm/mtplx/anthropic/qwen38-27b-optimized-speed-fp16`** (day + night, owner directive #776). Net:
-  `ali/anthropic/qwen3.8-flash` — green fleet history; a #373-class stall
-  becomes a mid-run failover, not a dead stream. The discount clock
-  (Asia/Shanghai 22:00–08:00) stays.
+- **2026-10-25** — **primary switched to `litellm/mtplx/anthropic/qwen38-27b-optimized-speed-fp16`** (day + night, owner directive #776; landed via k8s-config !315). The anthropic-routed id initially ran with **no wired fallback** — chains are keyed by EXACT primary id, and the #363-era key lacks the `anthropic/` segment; the 2026-10-25 outage (every review round died at turn 1 on an upstream hiccup) was this gap, live. #781 wired the routed key. **Net = `zai/anthropic/glm-5.3-flash`** (verified live 2026-10-25: healthy at 23k-token contexts, 2.9s) — NOT flash: `ali/anthropic/qwen3.8-flash` is quota-dead until 2026-10-31 (429 Throttling.AllocationQuota, verified) and must not be a production net until that reset. The discount clock (Asia/Shanghai 22:00–08:00) stays.
