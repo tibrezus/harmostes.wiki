@@ -142,6 +142,130 @@ Companion: [Configuration Contract](./Configuration-Contract) ·
 [Change a Configuration Value](./How-to-Change-a-Configuration-Value) ·
 harmostes#778 · k8s-config#57.
 
+**Relationship to the 2026-10-25 amendment** (configuration is
+deployment-owned): that amendment governs the *current* topology and its
+principle survives this one intact — the kernel ships schema and empty
+defaults, the deployment decides, the four-layer guard stands. What changes
+is the decision *surface*: decision values migrate from HelmRelease values
+to the per-env `AgentProfile` overlays in `harmostes-config` (dev decides
+for dev, prod for prod — deployment-ownership preserved, mechanism
+re-homed). The 10-25 strip line re-expresses in the target topology as:
+*shape* lives in template repositories, *decision values* live in the
+configuration tier. The L1 kernel boundary guard retargets with the fields
+it guards; previews continue to validate kernel code with inline values
+(10-25 §5) while config PRs gain their own live-preview posture. Until a
+surface migrates, the 10-25 contract remains operative for it.
+
+---
+
+## Amendment (2026-10-26) — the three-tier split
+
+Owner ruling after a full design review (the grilling session of 2026-10-21;
+donor evidence: kestra's blueprints repo, windmill's sync model, temporal's
+read/operate console). The kernel carries **Go orchestration logic and the
+harness integration seam — nothing else**. Content moves to where it is
+*owned*, by a simple test: **if the answer changes when you move the cluster
+to a different domain, it belongs to the infrastructure repo (k8s-config);
+if it changes when you change how the agent thinks or what it runs, it
+belongs to the configuration tier.**
+
+### The three tiers
+
+1. **Kernel (`harmostes`, Go, minimal).** Controller/worker/gate/graph,
+   Attempt ledger, UI, CRDs, the reduced chart (deployment-only: binaries,
+   Dapr attach, RBAC, CRDs, toolchain baseline), and `internal/piargs` —
+   the *seam* that configures a harness, not any harness content. Zero
+   TypeScript. The vendored `extensions/` tree (sol-pi checkout included)
+   and all extensions leave; the worker image keeps only the deterministic
+   plugin trio (`noop`, `git-push`, `rig-emit`) plus the documented
+   **toolchain baseline** (git, jq, yq, `fj`, python3) that template plugins
+   may depend on.
+2. **Configuration (`harmostes-config`, new, GitHub).** The agentic
+   configuration, Flux-git delivered, base + `overlays/{dev,prod}`:
+   `AgentProfile` CRs (per env), workflow **instances**, fork *definitions*
+   (per-project data), the canonical `plugins/lib`, fleet-level agentic
+   policy. ConnectionProfiles and ExternalSecrets stay in k8s-config —
+   they are environment plumbing, not agent intent.
+3. **Template repositories, one per archetype**
+   (`harmostes-template-{fork-maintenance,pr-review,wiki-lint,noop}`).
+   Fully self-contained: the WorkflowTemplate CR, its task text, its
+   template-private plugin payload, its tests (existing Go test harnesses
+   move as test-only `go.mod` — harness is not product), and its
+   template-authored TypeScript extensions (npm-published from the same
+   repo). The kernel chart ends carrying **zero** templates.
+
+### Supersessions
+
+- **Decision 1** (plugins as built-ins): holds for the deterministic trio
+  only. Domain plugins (`workspace`, `pr-review`, `post-review`,
+  `fork-sync`) move into their template repos; the ConfigMap mount — the
+  legacy escape hatch — becomes the primary delivery for template-owned
+  plugins via a namespace-wide aggregated `/plugins` mount.
+- **Decisions 2–3** (templates and task prompts as chart values):
+  superseded — they live in template repos.
+- **Decision 4** (fork engine in chart): superseded — the engine, checks,
+  hooks, and skill move to `harmostes-template-fork-maintenance`; the defs
+  move to `harmostes-config`. The 2026-10-21 skill-sync ruling (chart as
+  canonical for the agents-repo copy) is superseded with it: canonical
+  becomes the template repo.
+- **Decision 5** (credentials as deployment values): unchanged — and now
+  reads as an instance of the tier test above.
+
+### The contracts
+
+- **Delivery.** Structure (CRs, instances, shell plugins, task text) moves
+  by Flux-git manifests — one GitRepository per config/template repo,
+  promotion = git ref pins; TS moves by **npm packages** (the sol-pi
+  ecosystem's own model), exact versions + integrity hashes, no ranges.
+  CRDs stay kernel-owned, installed by the deployment tier (unchanged
+  best practice).
+- **AgentProfile CRD** (namespaced, one per env): `harness.runtime` (pi@
+  version + integrity — sol-pi is an *extension*, not the runtime),
+  universal `extensions[]`, `models` (time windows moved here — template
+  pins must serve dev and prod alike, and #502 fixed windows as
+  per-deployment), `skills: {repo, rev}` (content stays in `tibrezus/agents`;
+  the pin moves here), `compatibility: kernel >=X`.
+- **Materialization.** Per-attempt, **universal ⊕ template-delta**: the
+  worker composes the extension set at run start, stamps it into the
+  attempt Job, whose init container materializes it into the attempt's
+  volume; piargs consumes paths. Installs **fail loud** with a named cause
+  (the #504 rule); a template whose `compatibility` excludes the running
+  kernel is refused loudly at reconcile.
+- **Write path.** The #420 MR-bridge retargets at the template's own repo
+  (`spec.source: {forge, repo, path}` on the Template CR — templates are
+  self-describing); landings reach the history recorder via the existing
+  webhook fabric (Flux GitRepository events → `/webhook`, HMAC), capturing
+  bridge-mediated and human edits alike. The splice's losslessness re-pins
+  against the template CR file.
+- **Conformance.** The kernel publishes releases only. Each consumer repo
+  pins a kernel release and validates against the real apiserver
+  (envtest/kind dry-run); config CI gates kustomize-build, multi-doc YAML
+  parses, pin resolvability, instance↔template coherence. The apiserver is
+  the conformance suite.
+- **Previews.** The ephemeral-before-merge doctrine extends to every repo
+  class: one RSIP per repo, namespace-collation-safe env names
+  (`harmostes-tpl-<name>-pr<id>`, `harmostes-cfg-pr<id>`); template PRs
+  preview via the fixture world with their own template loaded; config PRs
+  preview as a live namespace (real runs against the PR's AgentProfile).
+- **Skills.** Content stays in `tibrezus/agents` (an agent-generic asset);
+  the sync contract survives with the pin relocated into AgentProfile.
+
+### Migration
+
+Phased, **inert-by-default all the way down** — every kernel enabler lands
+dormant, content moves only after its consuming machinery is live, the
+kernel honors both config modes (values-carried and CR-carried) until the
+last content leaves, and **every phase is verified on the harmostes-dev
+environment before its prod overlay flips**. Order: kernel enablers →
+`harmostes-config` bootstrap → template repos (fork-maintenance first —
+most self-contained; pr-review second — hottest traffic; wiki-lint, noop
+last) → k8s-config shrink → decommission (vendored sol-pi, `extensions/`,
+chart content, old bridge target) → doc-layer reconciliation in the same
+PRs (CONTEXT.md vocabulary, How-Harmostes-Works, skills). The work is
+tracked as the `three-tier-migration` issue series on tibrezus/harmostes.
+
+---
+
 ## See also
 
 - [Deployment](./Deployment) — chart structure and values
