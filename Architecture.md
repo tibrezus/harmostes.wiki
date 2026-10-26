@@ -99,6 +99,7 @@ graph TB
   Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalClaim
   Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
   Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
+  Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
   Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalCrdwalk
   Harmostes.GithubComTibrezusHarmostesInternalDapr -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
   Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
@@ -141,6 +142,7 @@ graph TB
   end
   subgraph comp_github_com_tibrezus_harmostes_api_v1alpha1["`github.com/tibrezus/harmostes/api/v1alpha1 (package_library)`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_actions_go["`actions.go`"]
+    comp_github_com_tibrezus_harmostes_api_v1alpha1_agentprofile_types_go["`agentprofile_types.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_attempt_types_go["`attempt_types.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_binding_types_go["`binding_types.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_connectionprofile_types_go["`connectionprofile_types.go`"]
@@ -287,6 +289,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_webhook_webhook_go["`webhook.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_worker["`github.com/tibrezus/harmostes/internal/worker (package_library)`"]
+    comp_github_com_tibrezus_harmostes_internal_worker_agentprofile_go["`agentprofile.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_consumer_go["`consumer.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_dispatch_go["`dispatch.go`"]
     comp_github_com_tibrezus_harmostes_internal_worker_pi_usage_go["`pi_usage.go`"]
@@ -304,6 +307,7 @@ graph TB
   comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
   comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
   comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
+  comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
   comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_attempt
   comp_github_com_tibrezus_harmostes_internal_dapr -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
   comp_github_com_tibrezus_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
@@ -407,6 +411,7 @@ graph TB
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesApiV1alpha1["`github.com/tibrezus/harmostes/api/v1alpha1`"]
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.Actions@{ shape: rectangle, label: "actions.go" }
+    HarmostesGithubComTibrezusHarmostesApiV1alpha1.AgentprofileTypes@{ shape: rectangle, label: "agentprofile_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.AttemptTypes@{ shape: rectangle, label: "attempt_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.BindingTypes@{ shape: rectangle, label: "binding_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.ConnectionprofileTypes@{ shape: rectangle, label: "connectionprofile_types.go" }
@@ -695,6 +700,7 @@ graph TB
 ```mermaid
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalWorker["`github.com/tibrezus/harmostes/internal/worker`"]
+    HarmostesGithubComTibrezusHarmostesInternalWorker.Agentprofile@{ shape: rectangle, label: "agentprofile.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Consumer@{ shape: rectangle, label: "consumer.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.Dispatch@{ shape: rectangle, label: "dispatch.go" }
     HarmostesGithubComTibrezusHarmostesInternalWorker.PiUsage@{ shape: rectangle, label: "pi_usage.go" }
@@ -724,7 +730,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 30 components, 89 edges, 5 entrypoints, 25 test definitions.
+// 30 components, 90 edges, 5 entrypoints, 25 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -736,7 +742,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 30 build-target components (5 executables, 25 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 49 external packages. 25 test definitions covering 25/30 components.'
+    description 'harmostes. 30 build-target components (5 executables, 25 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 51 external packages. 25 test definitions covering 25/30 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes (package_library, go)
     githubComTibrezusHarmostes = container 'github.com/tibrezus/harmostes' {
@@ -757,12 +763,18 @@ build compiled.'
 
     // RIG comp-2: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
-      description 'RIG comp-2: package_library. (go). 12 source files. 1 test.'
+      description 'RIG comp-2: package_library. (go). 13 source files. 1 test.'
 
       // api/v1alpha1/actions.go
       // Exports: PullRequestWakeActions, CIWakeAction, func RequestShaped
       actions = component 'actions.go' {
         description 'No doc comment. Exports: PullRequestWakeActions, CIWakeAction, func RequestShaped'
+      }
+
+      // api/v1alpha1/agentprofile_types.go
+      // Exports: type AgentProfile, type AgentProfileList, type AgentProfileSpec, type HarnessRef, type ExtensionPin, type SkillsPin, func ResolveModel, func CompatibilityCause, AgentProfileEnvVar, func AgentProfileRefFromEnv, func SortedProfileNames, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject
+      agentprofileTypes = component 'agentprofile_types.go' {
+        description 'No doc comment. Exports: type AgentProfile, type AgentProfileList, type AgentProfileSpec, type HarnessRef, type ExtensionPin, type SkillsPin, func ResolveModel, func CompatibilityCause, AgentProfileEnvVar, func AgentProfileRefFromEnv, func SortedProfileNames, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject'
       }
 
       // api/v1alpha1/attempt_types.go
@@ -1171,7 +1183,7 @@ recorded. The kernel never trusts tea leaves.'
 
     // RIG comp-12: github.com/tibrezus/harmostes/internal/controller (package_library, go)
     githubComTibrezusHarmostesInternalController = container 'github.com/tibrezus/harmostes/internal/controller' {
-      description 'RIG comp-12: package_library. (go). 6 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-12: package_library. (go). 6 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/attempt.'
 
       // internal/controller/attempt_trigger.go
       // Exports: func Create, func Delete, func Generic, func Update
@@ -1670,7 +1682,13 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
 
     // RIG comp-29: github.com/tibrezus/harmostes/internal/worker (package_library, go)
     githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-29: package_library. (go). 8 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/sessionstore, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+      description 'RIG comp-29: package_library. (go). 9 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/sessionstore, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/attempt.'
+
+      // internal/worker/agentprofile.go
+      // Exports: func FetchAgentProfile, func ResolveModelWithProfile
+      agentprofile = component 'agentprofile.go' {
+        description 'No doc comment. Exports: func FetchAgentProfile, func ResolveModelWithProfile'
+      }
 
       // internal/worker/consumer.go
       // Exports: type ConsumerConfig, type RunFunc, type RunRequest, type Consumer, func NewConsumer, func Start, type TriggerEvent, func RunConsumer
@@ -1783,6 +1801,7 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesInternalDapr 'imports'
   githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesInternalObservability 'imports'
   githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesApiV1alpha1 'imports'
+  githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesVersion 'imports'
   githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesInternalAttempt 'imports'
   githubComTibrezusHarmostesInternalDapr -> githubComTibrezusHarmostesInternalObservability 'imports'
   githubComTibrezusHarmostesInternalGate -> githubComTibrezusHarmostesInternalK8s 'imports'
