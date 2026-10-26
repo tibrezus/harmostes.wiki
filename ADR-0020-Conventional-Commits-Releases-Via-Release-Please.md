@@ -1,6 +1,6 @@
 # ADR-0020: Conventional-Commits releases via release-please, tag-driven GoReleaser
 
-**Status:** Accepted — 2026-10-21
+**Status:** Accepted — 2026-10-21 · **Amended 2026-10-26** — patch-only automation, owner-gated minors (see Amendment below)
 **Supersedes:** the release-versioning scheme of #755/#756 (custom `internal/versioner`)
 
 ## Context
@@ -30,3 +30,56 @@ Maintainer decision (2026-10-21): the deviation is not worth carrying — follow
 - `CHANGELOG.md` becomes bot-maintained; release notes are generated from the squash-merge subjects (which dev-workflow already keeps conventional).
 - Direct pushes to main need no special handling: under CC they are just commits — releasable if typed, inert if not.
 - Recovery: a release killed mid-publish is re-run via the tag event's run (`gh run rerun`); the version is never computed twice.
+
+## Amendment 2026-10-26 — patch-only automation, owner-gated minors
+
+The original decision conflated two policies: *what the robot computes*
+(conventional commits) and *who decides a version bump* (anyone who typed
+the commit). Three failures in two days made the gap visible:
+
+- **Agent-chosen minors.** `feat:` merges by agents shipped 1.4.0 (#779)
+  and 1.5.0 (#794) — legitimate conventional commits, but the owner's
+  policy is that minors are a human decision, and nothing in the pipeline
+  represented that decision anywhere.
+- **Hand-rolled release PRs.** The automerge could not tell the bot's
+  release PR from a forged one: #782 ("Manual release PR") shipped a
+  `feat:` as **patch** 1.4.1 and #781 **lost its changelog entry**
+  entirely; earlier, #771 rescued #770 — whose title was unparseable
+  (`feat(#725) …`, no colon) and therefore *invisible* to release-please,
+  stranding the change on main — the same way.
+- **Milestones explode into minors.** Ten `feat:` merges in a milestone
+  became ten minor releases, because the automerge ships each release PR
+  minutes after it opens — release-please's batching (ONE pending release
+  PR, updated in place) never got a chance to act.
+
+**Amended decision — three mechanical rules (no policy survives as
+convention only):**
+
+1. **The release gate** (`scripts/release-gate.sh`, wired into the
+   *Release Please* workflow in place of the bare auto-merge step):
+   - *Provenance:* the pending release PR must carry release-please's
+     body marker. Anything else is commented on and the run fails —
+     hand-rolled release PRs cannot merge. If the bot is stuck, fix the
+     cause and re-run the workflow; never substitute a manual PR.
+   - *Patch-only automerge:* `X.Y.Z → X.Y.Z+1` ships continuously,
+     unchanged from the original decision.
+   - *Owner-gated minors/majors:* any larger bump is **held** until the
+     owner adds the `minor-approved` label. A held PR keeps absorbing
+     later merges — the milestone batching rule: land issues as `fix:`,
+     one capstone `feat:` per milestone, label once, get **one** minor
+     with everything in one changelog block and one fleet rollout.
+2. **Title lint** (`title-lint.yml`): PR titles must be conventional
+   commits. The PR title *is* the squash-merge subject; an unparseable
+   title merges green but **never ships**. The lint makes the invisible
+   visible before merge.
+3. **Agent commit-type discipline** (AGENTS.md): `fix:`/`refactor:`/
+   `docs:`/`test:`/`ci:`/`chore:` for agent work; `feat:` is
+   owner-directed; one capstone `feat:` per milestone; hand-rolled
+   release PRs are forbidden.
+
+**Consequences.** Patches remain continuous; features wait for a human
+label (latency is the owner's choice, not the machine's); a milestone
+costs exactly one version and one rollout. While a minor is held, `fix:`
+merges batch into it too — release an interim cut by labeling early. The
+`#781` changelog entry was restored manually into the v1.4.1 release
+notes; `CHANGELOG.md` itself stays bot-owned.

@@ -119,6 +119,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0017 — The Pillar Walk Is Asynchronous](./ADR-0017-Asynchronous-Pillar-Scan)
 - [ADR-0018 — The Pillar Checklist Is Owned by the Skill and Seeded by Machinery](./ADR-0018-The-Pillar-Checklist-Is-Seeded)
 - [ADR-0019 — The Reviewer's Machinery Is the Reviewer's Tools](./ADR-0019-The-Reviewers-Machinery-Is-The-Reviewers-Tools)
+- [ADR-0020 — Conventional-Commits Releases via release-please *(Amended 2026-10-26: patch-only automation, owner-gated minors)*](./ADR-0020-Conventional-Commits-Releases-Via-Release-Please)
 - [ADR-0021 — The Compound Is Served, Not Searched For](./ADR-0021-The-Compound-Is-Served-Not-Searched-For)
 - [ADR-0011 — Helm-Chart-Owned Deployment *(Amended 2026-10-25: configuration is deployment-owned)*](./ADR-0011-Helm-Chart-Owned-Deployment)
 
