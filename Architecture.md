@@ -294,6 +294,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_ui_fixture_timeline_go["`timeline.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_webhook["`github.com/tibrezus/harmostes/internal/webhook (package_library)`"]
+    comp_github_com_tibrezus_harmostes_internal_webhook_landing_go["`landing.go`"]
     comp_github_com_tibrezus_harmostes_internal_webhook_webhook_go["`webhook.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_worker["`github.com/tibrezus/harmostes/internal/worker (package_library)`"]
@@ -715,6 +716,7 @@ graph TB
 ```mermaid
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalWebhook["`github.com/tibrezus/harmostes/internal/webhook`"]
+    HarmostesGithubComTibrezusHarmostesInternalWebhook.Landing@{ shape: rectangle, label: "landing.go" }
     HarmostesGithubComTibrezusHarmostesInternalWebhook.Webhook@{ shape: rectangle, label: "webhook.go" }
   end
 ```
@@ -924,9 +926,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/template.go
-      // Exports: func ApplyTemplateDefaults, type TemplateRevision
+      // Exports: func ApplyTemplateDefaults, type TemplateRevision, type TemplateRevisionLanding
       template = component 'template.go' {
-        description 'No doc comment. Exports: func ApplyTemplateDefaults, type TemplateRevision'
+        description 'No doc comment. Exports: func ApplyTemplateDefaults, type TemplateRevision, type TemplateRevisionLanding'
       }
 
       // api/v1alpha1/workflow_types.go
@@ -941,7 +943,7 @@ DeepCopy once controller-gen is wired into the build.'
       }
 
       // api/v1alpha1/workflowtemplate_types.go
-      // Exports: type WorkflowTemplate, type WorkflowTemplateList, type WorkflowTemplateSpec, type ScopeParam, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func WorkflowTemplateResource
+      // Exports: type WorkflowTemplate, type TemplateSourceSpec, func Validate, type WorkflowTemplateList, type WorkflowTemplateSpec, type ScopeParam, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func DeepCopyInto, func DeepCopy, func DeepCopyObject, func WorkflowTemplateResource
       workflowtemplateTypes = component 'workflowtemplate_types.go' {
         description 'Package v1alpha1 - WorkflowTemplate CRD.
 
@@ -1454,7 +1456,7 @@ behavior therefore fails on Envtest, never silently on Fake.'
       description 'RIG comp-19: package_library. (go). 1 source file. 1 test.'
 
       // internal/materialize/materialize.go
-      // Exports: type RegistryBase, DefaultRegistry, func ParseNPMSpec, func FetchExtension, func FetchHarness, func ProjectPlugins, func HTTPClient
+      // Exports: type RegistryBase, DefaultRegistry, func ParseNPMSpec, func FetchExtension, func FetchHarness, func ProjectPlugins, func ProjectPluginRefs, func HTTPClient
       materialize = component 'materialize.go' {
         description 'Package materialize is the runtime-materialization engine (ADR-0011
 amendment, three-tier 1b / #786): it turns DECLARED pins - exact npm
@@ -1735,7 +1737,21 @@ repositorys workflow spec.'
 
     // RIG comp-29: github.com/tibrezus/harmostes/internal/webhook (package_library, go)
     githubComTibrezusHarmostesInternalWebhook = container 'github.com/tibrezus/harmostes/internal/webhook' {
-      description 'RIG comp-29: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+      description 'RIG comp-29: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+
+      // internal/webhook/landing.go
+      // Exports: func ServeTemplateLanding
+      landing = component 'landing.go' {
+        description 'landing.go - template landing events (three-tier 1c, ADR-0011 amendment):
+a signed push to a templates OWN repo correlates the git delivery with
+the on-cluster revision history. The webhook handler proves the push
+(HMAC via the templates source.secretRef - absent secretRef = the
+template accepts NO landings, fail closed), matches repo + branch against
+spec.source, and stashes the commit identity as a PENDING annotation on
+the template CR; the history recorder consumes it when it appends the
+revision the push delivered (the webhook races Flux and usually wins -
+the annotation bridges the gap durably, replica-safe).'
+      }
 
       // internal/webhook/webhook.go
       // Exports: type Handler, func NewHandler, type PushEvent, type PullRequestEvent, type CIEvent, func ServeHTTP
