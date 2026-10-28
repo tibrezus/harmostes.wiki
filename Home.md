@@ -123,6 +123,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0021 — The Compound Is Served, Not Searched For](./ADR-0021-The-Compound-Is-Served-Not-Searched-For)
 - [ADR-0011 — Helm-Chart-Owned Deployment *(Amended 2026-10-25: configuration is deployment-owned)*](./ADR-0011-Helm-Chart-Owned-Deployment)
 - [ADR-0022 — The Lineage Carries the Trace, Not the Transcript](./ADR-0022-The-Lineage-Carries-The-Trace-Not-The-Transcript)
+- [ADR-0023 — The Fleet Is Decode-Bound: Thinking Is a Bounded Budget](./ADR-0023-The-Fleet-Is-Decode-Bound-Thinking-Is-A-Bounded-Budget)
 
 ## Legacy & reference docs
 
