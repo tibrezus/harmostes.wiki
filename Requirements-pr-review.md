@@ -41,11 +41,13 @@ credential in the agent path. If the token is absent the tools report
 unarmed and the round degrades to the ledger path; it never 403-fights
 a channel.
 
-## PR-REVIEW-3 — Refs only from the host; resume never double-posts
+## PR-REVIEW-3 — Refs only from the host; a re-round never double-posts
 
 A `thread_ref` is accepted only from a host 2xx response. A failed post
-is terminal for that call: no fabricated refs, no retry storms. Posting
-state survives resume — a re-round never double-posts.
+is terminal for that call: no fabricated refs, no retry storms. Dedup on
+a re-round is host-authoritative — `review_findings_list` reads the
+landed threads from the forge, so it holds regardless of session state
+(rounds start fresh since ADR-0022).
 
 ## PR-REVIEW-4 — The agent never emits a binding verdict event
 

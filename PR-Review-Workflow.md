@@ -106,17 +106,20 @@ the requester's own PAT, so every Forgejo verdict was a COMMENT — the
 design choice. GitHub remains event-rejected for authors and
 identity-scoped for bots the same way.
 
-## Session continuity (ADR-0010)
+## Session continuity (ADR-0010 as amended by ADR-0022)
 
-Each PR owns **one agent session lineage**. A re-review round (new head SHA,
-re-label) and any interrupted run **resume** the lineage — the agent starts
-with its prior orientation and findings and receives a delta prompt ("head
-moved, re-review" / "previous run was interrupted — continue"), so the
-expensive prefix (repo map, CI reads, skill load) is paid once per PR, not
-once per round; the matching prefix also lets the provider-side prompt/KV
-cache hit. Fresh conversations start only on the first round, a corrupt
-session store, or an explicit human dismissal. Details:
-[ADR-0010](ADR-0010-PR-Scoped-Agent-Sessions.md).
+Each PR owns **one agent session lineage**, but the lineage carries the
+**trace, not the transcript**. Rounds start FRESH — on the mtplx engine
+(~100 tok/s prefill) a resumed transcript reached ~162k tokens on
+rhesadox#2833 and timed out every dispatch before turn one. At publish the
+worker folds the round into a bounded deterministic carry (span, models,
+tool inventory, files touched, closing rationale — ≤24 KB), folded
+newest-first across rounds; the next round is served the carry as its
+session note. Dedup on a re-round is host-authoritative
+(, the standing-verdict check), never session
+memory. Raw transcripts land in the per-workflow session store
+(TTL-pruned) for forensics — durable, never resumed. Details:
+[ADR-0022](ADR-0022-The-Lineage-Carries-The-Trace-Not-The-Transcript.md).
 
 ## The context compounds across PRs (ADR-0016)
 
@@ -148,8 +151,9 @@ summarizes the landed threads; landed-thread resolution makes publishing
 idempotent, and an unresolvable thread ref is treated as never-landed
 (no phantom credit). The checklist the walk follows is never re-typed:
 the playbook owns the pillar set, the workspace seeds it into the
-session's todo list (persists across rounds with the lineage), and
-per-pillar progress is queryable in the lineage.
+session's todo list each round (rounds are fresh since ADR-0022 — the
+checklist is re-evaluated per head), and per-pillar progress is
+queryable in the lineage.
 
 ## The posting path is the review-post tools (ADR-0019, #749 Phase 2)
 

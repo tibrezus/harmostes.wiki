@@ -1,6 +1,6 @@
 # ADR-0010: PR-Scoped Agent Sessions — Resume, Don't Rebuild
 
-Status: Accepted · Date: 2026-09-07 · Relates: ADR-0006 (event-armed gate), ADR-0007 (job-per-attempt), ADR-0008 (attempt-scoped resumption), #243 (session persistence), #343 (churn safeguards), #359 (model fallback)
+Status: **Partially superseded by [ADR-0022](ADR-0022-The-Lineage-Carries-The-Trace-Not-The-Transcript)** (2026-10-28: the lineage carries the bounded trace, not the transcript — the resume economics below are reversed; the actor's durability, isolation, and one-lineage-per-PR stand) · Originally Accepted 2026-09-07 · Relates: ADR-0006 (event-armed gate), ADR-0007 (job-per-attempt), ADR-0008 (attempt-scoped resumption), #243 (session persistence), #343 (churn safeguards), #359 (model fallback)
 
 ## Context
 
