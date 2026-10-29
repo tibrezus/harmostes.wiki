@@ -65,6 +65,34 @@ extension carries the wire objects SERIALIZED in the map and a
 4. **Timeouts**: the 2 h run bound (r33 P1) tolerates a bounded round
    (~45 min expected); no change.
 
+## Amendment (2026-10-29, live A/B on rhesadox#2833 — the budget is ADVISORY on this engine)
+
+The full matrix, one PR, one night, every configuration:
+
+| config | measured | outcome |
+| --- | --- | --- |
+| unbounded (≤1.8.0) | 27k reasoning/round, 5.5k-token single messages, 82-min request wall | 2 h wall death ×4 |
+| `low` (2048) | budget **advisory**: a 12,351-token burst; 37.9k reasoning/round | 2 h wall death ×2 |
+| `off` | 0 reasoning ✓ — but the model degenerates: **34× re-calling an identical loop-refused `bash`**, ignoring the loop breaker's refusal AND the converge checkpoint | wall death ×1 (killed) |
+
+Conclusions that survive measurement:
+
+1. `off` is the only hard bound and the only configuration with fast
+   per-message cadence (~10.8 tok/s effective) — but at `off` this
+   engine cannot manage its own session: the turn-budget machinery
+   worked exactly as designed (34 refusals issued) and the model ignored
+   all of it. Thinking-off review rounds need a HARD numeric tool budget
+   (PI_TOOL_BUDGET, the v2 emergency stop), not the v3 managed layers.
+2. `low` bounds the common case (most messages 100–1600 reasoning) but
+   the tail is unbounded — qwen3.8 treats budget_tokens as a hint.
+3. **No thinking configuration completes the hardest reviews (rhesadox
+   GPU-kernel PRs) within the 2 h wall at 7–10 tok/s decode.** The lever
+   left is ROUTING, not a knob: deep reviews need a faster-decode engine
+   (glm-5.3-flash measured 2.9 s at 23 k prefill on this proxy;
+   ali flash returns from quota 2026-10-31), or an engine-side hard
+   thinking truncation (serving config, owner-owned). The mtplx speed
+   group remains right for the mechanical tiers.
+
 ## Consequences
 
 - Decode wall per round drops from ~82 min to ~25–45 min at `low`.
