@@ -266,6 +266,18 @@ tracked as the `three-tier-migration` issue series on tibrezus/harmostes.
 
 ---
 
+## Amendment (2026-10-29) — phase 4 complete: the chart ships platform only
+
+The migration's terminal state, landed and live on both environments:
+
+- **Every WorkflowTemplate ships from its own repo** (`tibrezus/harmostes-template-{fork-maintenance,pr-review,wiki-lint,noop}`), wired by per-env Flux Kustomizations. The chart renders ZERO templates by construction (`workflow-templates.yaml` and the task-text ConfigMap deleted, v1.9.4) — not by null keys, which remain only as documented ≤1.9.3 transition compatibility.
+- **The fork-maintenance engine** (scripts/checks/hooks/skill) ships from its template repo; the fork DEFS (per-env data) from the config tier (`harmostes-config/overlays/{dev,prod}`). The chart renders only the consumer side (pool mounts, `HARMOSTES_EXTRA_CONFIGMAP_MOUNTS`, the resolver). `forkMaintenance.payload: chart` fails the render naming the removal and the new home (#504).
+- **Decisions live in the three-tier surfaces**: the AgentProfile (model windows, config tier) resolves models; per-env tuning rides delivery patches (the k8s-config strategic merge — the owner's `tune/thinking-low` directive landed through it 30 minutes after the flip); decision-field presence is the DELIVERY's contract, not the chart's (the bare render succeeds with zero templates).
+- **Contract guards moved with their subjects**: the task-text↔kernel-contract suite + pillar/skill parity run in the pr-review repo's CI (`task-contract` job, kernel at `KERNEL_TAG`); the engine suites + the go_test gate fixture in the fork-maintenance repo's `engine-contracts`; the chart's render assertions now pin ABSENCE (zero templates, zero task texts, zero engine ConfigMaps — a leftover render is the two-writer thrash class).
+- **Known residual (deliberate)**: the Workflow INSTANCES stay in k8s-config. Moving them to the config tier would delete/recreate schedule-bearing CRs — the "fresh schedule workflow fires immediately" trap — for zero behavioral gain; the move needs a designed takeover (patch-apply before prune, or controller-side adoption) if ever wanted.
+
+The 2026-10-25 configuration-contract amendment's PRINCIPLE (deployment decides) is retained; its MECHANISM (HelmRelease values deciding template fields) retired with the chart's template rendering.
+
 ## See also
 
 - [Deployment](./Deployment) — chart structure and values

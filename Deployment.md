@@ -40,7 +40,7 @@ chart/
     rbac.yaml                    # controller + worker RBAC
     service.yaml                 # controller Service (webhook + metrics)
     serviceaccount.yaml          # ServiceAccounts
-    workflow-templates.yaml      # WorkflowTemplate CRs — rendered from values.workflowTemplates (ADR-0011)
+    fork-maintenance.yaml        # engine CONSUMERS only (phase 4: the payload rides the template repo)
     tasks-configmap.yaml         # agent prompts — rendered from values.tasks (ADR-0011)
     fork-maintenance.yaml        # fork-sync engine ConfigMaps — chart payload + values.forkMaintenance.defs (ADR-0011)
     fork-conflict-resolver.yaml  # conflict resolver Deployment + Service — values.forkMaintenance.resolver (ADR-0011)
@@ -55,7 +55,7 @@ Installing the chart once gives you:
 - The UI (always-on)
 - Dapr components (state store + pub/sub + secret store)
 - All CRDs
-- The WorkflowTemplate registry (from `values.workflowTemplates`)
+- Zero WorkflowTemplates — every template ships from its own repo (phase 4, ADR-0011 amendment 2026-10-29)
 - The agent task prompts (from `values.tasks`)
 - The fork-maintenance engine + conflict resolver (from `values.forkMaintenance`)
 - The credentials (from `values.credentials`)
@@ -154,73 +154,43 @@ agent reads its SKILL.md from there.
 
 ---
 
-## The declarative layer (ADR-0011)
+## The delivery layer (ADR-0011, phase 4)
 
-Everything the workflows need beyond the kernel ships as chart values —
-k8s-config's `platform/harmostes/` is only the HelmRelease plus genuine
-infrastructure (valkey, HTTPRoute, CRD bootstrap, image automation). If a
-file there contains `bash`, `python`, or `typescript`, it is in the wrong
-repository.
+Everything the workflows need beyond the kernel ships from the three
+tiers — the chart is PLATFORM ONLY (binaries, RBAC, mounts, resolver):
 
-### `workflowTemplates` — the archetype registry
+### Templates — one repo each
 
-```yaml
-workflowTemplates:
-  pr-review:
-    description: PR review (fetch PR → agent → pr-review → post review)
-    scope:
-    - name: label
-      kind: string
-      ...
-    prepare:
-      plugin:
-        name: workspace        # in-image built-in — no configMap ref
-    agent:
-      model: litellm/...
-      skill: /skills/pr-review/SKILL.md
-      taskTemplate:
-        name: pr-review
-        configMap: harmostes-tasks
-        key: pr-review.txt
-      gate:
-        plugin:
-          name: pr-review      # in-image built-in
-    deploy:
-      plugin:
-        name: post-review      # in-image built-in
-```
+Every WorkflowTemplate ships from its own repo
+(`tibrezus/harmostes-template-{fork-maintenance,pr-review,wiki-lint,noop}`):
+the CR (+ its task-text ConfigMap + vendored plugins where the pipeline
+has them), wired per environment by Flux Kustomizations. `spec.source`
+makes the UI's MR-bridge propose against the repo; signed pushes land as
+revision identity. Changing a template = commit to ITS repo; the
+deployment's Kustomization reconciles it into the namespace.
 
-Rendered into WorkflowTemplate CRs by `templates/workflow-templates.yaml`.
-Changing a template = change the value, release the chart, Flux reconciles.
+### Decisions — the config tier
 
-### `tasks` — agent task prompts
+The AgentProfile (`harmostes-config` overlays) resolves model windows;
+per-env tuning (thinking, attachments) rides the delivery patch in
+k8s-config (a strategic merge on the repo-delivered CR). The chart ships
+no decision values and requires none (zero templates = nothing to
+decide).
 
-```yaml
-tasks:
-  pr-review.txt: |
-    You are a pillar-driven adversarial PR reviewer ...
-```
-
-Rendered into the `harmostes-tasks` ConfigMap; `agent.taskTemplate` points at
-it by `configMap` + `key`.
-
-### `forkMaintenance` — engine flag + fork definitions
+### forkMaintenance — consumers only
 
 ```yaml
 forkMaintenance:
   enabled: true
-  defs:                       # rendered into the fork-maintenance-defs ConfigMap
-    forgejo.yaml: |
-      name: forgejo
-      mode: mapping
-      ...
+  payload: external    # transition key (≤1.9.3 compat); the ONLY posture since phase 4
   resolver:
     enabled: true
     image: ghcr.io/tibrezus/llm-wiki-controller:0.3.0
 ```
 
-The engine itself (sync/subtree/mapping scripts, checks, hooks, skill) ships
-in the chart (`chart/fork-maintenance/`) — see
+The engine payload (scripts/checks/hooks/skill = code) rides
+`tibrezus/harmostes-template-fork-maintenance`; the fork DEFS (per-env
+data) ride the config tier's overlays — see
 [Fork Maintenance](./Fork-Maintenance).
 
 ### `credentials` — ExternalSecrets as values
