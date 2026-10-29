@@ -1717,7 +1717,7 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
       description 'RIG comp-28: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/crdwalk, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/ui.'
 
       // internal/ui/fixture/fixture.go
-      // Exports: DevUser, func Objects, func Attempts, func Scheme, func DevIdentity, type World, func Server, func Routes, func NewWorld
+      // Exports: DevUser, func Objects, func Attempts, func Scheme, func DevIdentity, type World, func ClearTemplateSource, func Server, func Routes, func NewWorld
       fixture = component 'fixture.go' {
         description 'Package fixture seeds a deterministic synthetic world through the same
 construction path production uses (ui.New over a controller-runtime
