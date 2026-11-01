@@ -56,3 +56,18 @@ see [How-to Pin Prod to a Stable Image](./How-to-Pin-Prod-to-a-Stable-Image).
 - Never move a tag; cut the next ordinal instead.
 - Wrong-tag cuts are cheap to *not* publish: delete the tag before the build
   finishes, or let the regex reject it.
+
+## Cutting a minor (milestone closure — ADR-0020 amendment 2026-11-01)
+
+Automatic cuts are patch-only (`always-bump-patch`). A minor is minted by
+the milestone-closure commit's native release-please override:
+
+```bash
+git commit --allow-empty -m "chore: close milestone <name>
+
+Release-As: v1.12.0"
+```
+
+Land it via PR. The next release PR is exactly `v1.12.0` and the gate holds
+it for `minor-approved` — add the label when the milestone should ship
+(everything merged since folds into that one version).
