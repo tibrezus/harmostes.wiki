@@ -284,7 +284,20 @@ The 2026-10-25 configuration-contract amendment's PRINCIPLE (deployment decides)
 
 **Mechanics — source swap, not content move.** The two Flux Kustomizations (`harmostes-config-dev`/`-prod`) kept their identity; only `sourceRef` (`harmostes-config` → `flux-system`) and `path` changed. Same manager, same prune set → zero object churn: all five managed objects carried identical uids across the swap (!349, live-verified), inventories byte-equal, content sha-verified against the retired repo's last applied revision (`8f99d91`). The retired GitRepository was deleted in a separate MR after both Kustomizations verified green on the new source — deleting it in the same MR would have opened a source-not-found window on the prod Kustomization while the 1h platform root caught up, and flux-health watches Kustomizations.
 
-**Guard migration**: the envtest conformance harness moved WITH its subject (`platform/harmostes/config/test`, nested Go module) and runs as k8s-config's `config-conformance` CI job — builds both overlays, asserts the defs ConfigMap keeps its static mount name, applies every rendered object against the CRDs of a pinned kernel release. The `render-conformance` job retargeted in the same MR as the swap: its old assertions read `values.workflowTemplates.pr-review.*`, dead keys since the phase-3 flips (a loaded gun — the next `platform/harmostes/**` MR would have run it red); it now asserts the decision surfaces the three-tier topology actually uses.
+**Guard migration**: the envtest conformance harness re-homed to the KERNEL (
+`tools/conformance`, v1.10.0) — the CRD owner owns its conformance prober,
+and every consumer (k8s-config's `config-conformance` job over the config
+overlays; each template repo's CI over its template.yaml + engine
+ConfigMaps) already clones the kernel at a tag-pinned ref and `go run`s it
+from that checkout. One home, no copies. The `render-conformance` job
+retargeted in the same MR as the swap: its old assertions read
+`values.workflowTemplates.pr-review.*`, dead keys since the phase-3 flips
+(a loaded gun — the next `platform/harmostes/**` MR would have run it
+red); it now asserts the decision surfaces the three-tier topology
+actually uses. Re-homing the harness surfaced two latent defects in its
+YAML parse gate (decode errors masquerading as EOF silently dropped
+malformed trailing documents; comment-only docs never skipped) — both
+now unit-pinned in the kernel.
 
 **Residuals resolved**: the instances residual EVAPORATES — the Workflow instances were already in k8s-config, so config content and its instances now co-locate with no CR move and no fresh-schedule trap; the config-RSIP preview follow-up dies with the repo (k8s-config MR pipelines + the conformance job are the gate).
 
