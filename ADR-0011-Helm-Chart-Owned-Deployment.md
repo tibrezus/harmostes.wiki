@@ -278,6 +278,18 @@ The migration's terminal state, landed and live on both environments:
 
 The 2026-10-25 configuration-contract amendment's PRINCIPLE (deployment decides) is retained; its MECHANISM (HelmRelease values deciding template fields) retired with the chart's template rendering.
 
+## Amendment (2026-11-01) — the config tier consolidates into k8s-config
+
+**The separate `harmostes-config` GitHub repo is retired; the config tier is a directory in k8s-config** (`platform/harmostes/config/overlays/{dev,prod}`). The 2026-10-26 split created a repo sized for a tier that never materialized — the migration's outcome was two AgentProfiles, four fork-def files, and one canary instance: deployment data, not product. The owner ruled (2026-10-31) on three grounds: configs are private (k8s-config already carries the prod model ids — nothing in the config tier is agent-read-from-repo; the rendered ConfigMaps are the runtime surface); the blast-radius objection is an engineering parameter, not a law (the config Kustomizations ARE the isolation boundary — a build failure fails harmostes' own reconciliation, nothing else); and kernel coupling is carried fine by Flux (CRDs single-source from the kernel at 2m; SSA validates every object; the envtest gate runs in k8s-config's own CI against pinned kernel CRDs).
+
+**Mechanics — source swap, not content move.** The two Flux Kustomizations (`harmostes-config-dev`/`-prod`) kept their identity; only `sourceRef` (`harmostes-config` → `flux-system`) and `path` changed. Same manager, same prune set → zero object churn: all five managed objects carried identical uids across the swap (!349, live-verified), inventories byte-equal, content sha-verified against the retired repo's last applied revision (`8f99d91`). The retired GitRepository was deleted in a separate MR after both Kustomizations verified green on the new source — deleting it in the same MR would have opened a source-not-found window on the prod Kustomization while the 1h platform root caught up, and flux-health watches Kustomizations.
+
+**Guard migration**: the envtest conformance harness moved WITH its subject (`platform/harmostes/config/test`, nested Go module) and runs as k8s-config's `config-conformance` CI job — builds both overlays, asserts the defs ConfigMap keeps its static mount name, applies every rendered object against the CRDs of a pinned kernel release. The `render-conformance` job retargeted in the same MR as the swap: its old assertions read `values.workflowTemplates.pr-review.*`, dead keys since the phase-3 flips (a loaded gun — the next `platform/harmostes/**` MR would have run it red); it now asserts the decision surfaces the three-tier topology actually uses.
+
+**Residuals resolved**: the instances residual EVAPORATES — the Workflow instances were already in k8s-config, so config content and its instances now co-locate with no CR move and no fresh-schedule trap; the config-RSIP preview follow-up dies with the repo (k8s-config MR pipelines + the conformance job are the gate).
+
+The tier table now reads: kernel (`tibrezus/harmostes`) · templates (one repo each) · **config + delivery (k8s-config)**.
+
 ## See also
 
 - [Deployment](./Deployment) — chart structure and values

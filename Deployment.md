@@ -171,7 +171,8 @@ deployment's Kustomization reconciles it into the namespace.
 
 ### Decisions — the config tier
 
-The AgentProfile (`harmostes-config` overlays) resolves model windows;
+The AgentProfile (k8s-config `platform/harmostes/config/overlays` —
+consolidated in-tree 2026-11, ADR-0011) resolves model windows;
 per-env tuning (thinking, attachments) rides the delivery patch in
 k8s-config (a strategic merge on the repo-delivered CR). The chart ships
 no decision values and requires none (zero templates = nothing to
