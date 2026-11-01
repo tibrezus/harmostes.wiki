@@ -83,3 +83,41 @@ costs exactly one version and one rollout. While a minor is held, `fix:`
 merges batch into it too — release an interim cut by labeling early. The
 `#781` changelog entry was restored manually into the v1.4.1 release
 notes; `CHANGELOG.md` itself stays bot-owned.
+
+## Amendment 2026-11-01 — patch-only automatic cuts, minors are milestone-driven
+
+Live finding (v1.11.0): a single small wrapper fix labeled `feat:` rode the
+default `feat → minor` mapping straight into a minor release the same night.
+The default mapping overweighted the change; the policy below makes the
+version number follow the RELEASE's weight, not one commit's prefix.
+
+**Policy** (native release-please, zero custom code — `release-please-config.json`):
+
+1. **Automatic cuts are patch-only.** The package pins the native versioning
+   strategy `always-bump-patch`: `feat:`/`fix:`/`deps:` all bump `X.Y.Z →
+   X.Y.Z+1` and ship continuously through the patch path of the release
+   gate. The CHANGELOG still groups entries under Features/Bug Fixes — the
+   strategy changes the bump, not the sections. No minor or major can arise
+   from commit types anymore (even `feat!:`/BREAKING CHANGE — the strategy
+   ignores commit types entirely).
+2. **Minors are milestone-driven.** The versioning-strategy base
+   (`strategies/base.ts::buildNewVersion`) honors a commit's
+   `Release-As: vX.Y.0` trailer ABOVE any versioning strategy. Closing a
+   milestone that should cut a minor ships a closure commit carrying that
+   trailer:
+   ```bash
+   git commit --allow-empty -m "chore: close milestone <name>
+
+   Release-As: v1.12.0"
+   ```
+   (via PR, as always). The next release PR is exactly `v1.12.0`; the gate
+   holds it until `minor-approved` — the existing batching ceremony — so
+   post-milestone fixes fold into the same version and it ships on the
+   owner's word.
+3. **The action moves to manifest mode** (`config-file` +
+   `.release-please-manifest.json`, seeded at the then-current version):
+   required because the legacy single-package path never reads config
+   files — the strategy key would have been a silent no-op.
+
+**Migration note.** v1.11.0 itself stays (already tagged and deployed); the
+next automatic cut is `1.11.1` regardless of commit types.
