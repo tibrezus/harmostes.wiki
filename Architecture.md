@@ -40,6 +40,7 @@ graph TB
     Harmostes.GithubComTibrezusHarmostesApiV1alpha1@{ shape: rectangle, label: "github.com/tibrezus/harmostes/api/v1alpha1" }
     Harmostes.GithubComTibrezusHarmostesInternalObservability@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/observability" }
     Harmostes.GithubComTibrezusHarmostesTestIntegration@{ shape: rectangle, label: "github.com/tibrezus/harmostes/test/integration" }
+    Harmostes.GithubComTibrezusHarmostesToolsConformance@{ shape: rectangle, label: "github.com/tibrezus/harmostes/tools/conformance" }
   end
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostes
   Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
@@ -312,6 +313,9 @@ graph TB
     comp_github_com_tibrezus_harmostes_internal_worker_toolchain_go["`toolchain.go`"]
   end
   comp_github_com_tibrezus_harmostes_test_integration["`github.com/tibrezus/harmostes/test/integration (package_library)`"]
+  subgraph comp_github_com_tibrezus_harmostes_tools_conformance["`github.com/tibrezus/harmostes/tools/conformance (executable)`"]
+    comp_github_com_tibrezus_harmostes_tools_conformance_main_go["`main.go`"]
+  end
   subgraph comp_github_com_tibrezus_harmostes_version["`github.com/tibrezus/harmostes/version (package_library)`"]
     comp_github_com_tibrezus_harmostes_version_version_go["`version.go`"]
   end
@@ -741,6 +745,15 @@ graph TB
   end
 ```
 
+### conformance
+
+```mermaid
+graph TB
+  subgraph HarmostesGithubComTibrezusHarmostesToolsConformance["`github.com/tibrezus/harmostes/tools/conformance`"]
+    HarmostesGithubComTibrezusHarmostesToolsConformance.Main6@{ shape: rectangle, label: "main.go" }
+  end
+```
+
 ### version
 
 ```mermaid
@@ -759,7 +772,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 32 components, 91 edges, 5 entrypoints, 27 test definitions.
+// 33 components, 91 edges, 6 entrypoints, 28 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -771,7 +784,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 32 build-target components (5 executables, 27 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen. Test runner: go test ./.... 52 external packages. 27 test definitions covering 27/32 components.'
+    description 'harmostes. 33 build-target components (6 executables, 27 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen, github.com/tibrezus/harmostes/tools/conformance. Test runner: go test ./.... 57 external packages. 28 test definitions covering 28/33 components.'
 
     // RIG comp-1: github.com/tibrezus/harmostes (package_library, go)
     githubComTibrezusHarmostes = container 'github.com/tibrezus/harmostes' {
@@ -1848,9 +1861,34 @@ with the Workflows spec.agent.'
       description 'RIG comp-31: package_library. (go). 0 source files. 1 test.'
     }
 
-    // RIG comp-32: github.com/tibrezus/harmostes/version (package_library, go)
+    // RIG comp-32: github.com/tibrezus/harmostes/tools/conformance (executable, go)
+    githubComTibrezusHarmostesToolsConformance = container 'github.com/tibrezus/harmostes/tools/conformance' {
+      description 'RIG comp-32: executable. (go). 1 source file. entrypoint. 1 test.'
+
+      // tools/conformance/main.go
+      main6 = component 'main.go' {
+        description 'conformance.go - the kernels CR conformance tool: every rendered
+object directory applies cleanly to an envtest apiserver carrying the
+CRDs of a PINNED kernel release (the apiserver is the conformance
+surface - ADR-0011 amendment).
+
+The kernel owns this tool because the kernel owns the CRDs it validates
+against. Consumers (all clone the kernel at a pin and go run it):
+- k8s-configs config-conformance job (the config overlays,
+platform/harmostes/config)
+- every template repos CI (its template.yaml + engine ConfigMaps)
+
+Provenance: born in harmostes-config/hack (retired 2026-11), carried
+through k8s-configs test/ during the consolidation, re-homed HERE so
+the public consumers have a public, tag-pinnable source.
+
+...'
+      }
+    }
+
+    // RIG comp-33: github.com/tibrezus/harmostes/version (package_library, go)
     githubComTibrezusHarmostesVersion = container 'github.com/tibrezus/harmostes/version' {
-      description 'RIG comp-32: package_library. (go). 1 source file. no tests.'
+      description 'RIG comp-33: package_library. (go). 1 source file. no tests.'
 
       // version/version.go
       // Exports: func String
@@ -2109,6 +2147,11 @@ views {
 
   view viewGithubcomtibrezusharmostesinternalworker of githubComTibrezusHarmostesInternalWorker {
     title 'github.com/tibrezus/harmostes/internal/worker — Components'
+    include *
+  }
+
+  view viewGithubcomtibrezusharmostestoolsconformance of githubComTibrezusHarmostesToolsConformance {
+    title 'github.com/tibrezus/harmostes/tools/conformance — Components'
     include *
   }
 
