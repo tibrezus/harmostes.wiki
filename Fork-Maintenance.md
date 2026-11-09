@@ -62,17 +62,23 @@ daily + dispatch, fetches upstream directly, walks its mapping table
 images (`dev-build.yml`, fires on the sync push) + Flux ImagePolicy roll
 prod continuously. Four files in the fork repo, zero platform machinery.
 
-**Engine (dapr, signoz, llama-cpp)** — the harmostes engine
-(`sync-fork.sh`, phase mode) executes the same row semantics for forks
-whose definitions stay engine-shaped. Mapping-table defs are recognized
-and politely declined by the engine (self-hosted pointer).
+**Engine (dapr, signoz)** — the harmostes engine
+(`sync-fork.sh`, the single event-driven flow) executes the same row
+semantics for forks whose definitions stay engine-shaped. Mapping-table
+defs are recognized and politely declined by the engine (self-hosted
+pointer). The engine ships in `tibrezus/harmostes-template-fork-maintenance`
+(three-tier: the template repo owns its engine, ADR-0011) and is
+delivered by Flux; the chart has carried no engine bytes since phase 4.
+The phased (graph-node) engine mode was removed (owner-ruled #636
+Option A, 2026-11-09): the architecture is event-driven — Dapr's
+webhook → trigger fabric and the external fork-conflict-resolver own
+fan-out; the script runs one linear walk and per-phase invocations
+reject loud.
 
-The def in the GitOps values (`values.forkMaintenance.defs` in the
-k8s-config HelmRelease, rendered into the `fork-maintenance-defs` ConfigMap
-by the chart — ADR-0011) is the **registry**: it states the mapping table,
-the patches/signatures, and the transport per row — one place where branch
-names exist. The engine itself (scripts, checks, hooks, skill) ships in the
-chart, not in GitOps.
+The def in the GitOps values (`platform/harmostes/config/overlays/*/forks/`
+in k8s-config — the config tier, ADR-0011) is the **registry**: it states
+the mapping table, the patches/signatures, and the transport per row —
+one place where branch names exist.
 
 ## Why it collapsed to this shape
 
