@@ -78,3 +78,25 @@ the payload and the spawn:
 - **`Materialize` is gone.** The client-settable `File` field and its
   P4.1 traversal validation served only the resume path; with no
   materialization there is no write path from stored state to disk.
+
+## Amendment 2026-11-12 — the sol-pi store's read boundary (#707)
+
+The store link is repository-scoped with a **per-workflow leaf**
+(`<mount>/<workflow>`); cross-workflow reads of one repo stay off until an
+upstream redaction hook lands (issue #707). Two structural facts drove the
+current shape, and the second is now shipped:
+
+- **Payloads are raw.** The durable-session publisher redacts; the byte-pristine
+  extension wrote raw tool output. Upstream SoL-Pi PR #124 (NVlabs) adds a
+  config-level scrub at the store-write boundary plus atomic content-addressed
+  writers — the fleet waits on it before widening the leaf.
+- **uid separation is LIVE (chart 1.11.8, dev-proven).** Every attempt pod used
+  to run as root; the leaf's `0700` modes organized but did not enforce. The
+  chart now carries `worker.runAsUser/runAsGroup/fsGroup` (0 = historical
+  posture, byte-identical render), the dispatcher forwards them to per-Attempt
+  Jobs, and a **`session-ownership` init** runs as root to chown the workflow
+  leaf and seed a per-pod HOME with git identity — HOME deliberately off the
+  sessions claim so the janitor's newest-file TTL clock is not defeated.
+  Live-proven on harmostes-dev: uid 10001 resumed an existing lineage and
+  committed from the seeded HOME. A uid flip without a sessions claim refuses
+  at dispatch time. Prod stays at uid 0 until the owner flips it.
