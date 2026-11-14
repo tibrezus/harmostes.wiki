@@ -79,17 +79,15 @@ the payload and the spawn:
   P4.1 traversal validation served only the resume path; with no
   materialization there is no write path from stored state to disk.
 
-## Amendment 2026-11-12 — the sol-pi store's read boundary (#707)
+## Amendment 2026-11-12 / 2026-11-14 — the sol-pi store's read boundary (#707)
 
 The store link is repository-scoped with a **per-workflow leaf**
-(`<mount>/<workflow>`); cross-workflow reads of one repo stay off until an
-upstream redaction hook lands (issue #707). Two structural facts drove the
-current shape, and the second is now shipped:
+(`<mount>/<workflow>`). Two structural facts drove the current shape:
 
 - **Payloads are raw.** The durable-session publisher redacts; the byte-pristine
-  extension wrote raw tool output. Upstream SoL-Pi PR #124 (NVlabs) adds a
-  config-level scrub at the store-write boundary plus atomic content-addressed
-  writers — the fleet waits on it before widening the leaf.
+  extension writes raw tool output, permanently (no GC by design). Upstream
+  SoL-Pi PR #124 (NVlabs) adds a config-level scrub at the store-write boundary
+  plus atomic content-addressed writers — open, unattended, not rejected.
 - **uid separation is LIVE (chart 1.11.8, dev-proven).** Every attempt pod used
   to run as root; the leaf's `0700` modes organized but did not enforce. The
   chart now carries `worker.runAsUser/runAsGroup/fsGroup` (0 = historical
@@ -100,3 +98,42 @@ current shape, and the second is now shipped:
   Live-proven on harmostes-dev: uid 10001 resumed an existing lineage and
   committed from the seeded HOME. A uid flip without a sessions claim refuses
   at dispatch time. Prod stays at uid 0 until the owner flips it.
+
+### Correction 2026-11-14 — uid separation is not per-workflow isolation
+
+The uid is **fleet-wide** (one `HARMOSTES_RUN_UID` for every workflow). It
+removes *root*, so the leaf modes are honoured rather than overridden by a
+superuser; it does **not** create a per-workflow trust domain — two workflows
+on the same repo mount run under the same uid and can read each other's leaf.
+The leaf therefore remains a convention, and this ADR must not be read as
+claiming enforcement between workflows.
+
+### OWNER RULING 2026-11-14 — the leaf is permanent; the widening track is closed
+
+`<mount>/<workflow>` → `<mount>` is **not deferred, it is closed**. The
+per-workflow leaf stays by design:
+
+- Cross-workflow sharing buys dedup efficiency; it costs payload exposure.
+  The fleet has exactly one pr-review workflow per repository, so the
+  boundary is not exercised in production and the widening has no consumer.
+- The upstream redaction hook (#124) is an independent improvement
+  (scrub + atomic repair), not a precondition for this shape. #707's
+  "wait for upstream" framing is retired with the widening track.
+- A true per-workflow uid would be a separate design: uid resolved per
+  workflow, plus a root-capable janitor (the janitor runs inside the pool as
+  the fleet uid and prunes on a per-workflow SubPath, so it never crosses
+  leaves today — that part is sound, but the uid is shared).
+
+### Live defects found and fixed in the shipped uid half
+
+1. **Pod-level `runAsNonRoot` refuses the root init.** The render applied
+   `runAsNonRoot` to the PodSpec, which applies to every container; the
+   `session-ownership` init legitimately runs as uid 0 and was refused live:
+   `container's runAsUser breaks non-root policy`. The fix puts
+   `runAsNonRoot` on the run container only; the pod carries `fsGroup`.
+2. **The init mounted the claim root, not the leaf.** A root mount makes
+   `chown -R /sessions` migrate *every* workflow's tree on the shared claim —
+   a cross-workflow write on the boundary this migration exists to protect.
+   The fix gives the init the same `SubPath` as the run container. Verified
+   live: a `SubPath` mount to a missing leaf is created empty by kubelet, so a
+   first run is safe.
