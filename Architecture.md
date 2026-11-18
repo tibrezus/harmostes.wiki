@@ -933,9 +933,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/reviewready.go
-      // Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus, MaxReviewRefusals, func RecordReviewRefusal, func ReviewRefusalFor, type ReviewRefusal, func RecordRefusal, func RefusalFor, func Matches
+      // Exports: OneShotRunBound, func IsCancellationRelease, func HasLiveClaimEra, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus, MaxReviewRefusals, func RecordReviewRefusal, func ReviewRefusalFor, type ReviewRefusal, func RecordRefusal, func RefusalFor
       reviewready = component 'reviewready.go' {
-        description 'No doc comment. Exports: OneShotRunBound, func IsCancellationRelease, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus, MaxReviewRefusals, func RecordReviewRefusal, func ReviewRefusalFor, type ReviewRefusal, func RecordRefusal, func RefusalFor, func Matches'
+        description 'No doc comment. Exports: OneShotRunBound, func IsCancellationRelease, func HasLiveClaimEra, MaxDeadDispatchesPerHead, MaxDispatchLostReleases, MinDispatchMargin, type ReviewReadySpec, MaxRunBound, func RunBoundDuration, func EffectiveMaxConcurrent, func HorizonDuration, func DispatchTimeoutDuration, func EffectiveLabel, type ReviewReadyStatus, MaxReviewRefusals, func RecordReviewRefusal, func ReviewRefusalFor, type ReviewRefusal, func RecordRefusal, func RefusalFor'
       }
 
       // api/v1alpha1/template.go
