@@ -156,11 +156,15 @@ stamps validated/superseded, #569); the discriminator is the same predicate
 the worker branches on (`wf.Spec.ReviewReady != nil`), carried as
 `RunOutcome.ReviewClass`.
 
-The reaper gains the matching guard: a non-review attempt whose runs ALL
-reached a terminal phase is finished, not stuck — it never reaps, even with
-stale evidence. A genuine mid-run loss leaves a `running` (or empty) record
-and still reaps on its own clock; review-class attempts are untouched (the
-gate's machinery owns their lifecycle).
+The reaper gains the matching guard: a non-review attempt whose **latest**
+run reached a terminal phase is finished, not stuck — it never reaps, even
+with stale evidence. A genuine mid-run loss leaves the *latest* record
+`running` (or empty) and still reaps on its own clock; review-class attempts
+are untouched (the gate's machinery owns their lifecycle). "Every record
+terminal" is the wrong test (corrected in PR #917): a ledger tail can carry an
+unclosed record from an episode whose worker died before its outcome landed,
+while later episodes finished green — the forgejo weekly's live tail was
+`running(Nov 1), succeeded(Nov 8), succeeded(Nov 15)`.
 
 **Consequences.** The singleton schedule attempt reads `validated` between
 episodes and `reconciling` only while a run is genuinely in flight. The
