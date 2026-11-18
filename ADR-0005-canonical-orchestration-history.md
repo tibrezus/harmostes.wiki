@@ -124,3 +124,46 @@ totals helpers. Direct log links and run redirects into names compacted
 beyond the 400-deep window return 404 — disclosed loss, acceptable at that
 depth. The envelope byte budget (1MiB estimated, whole-status ≈1.1MB) keeps
 every patch structurally under etcd's 1.5MB request limit.
+
+## Amendment — claimless success finalizes the non-review attempt (#907, 2026-11-17)
+
+The completion rule above ("an attempt ends when its targeted state is
+validated, superseded, or terminally failed — not when the last run finishes")
+was written for the review class, where a deterministic gate validates the
+agent's claims and the claim release stamps the terminal phase (#569). The
+worker applied the same rule to EVERY class: a succeeded run without a
+validated claim left the attempt `reconciling`.
+
+For the **non-review classes** (fork-maintenance, wiki-lint, noop — the
+deterministic, plugin-only graphs) that rule produced a permanent lie:
+
+- The schedule kind resolves to ONE singleton attempt per workflow (same
+  revision → same objective identity → same attempt, forever). Every weekly
+  episode appended a succeeded run, and every episode re-stamped
+  `reconciling`. The wall read these workflows as permanently in-flight.
+- The reaper (#653, bounded by #874's run-evidence skip) eventually stamped
+  `failed / suspected worker loss` over a healthy ledger — a failed-phase
+  attempt whose latest run SUCCEEDED. The #874 skip protected weeklies whose
+  last run was inside the window; a weekly whose last run aged past the
+  window (or a pre-#874 relic) still reaped. Live: five fork-maintenance
+  singletons read `reconciling`, one read `failed` with a succeeded run.
+
+**Decision.** `RecordRunOutcome` now finalizes a succeeded **non-review** run
+to `validated`: the deterministic graph executed to its end — the nodes ARE
+the confirmation, there is no interpretive claim awaiting a gate. The review
+class keeps the old behavior (`reconciling` until the gate's claim release
+stamps validated/superseded, #569); the discriminator is the same predicate
+the worker branches on (`wf.Spec.ReviewReady != nil`), carried as
+`RunOutcome.ReviewClass`.
+
+The reaper gains the matching guard: a non-review attempt whose runs ALL
+reached a terminal phase is finished, not stuck — it never reaps, even with
+stale evidence. A genuine mid-run loss leaves a `running` (or empty) record
+and still reaps on its own clock; review-class attempts are untouched (the
+gate's machinery owns their lifecycle).
+
+**Consequences.** The singleton schedule attempt reads `validated` between
+episodes and `reconciling` only while a run is genuinely in flight. The
+reaper's "suspected worker loss" message now means what it says. Pre-#907
+relics (reconciling with an all-terminal ledger) are protected from further
+reaping; their phase corrects on the next episode's outcome write.
