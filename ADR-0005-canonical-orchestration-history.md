@@ -167,3 +167,33 @@ episodes and `reconciling` only while a run is genuinely in flight. The
 reaper's "suspected worker loss" message now means what it says. Pre-#907
 relics (reconciling with an all-terminal ledger) are protected from further
 reaping; their phase corrects on the next episode's outcome write.
+
+**Completed in PR #915 — the guards that still read the dispatch edge as a
+claim.** Every dispatch stamps `Review{DispatchedAt, DispatchedJob}`: the
+ownership EDGE (#667). Only `ArmClaim` writes a PR pointer. GC's claim-keep
+guard, `SupersedePriorAttempts`, and the reap's release leg all keyed on
+`Review != nil && !Released`, so they classified the edge as a live gate era:
+terminal fork attempts were uncollectable, fork attempts were never
+superseded, and the reap stamped `released` on a review era that never
+existed. `api/v1alpha1.HasLiveClaimEra()` (PR pointer present AND unreleased)
+is now the single definition behind all three, and the finished-ledger skip
+uses it rather than `Review == nil` — the live fork fleet's Review is never
+nil, so a nil test silently skips the very attempts the skip protects.
+
+Two legs the finalize alone does not cover:
+
+- **A `skipped` outcome never terminalizes.** A wake that decided not to run
+  (gate waiting/standdown) records a skip; nothing ran, nothing was
+  confirmed. Terminalizing on a skip would close an objective nothing
+  executed.
+- **`RecordRunStarted` re-opens a terminal deterministic attempt** when a new
+  episode of the same objective identity starts — the #569 revival rule
+  applied to the schedule class. Without it a `validated` standing attempt
+  could be GC-collected while its fresh run is mid-flight, and the wall would
+  render a running sync as done.
+
+The reap's message now names the run that actually wedged (or says the
+objective never executed) instead of reading the object's creation clock as
+the stuck instant — for a recurring schedule attempt that date is weeks
+before the episode that died.
+
