@@ -38,29 +38,54 @@ A typical workflow run produces this trace tree:
 
 ```
 harmostes.controller.reconcile          (controller — root)
-└── harmostes.worker.run                (worker — child via traceparent)
-    ├── node prepare                    (worker — plugin span)
-    │   └── plugin execution
-    ├── node agent                      (worker — agent span)
-    │   ├── agent.turn #1
-    │   │   ├── tool: read
-    │   │   ├── tool: bash
-    │   │   └── tool: edit
-    │   ├── gate attempt #1             (failed)
-    │   ├── agent.turn #2 (feedback)
-    │   │   └── tool: edit
-    │   └── gate attempt #2             (green)
-    ├── dapr.publish                    (worker — Dapr client span)
-    └── node deploy                     (worker — plugin span)
-        └── daprd.runtime.publish       (daprd — child of client span)
+└── dapr.publish                        (controller — Dapr client span)
+    └── daprd.delivery                  (daprd — the pub/sub hop)
+        └── worker.trigger.dispatch     (worker pool — the wake's dispatch decision)
+            └── graph.pipeline.run      (Job pod — child via traceparent)
+                ├── node prepare        (worker — plugin span)
+                │   └── plugin execution
+                ├── node agent          (worker — agent span)
+                │   ├── agent.turn #1
+                │   │   ├── tool: read
+                │   │   ├── tool: bash
+                │   │   └── tool: edit
+                │   ├── gate attempt #1  (failed)
+                │   ├── agent.turn #2 (feedback)
+                │   │   └── tool: edit
+                │   └── gate attempt #2  (green)
+                ├── dapr.publish        (worker — Dapr client span)
+                └── node deploy         (worker — plugin span)
+                    └── daprd.runtime.publish (daprd — child of client span)
 ```
 
 ### Cross-pod trace propagation
 
-The controller stamps a **W3C traceparent** on the worker Job env
-(`HARMOSTES_TRACEPARENT`). The worker's root span is a **child** of the
-controller's reconcile span, so the entire workflow run appears as one
-continuous trace across pods.
+An event-armed wake crosses three pods, and each hop must carry the context or
+the trace breaks in the middle:
+
+1. The **controller** stamps a W3C traceparent on the trigger event it
+   publishes (`publishTrigger`), and Dapr propagates it to the delivery.
+2. The **worker pool** (the consumer) extracts the delivery's `traceparent`
+   and opens `worker.trigger.dispatch` under it — the span that owns the wake
+  's decision: the gate sweep, the capacity check, the Attempt mint, the Job
+   create. It then stamps **its own** traceparent on the dispatched Job env
+   (`HARMOSTES_TRACEPARENT`), so the run nests under the hop that decided it
+   rather than skipping straight to the controller (#928).
+3. The **Job pod** extracts that env var (`ContextWithTraceparent`) and its
+   root span becomes a child of the dispatch span.
+
+Parent selection on the consumer is: the delivery header, then the payload
+stamp (used when the message arrives with no header — published outside Dapr,
+or an older sidecar), then nothing. The fallback matters because the consumer
+pod may be running with telemetry disabled (`OTEL_EXPORTER_OTLP_ENDPOINT`
+unset); in that case its span records nothing and the inherited context is
+passed through unchanged, so the run never loses a link the controller already
+established. Nothing is ever fabricated: with no context anywhere, the dispatch
+is simply the trace root.
+
+The fast-poll reconciliation floor (#556) has no delivery to nest under, so
+each pass opens `worker.fast-poll.sweep` as its root and its dispatches nest
+under it — one trace per pass instead of orphaned dispatches.
 
 ### Dapr client spans
 
