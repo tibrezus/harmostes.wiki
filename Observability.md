@@ -87,6 +87,42 @@ The fast-poll reconciliation floor (#556) has no delivery to nest under, so
 each pass opens `worker.fast-poll.sweep` as its root and its dispatches nest
 under it — one trace per pass instead of orphaned dispatches.
 
+### Which pods can export at all
+
+A traceparent only produces a trace where a **collector** exists. The endpoint
+is one chart decision — `observability.otlpEndpoint` (+ `otlpInsecure`) — and it
+reaches every telemetry-bearing process from that single source:
+
+| Process | How the endpoint arrives | Effect if absent |
+|---|---|---|
+| Controller Deployment | rendered container env (`observability.enabled`) | `observability.Init` is a no-op — no reconcile spans |
+| Worker pool Deployment | rendered container env | no dispatch spans, and the pool's own logs lose `trace_id`/`span_id` |
+| Attempt Job pod | **forwarded by the dispatcher** (#943): parsed once in `DispatchConfigFromEnv`, carried through `JobParams` into `BuildJob`'s env | the run's spans are created against otel's no-op provider — the trace ends at `worker.trigger.dispatch`, one hop short of the work |
+| Plugin/agent child processes | inherited (`extraEnv = os.Environ()`) | plugin self-telemetry (Phase 6b) is inert |
+
+The forwarding is deliberately **not** routed through `jobEnvAllowlist`: that
+list's contract is credentials plus the LLM endpoint, and everything on it is
+re-screened by the fail-closed `spawnSafeEnv` set for armed review sessions.
+A collector address carries no secret material, so forcing it through the
+credential channel would require justifying a non-credential in a
+credentials-only filter — the config channel is the honest one.
+
+An unset endpoint is the inert default: no env is emitted and the Job renders
+byte-identical. The pair is rendered as one contract (the insecure flag rides
+with the endpoint, as `false` when explicitly unset) so the SDK's TLS default is
+decided explicitly rather than inherited from daprd's sidecar annotation.
+
+**Transport security is one knob, everywhere.** `observability.otlpInsecure` is
+rendered on every pod — controller, worker pool, UI, daprd config (`isSecure:
+not otlpInsecure`) — and the dispatcher forwards the pool's value to every
+Attempt Job, sidecar annotation included. A literal `true` on any of those
+sites would split a TLS-collector fleet across two protocols: the exporter
+connects plain gRPC while the collector expects TLS, and the trace simply never
+arrives. The dispatcher parses the flag with `strconv.ParseBool` rather than a
+strict `== "true"` compare, because the OTel SDK itself accepts `True`/`1` —
+a stricter parse would forward `false` to a Job whose pool is insecure.
+CI asserts both knob paths render their documented value.
+
 ### Dapr client spans
 
 The worker emits a client span for every Dapr call (publish, state get/set).
