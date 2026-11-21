@@ -42,20 +42,19 @@ harmostes.controller.reconcile          (controller — root)
     └── daprd.delivery                  (daprd — the pub/sub hop)
         └── worker.trigger.dispatch     (worker pool — the wake's dispatch decision)
             └── graph.pipeline.run      (Job pod — child via traceparent)
-                ├── node prepare        (worker — plugin span)
-                │   └── plugin execution
-                ├── node agent          (worker — agent span)
-                │   ├── agent.turn #1
-                │   │   ├── tool: read
-                │   │   ├── tool: bash
-                │   │   └── tool: edit
-                │   ├── gate attempt #1  (failed)
-                │   ├── agent.turn #2 (feedback)
-                │   │   └── tool: edit
-                │   └── gate attempt #2  (green)
-                ├── dapr.publish        (worker — Dapr client span)
-                └── node deploy         (worker — plugin span)
-                    └── daprd.runtime.publish (daprd — child of client span)
+                ├── graph.node.plugin   (prepare)
+                ├── graph.node.agent
+                │   ├── agent.task      (turn 1 — message SIZE only, never the body)
+                │   │   ├── read        (tool spans, named by the tool)
+                │   │   ├── bash
+                │   │   └── edit
+                │   ├── gate.shell / gate.evaluate  (deterministic gate — failed)
+                │   ├── agent.feedback#1 (feedback turn)
+                │   │   └── edit
+                │   └── gate.evaluate   (green)
+                ├── graph.node.dapr-publish (Dapr client span)
+                │   └── daprd.runtime.publish (daprd — child of client span)
+                └── graph.node.plugin   (deploy)
 ```
 
 ### Cross-pod trace propagation
