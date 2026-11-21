@@ -118,9 +118,17 @@ not otlpInsecure`) — and the dispatcher forwards the pool's value to every
 Attempt Job, sidecar annotation included. A literal `true` on any of those
 sites would split a TLS-collector fleet across two protocols: the exporter
 connects plain gRPC while the collector expects TLS, and the trace simply never
-arrives. The dispatcher parses the flag with `strconv.ParseBool` rather than a
-strict `== "true"` compare, because the OTel SDK itself accepts `True`/`1` —
-a stricter parse would forward `false` to a Job whose pool is insecure.
+arrives.
+
+The flag is read through **one helper**, `observability.InsecureFromEnv`, used by
+every binary and by the dispatcher. Its grammar is the OTel SDK's own —
+`otlptracegrpc`'s `WithBool` is `strings.EqualFold(v, "true")`, so `True`/`TRUE`
+are insecure but `1` is **not**. Anything outside `true`/`false` fails fast at
+boot rather than silently defaulting to secure. Two parsers of one env var is how
+one fleet ends up speaking two protocols: the pool's exporter reads `1` as secure
+while a helper reading it as insecure stamps `true` on every Attempt Job.
+CI asserts both shapes of the rendered decision — the container env **and** the
+`dapr.io/env` sidecar annotation — for `otlpInsecure: false` and `true`.
 CI asserts both knob paths render their documented value.
 
 ### Dapr client spans
