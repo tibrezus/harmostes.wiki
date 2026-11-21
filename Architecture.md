@@ -1501,7 +1501,7 @@ mount, template-count-agnostic.
       }
 
       // internal/observability/observability.go
-      // Exports: ShutdownTimeout, type Config, type ShutdownFunc, func Init, func Tracer, func Meter, func WithWorkflow, func WorkflowFrom, func ShutdownWithTimeout
+      // Exports: ShutdownTimeout, type Config, func InsecureFromEnv, type ShutdownFunc, func Init, func Tracer, func Meter, func WithWorkflow, func WorkflowFrom, func ShutdownWithTimeout
       observability = component 'observability.go' {
         description 'Package observability owns harmostess OpenTelemetry lifecycle: OTLP exporter
 setup, global tracer/meter providers, W3C traceparent propagation, resource
