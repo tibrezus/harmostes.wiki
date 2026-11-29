@@ -49,22 +49,29 @@ kubectl -n harmostes-dev get pods -w
 ### Per-PR preview environments (the automated path, k8s-config#40)
 
 Label a kernel PR `preview` and k8s-config's ResourceSet provisions
-`harmostes-pr<id>` automatically: one vela Application (valkey + the PR's
-chart rendered from the repo at the PR SHA, with the PR's images from the
-preview-artifacts workflow). **External URL: `harmostes-pr<id>.dev.rezus.cloud`**
+`harmostes-pr<id>` automatically: plain ResourceSet-owned objects (valkey
+Deployment/Service + a flux-system GitRepository pinned to the PR SHA +
+the HelmRelease rendering the PR's chart, with the PR's images from the
+preview-artifacts workflow) — the fleet pattern, **no KubeVela wrapper**
+(harmostes#969: a vela-owned HelmRelease sits outside the ResourceSet
+inventory, so GC deleted it only after the namespace entered Terminating,
+where helm-controller never reconciles it — every teardown wedged on the
+uncleared finalizer). **External URL: `harmostes-pr<id>.dev.rezus.cloud`**
 (wildcard TLS via the gateway's preview listener — production Let's Encrypt
-since k8s-config#40/!186). Identity is the app's header-credential: pages
-401 without `X-Harmostes-Dev-User` (owner-scoped gate holds publicly);
-writes additionally require the env's `devWrite` (on for previews).
-Closing the PR GCs the whole namespace. See ADR-0012 §8
-(ephemeral-environment amendment); the Flux root below remains the
-standing manual environment.
+since k8s-config#40/!186). The default posture is a **read-only view of
+prod** (`ui.viewNamespace` + `ui.readOnly` + `ui.readOnlyAs`): anonymous
+visitors see the owner's live fleet, every mutating route refuses; the
+dev-header identity path coexists for envs that flip `devWrite` without
+`readOnly`. Closing the PR GCs the whole namespace — the HelmRelease
+terminates FIRST (flux-operator's staged GC), then the namespace. See
+ADR-0012 §8 (ephemeral-environment amendments); the Flux root below
+remains the standing manual environment.
 
 ## Verify
 
 ```bash
-# The Application reports healthy
-kubectl -n harmostes-dev get application harmostes-dev
+# The HelmRelease reports healthy (dev is a plain HelmRelease — no vela)
+kubectl -n harmostes-dev get helmrelease harmostes-dev
 
 # The UI (no public route — deliberately internal)
 kubectl -n harmostes-dev port-forward svc/harmostes-ui 18083:8083 &

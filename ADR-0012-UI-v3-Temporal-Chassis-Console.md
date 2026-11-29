@@ -43,6 +43,27 @@ clobber the cluster's CRDs; CRD-changing PRs reach full fidelity after
 they land on main. `harmostes-dev` remains the standing manual
 environment (Flux root) alongside the preview fleet.
 
+**Preview teardown amendment (2026-11-29, harmostes#969 + k8s-config
+!384):** the sanctioned preview form is now the **fleet pattern — plain
+ResourceSet-owned objects, no KubeVela wrapper at all** (valkey
+Deployment/Service + a flux-system GitRepository pinned to the PR SHA +
+the HelmRelease). The 2026-09-13 amendment's first-class `helm` component
+is retired: its emitted HelmRelease sits OUTSIDE the ResourceSet
+inventory, and flux-operator's staged GC (`deleteAllStaged`) deletes
+inventory Flux objects first-and-waits, then native objects — so the
+vela Application and the Namespace were deleted in the same batch, the
+namespace entered Terminating at the instant vela began deleting the
+HelmRelease, and helm-controller never reconciles an HR in a Terminating
+namespace: its finalizer was never cleared and EVERY teardown wedged
+(reproduced deterministically twice; unstick = manual finalizer strip).
+With the HR as a direct inventory member it is deleted while the
+namespace is still Active and unwinds normally — the rezuscloud/rhesadox
+previews' 151-day clean-GC record is the empirical proof. The vendored
+fluxcd-addon ComponentDefinition is deleted (no other cluster consumer).
+The 2026-09-11 double-lifecycle-owner finding thus generalizes: for
+previews, ANY vela wrapper around Flux objects is forbidden — the
+ResourceSet inventory is the single lifecycle owner.
+
 ## Context
 
 The v2 console observes well — wall, runs spine, run detail with live
