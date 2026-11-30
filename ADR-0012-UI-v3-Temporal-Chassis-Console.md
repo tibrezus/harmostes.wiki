@@ -44,25 +44,38 @@ they land on main. `harmostes-dev` remains the standing manual
 environment (Flux root) alongside the preview fleet.
 
 **Preview teardown amendment (2026-11-29, harmostes#969 + k8s-config
-!384):** the sanctioned preview form is now the **fleet pattern — plain
-ResourceSet-owned objects, no KubeVela wrapper at all** (valkey
+!384/!390):** the sanctioned preview form is the **fleet pattern — plain
+ResourceSet-owned objects, no KubeVela wrapper** (valkey
 Deployment/Service + a flux-system GitRepository pinned to the PR SHA +
 the HelmRelease). The 2026-09-13 amendment's first-class `helm` component
-is retired: its emitted HelmRelease sits OUTSIDE the ResourceSet
-inventory, and flux-operator's staged GC (`deleteAllStaged`) deletes
-inventory Flux objects first-and-waits, then native objects — so the
-vela Application and the Namespace were deleted in the same batch, the
-namespace entered Terminating at the instant vela began deleting the
-HelmRelease, and helm-controller never reconciles an HR in a Terminating
-namespace: its finalizer was never cleared and EVERY teardown wedged
-(reproduced deterministically twice; unstick = manual finalizer strip).
-With the HR as a direct inventory member it is deleted while the
-namespace is still Active and unwinds normally — the rezuscloud/rhesadox
-previews' 151-day clean-GC record is the empirical proof. The vendored
-fluxcd-addon ComponentDefinition is deleted (no other cluster consumer).
-The 2026-09-11 double-lifecycle-owner finding thus generalizes: for
-previews, ANY vela wrapper around Flux objects is forbidden — the
-ResourceSet inventory is the single lifecycle owner.
+is retired: its emitted HelmRelease sat OUTSIDE the ResourceSet
+inventory, so GC deleted Application + Namespace in one native batch and
+the teardown depended on vela's tracker racing the namespace controller.
+The vendored fluxcd-addon ComponentDefinition is deleted (no other
+cluster consumer).
+
+**The actual wedge (proven by goroutine dump, same issue):** the fleet
+flip alone did not fix teardown — every close still burned exactly
+`spec.timeout` (10m) before self-healing. The chart renders its own
+Namespace unconditionally, so helm v4's uninstall (StatusWatcherStrategy)
+waited for EVERY manifest object to be deleted — including the namespace
+the HelmRelease lives in. Circular wait: the ns cannot terminate until
+the HR inside it is gone; the HR's finalizer is only removed after the
+uninstall returns; the uninstall waits on the ns. Three live
+reproductions, each exiting at deletion+10m01s with the namespace as the
+only surviving manifest object. Fix: `spec.uninstall.disableWait: true`
+on the preview HelmRelease (!390) — the ResourceSet owns the namespace
+and GC destroys it; graceful release-object deletion is the namespace
+teardown's job. The fleet charts (rezuscloud/rhesadox) render no
+namespace and never hit this; the harmostes chart's unconditional
+namespace template is a kernel follow-up (#975 — the same circle bounds
+any prod/dev uninstall). The earlier "helm-controller never reconciles
+an HR in a Terminating namespace" reading was WRONG (the deletion
+reconcile runs; it blocks inside the uninstall wait), as was "the
+finalizer is never cleared" (it clears at the timeout). The
+2026-09-11 double-lifecycle-owner finding still stands for the wrapper
+question: for previews, ANY vela wrapper around Flux objects is
+forbidden — the ResourceSet inventory is the single lifecycle owner.
 
 ## Context
 

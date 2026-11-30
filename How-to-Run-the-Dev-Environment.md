@@ -53,10 +53,13 @@ Label a kernel PR `preview` and k8s-config's ResourceSet provisions
 Deployment/Service + a flux-system GitRepository pinned to the PR SHA +
 the HelmRelease rendering the PR's chart, with the PR's images from the
 preview-artifacts workflow) — the fleet pattern, **no KubeVela wrapper**
-(harmostes#969: a vela-owned HelmRelease sits outside the ResourceSet
-inventory, so GC deleted it only after the namespace entered Terminating,
-where helm-controller never reconciles it — every teardown wedged on the
-uncleared finalizer). **External URL: `harmostes-pr<id>.dev.rezus.cloud`**
+(harmostes#969: the vela-emitted HelmRelease sat outside the ResourceSet
+inventory, so GC deleted it in the same batch as the namespace). The
+chart also renders its own Namespace, which made helm's uninstall wait
+on the namespace itself — a circular wait burning the 10m timeout on
+every teardown; the preview HelmRelease carries
+`uninstall.disableWait: true` (the ResourceSet owns the namespace and GC
+destroys it). **External URL: `harmostes-pr<id>.dev.rezus.cloud`**
 (wildcard TLS via the gateway's preview listener — production Let's Encrypt
 since k8s-config#40/!186). The default posture is a **read-only view of
 prod** (`ui.viewNamespace` + `ui.readOnly` + `ui.readOnlyAs`): anonymous
