@@ -63,13 +63,19 @@ the HelmRelease lives in. Circular wait: the ns cannot terminate until
 the HR inside it is gone; the HR's finalizer is only removed after the
 uninstall returns; the uninstall waits on the ns. Three live
 reproductions, each exiting at deletion+10m01s with the namespace as the
-only surviving manifest object. Fix: `spec.uninstall.disableWait: true`
-on the preview HelmRelease (!390) — the ResourceSet owns the namespace
-and GC destroys it; graceful release-object deletion is the namespace
-teardown's job. The fleet charts (rezuscloud/rhesadox) render no
-namespace and never hit this; the harmostes chart's unconditional
-namespace template is a kernel follow-up (#975 — the same circle bounds
-any prod/dev uninstall). The earlier "helm-controller never reconciles
+only surviving manifest object. Fix, in two layers: (1) the kernel chart's
+Namespace carries `helm.sh/resource-policy: keep` (#975 → PR #984, chart
+1.11.23), which helm's uninstall filters out of the delete/wait list and its
+upgrade prune skips (the prune reads the LIVE annotation); (2) the preview
+ResourceSet renders the Namespace and the chart does NOT (`namespaceCreate:
+false`) — one lifecycle owner. `spec.uninstall.disableWait: true` remains as a
+belt-and-suspenders. Live acceptance: helm-owned preview GC 289s; single-owner
+preview GC 157s with uninstall completing 1s after the HR deletion (RSIP poll
+dominates the rest). The fleet charts (rezuscloud/rhesadox) never rendered a
+namespace; the harmostes chart now gates it (#975). A second audit finding:
+the same-name chart Namespace also overwrote the ResourceSet's labels
+(`managed-by: Helm`, `instance: harmostes`) — proof of the double writer,
+fixed by the gate. The earlier "helm-controller never reconciles
 an HR in a Terminating namespace" reading was WRONG (the deletion
 reconcile runs; it blocks inside the uninstall wait), as was "the
 finalizer is never cleared" (it clears at the timeout). The

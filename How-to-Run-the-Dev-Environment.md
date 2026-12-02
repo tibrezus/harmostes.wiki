@@ -55,11 +55,13 @@ the HelmRelease rendering the PR's chart, with the PR's images from the
 preview-artifacts workflow) — the fleet pattern, **no KubeVela wrapper**
 (harmostes#969: the vela-emitted HelmRelease sat outside the ResourceSet
 inventory, so GC deleted it in the same batch as the namespace). The
-chart also renders its own Namespace, which made helm's uninstall wait
-on the namespace itself — a circular wait burning the 10m timeout on
-every teardown; the preview HelmRelease carries
-`uninstall.disableWait: true` (the ResourceSet owns the namespace and GC
-destroys it). **External URL: `harmostes-pr<id>.dev.rezus.cloud`**
+chart must NOT render its Namespace either: `namespaceCreate: false` (chart
+1.11.23, harmostes#975/#984) — the ResourceSet is the single lifecycle owner,
+and helm never claims, prunes or waits on the namespace. Defense in depth: the
+ResourceSet Namespace carries `helm.sh/resource-policy: keep`, which helm's
+uninstall filters out of the delete/wait list (the #969 circular wait) and its
+upgrade prune skips (live-annotation read). `uninstall.disableWait: true` stays
+as a belt-and-suspenders. **External URL: `harmostes-pr<id>.dev.rezus.cloud`**
 (wildcard TLS via the gateway's preview listener — production Let's Encrypt
 since k8s-config#40/!186). The default posture is a **read-only view of
 prod** (`ui.viewNamespace` + `ui.readOnly` + `ui.readOnlyAs`): anonymous
