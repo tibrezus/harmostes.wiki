@@ -7,6 +7,12 @@
 harmostes <command> [subcommand] [flags]
 ```
 
+> **Generated (ADR-0025):** the command inventory, verb sets, and usage
+> text render from the ops surface registry — `internal/ops/registry.go`.
+> A resource added to the API without a surface turns the conformance
+> suite red; commands appear when the registry grows, hand-editing help
+> text is drift.
+
 Global flags (valid on every command, before or after the noun — last one
 wins):
 
@@ -49,6 +55,21 @@ unconsumed; `lastProcessedRevision` mirrors `status.lastProcessedRevision`.
 | Command | Effect |
 |---|---|
 | `template list` | WorkflowTemplates: name, prepare plugin, agent identity (skill path, else model id, else `—no agent—`), deploy plugin, age; sorted by name |
+| `template get <name>` | one template: description, prepare/agent/deploy identity, and the **declared scope params** (the instance-config surface the UI form renders from) |
+
+## `connectionprofile` — external systems
+
+| Command | Effect |
+|---|---|
+| `connectionprofile list` | profiles: host family, API base URL, auth transport, age; sorted by name |
+| `connectionprofile get <name>` | one profile in full — webhook verify mode + secret **name** (contents stay in the store, never in the output) |
+
+## `agentprofile` — agent environments
+
+| Command | Effect |
+|---|---|
+| `agentprofile list` | profiles: pinned harness runtime, universal extension count, model-window count, age |
+| `agentprofile get <name>` | one profile in full |
 
 ## `mcp`
 

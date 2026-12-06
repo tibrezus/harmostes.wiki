@@ -1,6 +1,8 @@
 # MCP Tools Reference
 
-> **Reference** — the eight tools served by `harmostes mcp`. Facts only;
+> **Reference** — the tools served by `harmostes mcp` (generated from the
+> ops surface registry, [ADR-0025](./ADR-0025-The-Surface-Is-Generated-From-The-Ops-Registry) —
+> one tool per resource × verb). Facts only;
 > setup lives in [How-to: Connect Agents via MCP](./How-to-Connect-Agents-via-MCP).
 
 Server: stdio, newline-delimited JSON-RPC (official MCP go-sdk), server
@@ -84,6 +86,33 @@ List WorkflowTemplates (what can run). No arguments.
 Returns `[TemplateSummary]`: `name`, `description?`, `prepare` (plugin
 name), `agent` (skill path, else model id, else `—no agent—`), `deploy`
 (plugin name), `age`. Sorted by name.
+
+## template_get
+
+One template in full. Arguments: `name` (required).
+
+Returns `TemplateDetail`: the summary plus `scope[]` — the declared
+instance-config params (`name`, `kind`, `label?`, `description?`) the UI
+form renders from.
+
+## connectionprofile_list / connectionprofile_get
+
+External-system profiles. `list` takes no arguments; `get` takes `name`
+(required).
+
+Returns `[ConnectionProfileSummary]` / one summary: `name`,
+`hostFamily?`, `apiBaseUrl?`, `webBaseUrl?`, `authTransport?`,
+`webhookVerify?`, `webhookSecret?` — the secret **name**, never its
+contents — and `age`. Sorted by name.
+
+## agentprofile_list / agentprofile_get
+
+Agent environments. `list` takes no arguments; `get` takes `name`
+(required).
+
+Returns `[AgentProfileSummary]` / one summary: `name`, `harness?`
+(pinned runtime, e.g. `pi@1.3.0`), `extensions` (universal-set count),
+`models` (time-windowed schedule count), `age`. Sorted by name.
 
 ## Configuring the server
 

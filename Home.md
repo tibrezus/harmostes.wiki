@@ -129,6 +129,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0022 — The Lineage Carries the Trace, Not the Transcript](./ADR-0022-The-Lineage-Carries-The-Trace-Not-The-Transcript)
 - [ADR-0023 — The Fleet Is Decode-Bound: Thinking Is a Bounded Budget](./ADR-0023-The-Fleet-Is-Decode-Bound-Thinking-Is-A-Bounded-Budget)
 - [ADR-0024 — One Ops Core, Three Surfaces](./ADR-0024-One-Ops-Core-Three-Surfaces)
+- [ADR-0025 — The Surface Is Generated From The Ops Registry](./ADR-0025-The-Surface-Is-Generated-From-The-Ops-Registry)
 
 ## Legacy & reference docs
 
