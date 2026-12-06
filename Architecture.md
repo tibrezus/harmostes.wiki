@@ -168,15 +168,15 @@ graph TB
     comp_github_com_tibrezus_harmostes_api_v1alpha1_workflowtemplate_types_go["`workflowtemplate_types.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_cmd_harmostes["`github.com/tibrezus/harmostes/cmd/harmostes (executable)`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_attempt_go["`attempt.go`"]
     comp_github_com_tibrezus_harmostes_cmd_harmostes_globals_go["`globals.go`"]
     comp_github_com_tibrezus_harmostes_cmd_harmostes_main_go["`main.go`"]
     comp_github_com_tibrezus_harmostes_cmd_harmostes_mcp_go["`mcp.go`"]
     comp_github_com_tibrezus_harmostes_cmd_harmostes_output_go["`output.go`"]
     comp_github_com_tibrezus_harmostes_cmd_harmostes_parse_go["`parse.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_template_go["`template.go`"]
+    comp_github_com_tibrezus_harmostes_cmd_harmostes_render_go["`render.go`"]
+    comp_github_com_tibrezus_harmostes_cmd_harmostes_resource_go["`resource.go`"]
+    comp_github_com_tibrezus_harmostes_cmd_harmostes_verbs_go["`verbs.go`"]
     comp_github_com_tibrezus_harmostes_cmd_harmostes_version_go["`version.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_workflow_go["`workflow.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_cmd_harmostes_agent["`github.com/tibrezus/harmostes/cmd/harmostes-agent (executable)`"]
     comp_github_com_tibrezus_harmostes_cmd_harmostes_agent_main_go["`main.go`"]
@@ -261,6 +261,7 @@ graph TB
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_ops["`github.com/tibrezus/harmostes/internal/ops (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_ops_ops_go["`ops.go`"]
+    comp_github_com_tibrezus_harmostes_internal_ops_registry_go["`registry.go`"]
   end
   subgraph comp_github_com_tibrezus_harmostes_internal_piargs["`github.com/tibrezus/harmostes/internal/piargs (package_library)`"]
     comp_github_com_tibrezus_harmostes_internal_piargs_piargs_go["`piargs.go`"]
@@ -675,6 +676,7 @@ graph TB
 graph TB
   subgraph HarmostesGithubComTibrezusHarmostesInternalOps["`github.com/tibrezus/harmostes/internal/ops`"]
     HarmostesGithubComTibrezusHarmostesInternalOps.Ops@{ shape: rectangle, label: "ops.go" }
+    HarmostesGithubComTibrezusHarmostesInternalOps.Registry@{ shape: rectangle, label: "registry.go" }
   end
 ```
 
@@ -1038,7 +1040,7 @@ tables are the human projection of the same data. One ops core, no drift.
 
 Exit codes: 0 ok  1 error  2 usage.'
       }
-      // 8 file(s) without doc comments or exports: attempt.go, globals.go, mcp.go, output.go, parse.go, template.go, version.go, workflow.go
+      // 8 file(s) without doc comments or exports: globals.go, mcp.go, output.go, parse.go, render.go, resource.go, verbs.go, version.go
     }
 
     // RIG comp-4: github.com/tibrezus/harmostes/cmd/harmostes-agent (executable, go)
@@ -1599,7 +1601,7 @@ a short-lived worker Job flushes its telemetry before os.Exit.'
 
     // RIG comp-22: github.com/tibrezus/harmostes/internal/ops (package_library, go)
     githubComTibrezusHarmostesInternalOps = container 'github.com/tibrezus/harmostes/internal/ops' {
-      description 'RIG comp-22: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1.'
+      description 'RIG comp-22: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1.'
 
       // internal/ops/ops.go
       // Exports: ErrNotFound, type Config, type Core, func New, func NewWithClient, func Namespace, type WorkflowSummary, type AttemptSummary, type AttemptDetail, type RunSummary, type NodeSummary, type TemplateSummary, type LogResult, func ListWorkflows, func GetWorkflow, func TriggerWorkflow, func ListAttempts, func GetAttempt, func WaitAttempt, func AttemptLogs
@@ -1618,6 +1620,27 @@ Bounds respected (AGENTS.md): the core adds no decision values (models,
 windows, budgets stay in k8s-config); it is kubeconfig-driven only -
 no Dapr, no timeline store, no in-cluster identity (a laptop tool
 reads what its kubeconfig can see, nothing more).'
+      }
+
+      // internal/ops/registry.go
+      // Exports: type Capability, func MCPTool, func CLIPath, func Capabilities, func Nouns, func VerbsFor, func Lookup, func HelpLines
+      registry = component 'registry.go' {
+        description 'Registry: the tracked surface contract (issue #996 arc 2, ADR-0025).
+
+The harmostes API surface is CRD-shaped - every resource the scheme
+registers (api/v1alpha1.addKnownTypes) is an "endpoint" in the
+Kubernetes-native sense, and every Capability here is its surface
+operation. This table is the SINGLE SOURCE the CLI help text, the CLI
+verb validation, and the MCP tool registration generate from; nothing
+hand-copies it.
+
+Hand-in-hand is enforced by tests, not hope:
+- internal/ops/registry_test.go proves scheme  registry coherence:
+a resource added to addKnownTypes WITHOUT a Capability here turns
+the suite red (generative residue - implement the verbs or declare
+the resource NotSurfaced with a reason, deliberately).
+- cmd/harmostes tests prove MCP tools == registry and CLI dispatch ==
+...'
       }
     }
 
