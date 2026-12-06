@@ -6,6 +6,8 @@
 
 **How-to guides**
 - [Managing Workflows](./Managing-Workflows)
+- [Operate with the CLI](./How-to-Operate-with-the-CLI)
+- [Connect Agents via MCP](./How-to-Connect-Agents-via-MCP)
 - [Webhook Triggers](./Webhook-Triggers)
 - [Deployment](./Deployment)
 - [Credentials](./Credential-Management)
@@ -24,6 +26,8 @@
 - [Workflow Catalog](./Workflow-Catalog)
 - [Templates & Instances](./Templates-and-Instances)
 - [Workflow CRD](./Workflow-CRD-Reference)
+- [CLI Reference](./CLI-Reference)
+- [MCP Tools Reference](./MCP-Tools-Reference)
 - [Node Types](./Node-Type-Reference)
 - [Plugins](./Plugins)
 - [Gate Catalog](./Gate-Catalog)

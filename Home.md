@@ -34,6 +34,8 @@ Task-oriented recipes for specific goals.
 | Page | What it covers |
 |---|---|
 | [**Managing Workflows**](./Managing-Workflows) | Create, deploy, trigger, monitor, and remove workflows (step-by-step) |
+| [**Operate with the CLI**](./How-to-Operate-with-the-CLI) | Install and drive the fleet with the `harmostes` CLI — trigger, follow attempts, read logs |
+| [**Connect Agents via MCP**](./How-to-Connect-Agents-via-MCP) | Serve the fleet to any MCP host (pi, …) — the ops core as tools |
 | [**Webhook Triggers**](./Webhook-Triggers) | Event-driven triggers (eliminate the 5-minute poll delay) |
 | [**Deployment**](./Deployment) | Helm chart values, GitOps (Flux), atomic release model |
 | [**Credential Management**](./Credential-Management) | Secrets, Dapr secret store, per-user tokens, ExternalSecrets |
@@ -57,6 +59,8 @@ Technical description of the machinery. No instruction — just facts.
 |---|---|
 | [**Templates and Instances**](./Templates-and-Instances) | The two CRDs: WorkflowTemplate (logic + scope schema) ↔ Workflow (thin instance) — fields and merge semantics |
 | [**Workflow CRD Reference**](./Workflow-CRD-Reference) | Every field of the Workflow spec (instance fields + declarative form) |
+| [**CLI Reference**](./CLI-Reference) | Every `harmostes` command, flag, and exit code |
+| [**MCP Tools Reference**](./MCP-Tools-Reference) | The eight tools served by `harmostes mcp` |
 | [**WorkflowTemplate CRD**](./Graph-Native-Workflows) | The graph model, nodes, edges, edge conditions |
 | [**Node Type Reference**](./Node-Type-Reference) | All node types with config schemas and examples |
 | [**Plugins**](./Plugins) | The plugin contract, writing plugins, reference plugins |
@@ -124,6 +128,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0011 — Helm-Chart-Owned Deployment *(Amended 2026-10-25: configuration is deployment-owned)*](./ADR-0011-Helm-Chart-Owned-Deployment)
 - [ADR-0022 — The Lineage Carries the Trace, Not the Transcript](./ADR-0022-The-Lineage-Carries-The-Trace-Not-The-Transcript)
 - [ADR-0023 — The Fleet Is Decode-Bound: Thinking Is a Bounded Budget](./ADR-0023-The-Fleet-Is-Decode-Bound-Thinking-Is-A-Bounded-Budget)
+- [ADR-0024 — One Ops Core, Three Surfaces](./ADR-0024-One-Ops-Core-Three-Surfaces)
 
 ## Legacy & reference docs
 

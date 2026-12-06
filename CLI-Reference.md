@@ -1,0 +1,70 @@
+# CLI Reference
+
+> **Reference** — every `harmostes` command, flag, and exit code. Facts
+> only; the walkthrough lives in [How-to: Operate with the CLI](./How-to-Operate-with-the-CLI).
+
+```
+harmostes <command> [subcommand] [flags]
+```
+
+Global flags (valid on every command, before or after the noun — last one
+wins):
+
+| Flag | Meaning |
+|---|---|
+| `-n, --namespace string` | namespace to operate in (default: kubeconfig context) |
+| `--context string` | kubeconfig context (default: current) |
+| `--kubeconfig string` | kubeconfig path (default: `$KUBECONFIG` / `~/.kube/config`) |
+| `-o, --output table\|json` | output format (default `table`; `json` emits the same structs the [MCP tools](./MCP-Tools-Reference) serve) |
+
+Exit codes: `0` ok · `1` error (message on stderr; not-found is a clean
+`not found: <kind> "<name>" in namespace "<ns>"`) · `2` usage.
+
+Access is kubeconfig-driven: the CLI sees what the kubeconfig sees —
+[scoping](./How-to-Connect-Agents-via-MCP#scoping-is-kubeconfig-scoping)
+is kubeconfig scoping. No decision values live in the CLI (AGENTS.md).
+
+## `workflow` — instances (what runs)
+
+| Command | Effect |
+|---|---|
+| `workflow list` | all workflows: name, template, mode (`graph\|declarative`), gate, **trigger-pending**, last run, age; sorted by name |
+| `workflow get <name>` | one workflow's full summary (adds owner, source kind, last processed revision, status message) |
+| `workflow trigger <name>` | arms `harmostes.dev/trigger-revision` = `manual-<unixnano>`; prints the revision. The controller consumes it (wakes, records, deletes the annotation) — `workflow get` shows `trigger: pending` until then. Two triggers in the same second both fire. |
+
+JSON notes: `triggerPending` is `true` while an annotation sits
+unconsumed; `lastProcessedRevision` mirrors `status.lastProcessedRevision`.
+
+## `attempt` — the canonical history (ADR-0005)
+
+| Command | Effect |
+|---|---|
+| `attempt list [workflow]` | attempts, newest activity first; phase (`reconciling\|validated\|superseded\|failed`), objective kind, targeted state, total runs (live tail + compacted), message |
+| `attempt get <name>` | detail: objective (kind → targeted state), primary subject (`binding/object`), desired outcome, recorded runs (started/ended), node-result envelopes (one-line summaries; full text in the CR), evidence count, compaction note when history was truncated (#289) |
+| `attempt logs <attempt> <run> [--tail N]` | run's log tail (default 200, `--tail 0` = all). Header line: pod, container, exit code when terminated. A recycled pod (Job-per-attempt GC) prints a `pod recycled …` pointer to the UI session drawer instead — the transcript persists in the state store. A run name not recorded on the attempt is refused (`not recorded`) — forged names never reach pod logs |
+| `attempt wait <name> [--timeout 30m] [--interval 3s]` | poll until terminal phase; prints final state (JSON with `-o json`, even on timeout). Timeout exits 1 naming the phase it stalled in. `--timeout`/`--interval` are interface defaults of the CLI, not fleet decisions |
+
+## `template` — what can run
+
+| Command | Effect |
+|---|---|
+| `template list` | WorkflowTemplates: name, prepare plugin, agent identity (skill path, else model id, else `—no agent—`), deploy plugin, age; sorted by name |
+
+## `mcp`
+
+| Command | Effect |
+|---|---|
+| `mcp [-n ns] [--context ctx] [--kubeconfig path]` | serve the [MCP tools](./MCP-Tools-Reference) over stdio until the client disconnects; takes no positional args |
+
+## `version`
+
+Prints `harmostes <version> (<commit>, <buildtime>)` — ldflags-injected
+by the release machine.
+
+## Data model in one line
+
+`WorkflowTemplate` (logic) → `Workflow` (instance; trigger) →
+`Attempt` (one objective identity; runs, node envelopes) →
+`RunRecord` (one job; pod). Fields:
+[Workflow CRD Reference](./Workflow-CRD-Reference),
+[Templates and Instances](./Templates-and-Instances).
