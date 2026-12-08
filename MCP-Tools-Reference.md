@@ -95,24 +95,32 @@ Returns `TemplateDetail`: the summary plus `scope[]` — the declared
 instance-config params (`name`, `kind`, `label?`, `description?`) the UI
 form renders from.
 
-## connectionprofile_list / connectionprofile_get
+## connectionprofile_list
 
-External-system profiles. `list` takes no arguments; `get` takes `name`
-(required).
+List external-system profiles. No arguments.
 
-Returns `[ConnectionProfileSummary]` / one summary: `name`,
+Returns `[ConnectionProfileSummary]`, sorted by name: `name`,
 `hostFamily?`, `apiBaseUrl?`, `webBaseUrl?`, `authTransport?`,
 `webhookVerify?`, `webhookSecret?` — the secret **name**, never its
-contents — and `age`. Sorted by name.
+contents — and `age`.
 
-## agentprofile_list / agentprofile_get
+## connectionprofile_get
 
-Agent environments. `list` takes no arguments; `get` takes `name`
-(required).
+One profile in full. Arguments: `name` (required). Returns one
+`ConnectionProfileSummary` (same shape as the list above).
 
-Returns `[AgentProfileSummary]` / one summary: `name`, `harness?`
+## agentprofile_list
+
+List agent environments. No arguments.
+
+Returns `[AgentProfileSummary]`, sorted by name: `name`, `harness?`
 (pinned runtime, e.g. `pi@1.3.0`), `extensions` (universal-set count),
-`models` (time-windowed schedule count), `age`. Sorted by name.
+`models` (time-windowed schedule count), `age`.
+
+## agentprofile_get
+
+One agent environment in full. Arguments: `name` (required). Returns
+one `AgentProfileSummary` (same shape as the list above).
 
 ## Configuring the server
 
