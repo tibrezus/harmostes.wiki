@@ -121,3 +121,41 @@ version number follow the RELEASE's weight, not one commit's prefix.
 
 **Migration note.** v1.11.0 itself stays (already tagged and deployed); the
 next automatic cut is `1.11.1` regardless of commit types.
+
+## Amendment 2026-12-08 — the gate is push/dispatch-driven; label events are gone
+
+Live finding (#1016): every *Release Please* run on the `pull_request_target`
+/`labeled` trigger concluded `startup_failure` with **zero jobs, no logs**.
+Root cause is a GitHub platform change, not the workflow: since **2026-12-02**
+GitHub **blocks `pull_request_target` by default in public repositories**
+(changelog 2026-11-02; Nov 9 / Nov 16 test windows, permanent Dec 2) —
+blocked runs fail before any job starts and **cannot be re-run**. The fleet
+PAT cannot manage Actions event policies either (`administration:write`
+required; the token carries repo/workflow/packages scopes).
+
+**Decision.** Remove the label trigger entirely rather than re-allow it:
+the gate was already **idempotent on every push to main** and *reads* the
+release PR's labels itself — the `labeled` event was redundancy, never a
+requirement. The unlock procedure for a held minor is therefore:
+
+```bash
+# 1. owner adds the label (the decision, unchanged)
+gh pr edit <release-pr> --add-label minor-approved   # or the API labels route
+# 2. fire the gate now (optional — the next merge to main carries it too)
+gh workflow run release-please.yml --ref main
+```
+
+`workflow_dispatch` is promoted from "manual re-run hook" to a first-class
+part of the release ceremony; the gate's HOLD comment posts these commands
+so the next owner doesn't have to know them from memory (v1.12.0 shipped
+only because the operator remembered the dispatch hook while the primary
+path was silently dead).
+
+**Consequences.** Minors gain a two-step unlock instead of one (label +
+fire) — the extra step is a `gh` invocation, and any release-adjacent merge
+to main unlocks anyway. Blocked `pull_request_target` machinery must NOT be
+re-added to any harmostes workflow: the fleet's repos are public, and
+no workflow here needs fork-code-with-secrets execution (the pwn-request
+pattern GitHub's change protects against). If GitHub ever re-allows the
+event by default, the dispatch path stays — one mechanism, already proven
+on a real minor (v1.12.0).
