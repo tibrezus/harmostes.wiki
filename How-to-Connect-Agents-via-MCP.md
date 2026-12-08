@@ -4,10 +4,38 @@
 > the harmostes fleet: the same operations as the CLI, served as tools.
 
 The `harmostes mcp` subcommand turns the [ops core](./ADR-0024-One-Ops-Core-Three-Surfaces)
-into an MCP server over stdio. Eight tools
+into an MCP server over stdio. Thirteen tools
 ([reference](./MCP-Tools-Reference)); one binary; kubeconfig scoping.
 
-## Configure in pi
+## Install without a Go toolchain: the npm rail
+
+The MCP surface ships on the standard distribution rail
+([ADR-0026](./ADR-0026-MCP-Distribution-Rail)): `@tibrezus/harmostes`
+plus per-platform binary packages (`@tibrezus/harmostes-{linux,darwin}-{x64,arm64}`,
+esbuild-style `optionalDependencies` — only your platform downloads). Published
+from the release tag with provenance; listed in the MCP Registry as
+`io.github.tibrezus/harmostes` (the Registry's namespace rule — GitHub auth
+grants `io.github.<user>/*`; bare names are illegal).
+
+```bash
+npx -y @tibrezus/harmostes mcp -n harmostes   # zero host setup
+```
+
+An `mcp.json` / `pi.json` entry that needs no host PATH at all:
+
+```json
+{
+  "mcpServers": {
+    "harmostes": {
+      "command": "npx",
+      "args": ["-y", "@tibrezus/harmostes", "mcp", "-n", "harmostes"]
+    }
+  }
+}
+```
+
+Where a released binary is already on PATH, use it directly — it is the
+same artifact the npm packages carry:
 
 ```bash
 pi mcp add harmostes -- harmostes mcp -n harmostes

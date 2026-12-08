@@ -130,6 +130,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0023 — The Fleet Is Decode-Bound: Thinking Is a Bounded Budget](./ADR-0023-The-Fleet-Is-Decode-Bound-Thinking-Is-A-Bounded-Budget)
 - [ADR-0024 — One Ops Core, Three Surfaces](./ADR-0024-One-Ops-Core-Three-Surfaces)
 - [ADR-0025 — The Surface Is Generated From The Ops Registry](./ADR-0025-The-Surface-Is-Generated-From-The-Ops-Registry)
+- [ADR-0026 — The MCP Surface Ships On The Industry's Distribution Rail](./ADR-0026-MCP-Distribution-Rail)
 
 ## Legacy & reference docs
 
