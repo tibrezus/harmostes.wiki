@@ -27,9 +27,15 @@ generates from it:
 - **Conformance gate, fork-matrix polarity**:
   `TestRegistryCoversScheme` goes RED when `api/v1alpha1` registers a
   resource with no surface entry (generative residue: implement the
-  verbs or declare the resource unsurfaced, deliberately), and red the
-  other way for registry entries without scheme backing. Probe-proven
-  with a phantom resource.
+  verbs or declare the resource `NotSurfaced` with a reason), and red
+  the other way for registry entries without scheme backing.
+  Probe-proven with a phantom resource.
+- **`NotSurfaced` is a mechanism, not prose** (#1012): a
+  `map[string]string` in `registry.go` — Kind → reason naming the
+  reviewing PR. The gate checks it bidirectionally: a declared Kind the
+  scheme doesn't register is red, as is a declaration on a resource
+  that *has* capabilities. Deliberate, visible, reviewable — never a
+  silent skip.
 
 The harmostes API surface is **CRD-shaped** — the scheme's persistable
 objects are the "endpoints" (there is no HTTP API; ADR-0024's
@@ -45,8 +51,11 @@ transport dimension; the gate's shape survives.
   `AgentProfile` were scheme resources with no surface — the gate's
   first catch in design review. Both now surface list/get (secret NAMES
   only, never contents); `template get` completes the floor.
-- **Docs generate-adjacent**: CLI-Reference and MCP-Tools-Reference
-  describe the registry; they update in the same train as the table.
+- **Docs are gate-pinned, not generate-adjacent** (#1012): CI checks out
+  the wiki and asserts every generated inventory line (CLI-Reference)
+  and every `noun_verb` tool header (MCP-Tools-Reference) is present —
+  the docs are the human rendering of the same table, and the same-train
+  discipline is mechanical.
 
 ## Alternatives
 

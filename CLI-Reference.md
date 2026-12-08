@@ -11,7 +11,17 @@ harmostes <command> [subcommand] [flags]
 > text render from the ops surface registry — `internal/ops/registry.go`.
 > A resource added to the API without a surface turns the conformance
 > suite red; commands appear when the registry grows, hand-editing help
-> text is drift.
+> text is drift. This page is pinned to the registry by a CI drift gate:
+> every registry noun/verb line below must appear here verbatim, or CI
+> goes red.
+
+```text
+workflow list|get|trigger
+attempt list|get|logs|wait
+template list|get
+connectionprofile list|get
+agentprofile list|get
+```
 
 Global flags (valid on every command, before or after the noun — last one
 wins):
