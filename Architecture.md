@@ -164,6 +164,7 @@ graph TB
     comp_github_com_tibrezus_harmostes_api_v1alpha1_result_types_go["`result_types.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_reviewready_go["`reviewready.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_template_go["`template.go`"]
+    comp_github_com_tibrezus_harmostes_api_v1alpha1_workflow_config_go["`workflow_config.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_workflow_types_go["`workflow_types.go`"]
     comp_github_com_tibrezus_harmostes_api_v1alpha1_workflowtemplate_types_go["`workflowtemplate_types.go`"]
   end
@@ -468,6 +469,7 @@ graph TB
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.ResultTypes@{ shape: rectangle, label: "result_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.Reviewready@{ shape: rectangle, label: "reviewready.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.Template@{ shape: rectangle, label: "template.go" }
+    HarmostesGithubComTibrezusHarmostesApiV1alpha1.WorkflowConfig@{ shape: rectangle, label: "workflow_config.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.WorkflowTypes@{ shape: rectangle, label: "workflow_types.go" }
     HarmostesGithubComTibrezusHarmostesApiV1alpha1.WorkflowtemplateTypes@{ shape: rectangle, label: "workflowtemplate_types.go" }
   end
@@ -853,7 +855,7 @@ build compiled.'
 
     // RIG comp-2: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
     githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
-      description 'RIG comp-2: package_library. (go). 14 source files. 1 test.'
+      description 'RIG comp-2: package_library. (go). 15 source files. 1 test.'
 
       // api/v1alpha1/actions.go
       // Exports: PullRequestWakeActions, CIWakeAction, func RequestShaped
@@ -990,6 +992,12 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       // Exports: func ApplyTemplateDefaults, type TemplateRevision, type TemplateRevisionLanding
       template = component 'template.go' {
         description 'No doc comment. Exports: func ApplyTemplateDefaults, type TemplateRevision, type TemplateRevisionLanding'
+      }
+
+      // api/v1alpha1/workflow_config.go
+      // Exports: func WorkflowConfigRepos, func WorkflowConfigFork
+      workflowConfig = component 'workflow_config.go' {
+        description 'No doc comment. Exports: func WorkflowConfigRepos, func WorkflowConfigFork'
       }
 
       // api/v1alpha1/workflow_types.go
