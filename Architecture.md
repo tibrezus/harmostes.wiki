@@ -1631,7 +1631,7 @@ reads what its kubeconfig can see, nothing more).'
       }
 
       // internal/ops/registry.go
-      // Exports: type Capability, func MCPTool, func CLIPath, func Capabilities, func Nouns, func VerbsFor, func Lookup, func HelpLines
+      // Exports: type Capability, func MCPTool, func CLIPath, func Capabilities, func Nouns, func VerbsFor, func Lookup, func HelpLines, NotSurfaced
       registry = component 'registry.go' {
         description 'Registry: the tracked surface contract (issue #996 arc 2, ADR-0025).
 
