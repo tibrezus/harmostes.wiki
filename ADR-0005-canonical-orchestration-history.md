@@ -41,6 +41,22 @@ subject and the **Targeted State** (revision, head SHA, release, desired spec
 hash). Same subject, different targeted state → a distinct implementation
 attempt.
 
+### Subject derivation (2026-12-08 amendment, #1005)
+
+The subject derives from the **same seam the gate and the workspace plugin
+read** — the instance's scope config (`spec.config.repos[]` for the review
+class; `spec.config.fork`, the fork-definition name, for fork-maintenance) —
+with the explicit `spec.source.repo` / `spec.source.fork` fields kept as
+overrides. Config entries are carried **verbatim** so the subject matches the
+gate's `repoInScope` comparison byte-for-byte. The template's `spec.source`
+is the template-repo locator, a different concept, and is never a subject.
+Derivation runs on the **template-resolved** spec (controller included), and
+`spec.config.fork` forces the `fork-sync` kind on thin instances. An instance
+with no derivable identifier yields an empty subject — the console renders
+that honestly as "unattributed". (Before the amendment every Attempt CR in
+the fleet minted with an empty primary subject; fork attempts additionally
+minted as `documentation-sync`.)
+
 ## Considered options
 
 - **History inferred ad hoc from external systems (rejected):** no stable
