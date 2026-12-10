@@ -21,6 +21,16 @@ grants `io.github.<user>/*`; bare names are illegal).
 npx -y @tibrezus/harmostes mcp -n harmostes   # zero host setup
 ```
 
+> **Status:** the rail is built and gated but **not yet published** — the
+> publish steps sit behind `vars.NPM_PUBLISH` (unset) and npm-side trusted
+> publishing for `@tibrezus/*` is not enabled, so the packages 404 today.
+> Enabling it is a one-time operator action, in this order: (1) on npm,
+> `npm trusted-publishing add tibrezus/harmostes tibrezus/harmostes --branch
+> release` (repeat per platform package); (2) set the repo variable
+> `NPM_PUBLISH=on`. No `NPM_TOKEN`/`MCP_GITHUB_TOKEN` is stored — the release
+> job's OIDC identity is the only grant ([ADR-0026](./ADR-0026-MCP-Distribution-Rail)).
+> Until then, use the released binary below.
+
 An `mcp.json` / `pi.json` entry that needs no host PATH at all:
 
 ```json

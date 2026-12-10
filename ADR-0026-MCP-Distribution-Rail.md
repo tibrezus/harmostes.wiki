@@ -39,10 +39,16 @@ can discover it. That is the rail this ADR adopts.
    `io.github.<username>/*` (org namespace needs Owner role — fleet PAT lacks
    `read:org`), so the registered name is **`io.github.tibrezus/harmostes`**
    (NOT bare `harmostes` — illegal), mirrored in `package.json` as
-   `"mcpName"`. The publish step is gated on the `MCP_GITHUB_TOKEN`
-   secret's presence, pins `mcp-publisher` to a release (their own CI
-   guidance), and runs in the release workflow — one version, three registries
-   (GitHub Release assets + npm + registry metadata).
+   `"mcpName"`. The publish step pins `mcp-publisher` to a release with a
+   committed sha256 (their own CI guidance; never `releases/latest`), and runs
+   in the release workflow behind the same opt-in gate as npm — one version,
+   three registries (GitHub Release assets + npm + registry metadata).
+   **Auth is the Actions OIDC identity, not a stored token**: `mcp-publisher
+   login github-oidc` exchanges `ACTIONS_ID_TOKEN_*` with the registry, so
+   the job's existing `id-token: write` covers both publishes. (An earlier
+   draft gated on an `MCP_GITHUB_TOKEN` secret and passed `publish --token
+   --path`; the tool has **neither flag** and refuses without a prior
+   `login` — verified against the pinned binary's own `--help`.)
 4. **Release assets already exist and stay as-is.** #1019's premise
    ("zero assets") read a **DRAFT** `v1.2.0-186` — three stale drafts pollute
    `releases[0]`. Deleting drafts is hygiene, part of this PR's steps; the
@@ -58,12 +64,23 @@ can discover it. That is the rail this ADR adopts.
 
 - `npx -y @tibrezus/harmostes mcp -n <ns>` is the fleet/agents install line;
   `mcp.json` entries stop being host-specific.
-- Publish rights = npm + GitHub auth: the token that publishes is the high-
-  value credential — store `NPM_TOKEN` (or OIDC once npm trusted-publishing
-  is enabled for the package) and `MCP_GITHUB_TOKEN` as **environment
-  secrets** with branch/tag rules, per the registry's own CI guidance; never
-  in a `pull_request_target`-triggered job (a trigger this fleet deleted in
+- **Publish rights = the Actions OIDC identity — no long-lived credential
+  in the design.** npm trusted publishing is enabled on the npm side
+  (`npm trusted-publishing add tibrezus/harmostes <repo> --branch release`,
+  scoped to the packages) and the registry side exchanges the same identity
+  (`login github-oidc`). The job's `id-token: write` is the whole grant; the
+  run's provenance attestation is the audit trail. `NPM_TOKEN` exists in the
+  publish script only as a **legacy fallback** for non-Actions use, and is
+  reported as the mode actually taken (the suite pins both arms). No
+  `MCP_GITHUB_TOKEN` is stored or needed. Neither publish may run from a
+  `pull_request_target`-triggered job (a trigger this fleet deleted in
   #1018 anyway).
+- **Enabling the rail is an operator action, not a code change.** The publish
+  steps sit behind `vars.NPM_PUBLISH == 'on'` so an unconfigured repo cannot
+  red — or half-publish — every release. As of this ADR the variable is
+  unset and the vault holds no npm credential: nothing is published yet.
+  Flip it only once npm-side trusted publishing exists, or the gate green-lights
+  a run that fails on auth.
 - Five packages, one version: a partial publish is a failed release. The
   publish step is one ordered transaction (platform packages first, main
   last — the main package is what hosts see; if platforms fail, main must
