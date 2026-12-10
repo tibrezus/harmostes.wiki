@@ -26,9 +26,14 @@ can discover it. That is the rail this ADR adopts.
    matching platform downloads). npm arch names are node's (`x64`, not
    `amd64`); the shim resolves `require.resolve`/`node_modules` layout and
    execs the binary, passing argv through. Same version across all five
-   packages, published together from the release tag with **`--provenance`**
+   packages, published together from the release tag with **provenance**
    (SLSA attestations from the Actions run — the provenance record IS the
-   audit trail; no hand-run publishes).
+   audit trail; no hand-run publishes). The flag is **conditional, never
+   fixed**: `--provenance` makes npm sign from the CI *identity* (`sigstore.attest`),
+   so it is requested only when the Actions OIDC identity is present. A
+   `NPM_TOKEN` is a credential, not an identity — a token-mode publish asks
+   for nothing it cannot attest, and says which mode it took
+   (`provenance: on|off`).
 2. **Scope is `@tibrezus`** (the GitHub username scope). npm scopes must be
    claimed; the issue's `@rezus` was unclaimed and unverifiable. A taken
    scope doubles as ownership proof for the registry (next point). If a
