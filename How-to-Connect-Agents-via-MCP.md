@@ -21,15 +21,39 @@ grants `io.github.<user>/*`; bare names are illegal).
 npx -y @tibrezus/harmostes mcp -n harmostes   # zero host setup
 ```
 
-> **Status:** the rail is built and gated but **not yet published** — the
-> publish steps sit behind `vars.NPM_PUBLISH` (unset) and npm-side trusted
-> publishing for `@tibrezus/*` is not enabled, so the packages 404 today.
-> Enabling it is a one-time operator action, in this order: (1) on npm,
-> `npm trusted-publishing add tibrezus/harmostes tibrezus/harmostes --branch
-> release` (repeat per platform package); (2) set the repo variable
-> `NPM_PUBLISH=on`. No `NPM_TOKEN`/`MCP_GITHUB_TOKEN` is stored — the release
-> job's OIDC identity is the only grant ([ADR-0026](./ADR-0026-MCP-Distribution-Rail)).
-> Until then, use the released binary below.
+> **Status:** the rail is built, gated **off**, and **not yet published** — the
+> packages 404 today. `NPM_TOKEN` is provisioned (Actions secret, sourced from
+> the `NPM_ACCESS_TOKEN` BSM key); `NPM_PUBLISH` is deliberately still unset,
+> because the first publish cannot succeed until the two npm-side conditions
+> below are cleared. Enabling in the wrong order reds the release train.
+>
+> **There is no `npm trusted-publishing` command** (that draft was wrong) and
+> the real one — `npm trust github <pkg> --file release.yml --repo tibrezus/harmostes
+> --allow-publish` — **requires the package to already exist** on npm, so trusted
+> publishing can never be the bootstrap. Order is therefore:
+> 1. clear whatever npm refuses the first publish for (see the blockers);
+> 2. set `NPM_PUBLISH=on` and let ONE release publish all five coordinates on
+>    the legacy token (it reports its mode: `auth: NPM_TOKEN present`,
+>    `provenance: off`);
+> 3. `npm trust github` per package (5 of them; the registry allows one trust
+>    config per package — revoke-and-recreate to change it);
+> 4. delete `NPM_TOKEN` from BSM and the Actions secret — `auth: trusted
+>    publishing` / `provenance: on` is then the only path, which is the ADR's
+>    end state.
+>
+> **Two blockers measured on 2026-12-11, not guessed:** (a) the BSM token
+> authenticates read-only — `npm whoami` returns `tibrez`, but `npm publish`
+> answers `EOTP: This operation requires a one-time password` (a 2FA-locked or
+> browser-auth-required token; granular tokens with the 2FA-bypass option are
+> what npm's trust docs call for). (b) the publishing account's npm username is
+> `tibrez`, while the package coordinates say `@tibrezus` — an npm *user* scope
+> must match the publisher's username, so `@tibrezus` may not be claimable by
+> that account. Neither question is resolvable from the CLI alone (the tokens
+> endpoint returns 0 entries for this token, and scopes for all three candidate
+> names show 0 packages). Settle both on npmjs.com BEFORE publishing: npm
+> never releases a name once used, so a wrong-scope guess is permanent.
+> `npm trust` is unavailable while (a) is open — its docs require 2FA-at-the-
+> account-level plus non-bypass auth.
 
 An `mcp.json` / `pi.json` entry that needs no host PATH at all:
 

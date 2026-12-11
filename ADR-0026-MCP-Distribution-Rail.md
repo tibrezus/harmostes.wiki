@@ -34,11 +34,17 @@ can discover it. That is the rail this ADR adopts.
    `NPM_TOKEN` is a credential, not an identity — a token-mode publish asks
    for nothing it cannot attest, and says which mode it took
    (`provenance: on|off`).
-2. **Scope is `@tibrezus`** (the GitHub username scope). npm scopes must be
-   claimed; the issue's `@rezus` was unclaimed and unverifiable. A taken
-   scope doubles as ownership proof for the registry (next point). If a
-   `@rezus` org scope is ever claimed deliberately, the coordinates move —
-   that is a new decision, not a typo fix.
+2. **Scope is `@tibrezus`** — an npm *user* scope, which npm ties to the
+   publisher's **npm username**. (The issue's `@rezus` was unclaimed and
+   unverifiable.) Note this is a DIFFERENT namespace rule from the MCP Registry
+   in the next point, which is tied to the **GitHub** username: the repo owner
+   is `tibrezus`, the npm account measured on 2026-12-11 is `tibrez`, so the
+   two halves of one coordinate are not guaranteed to share a name. If the
+   npm account cannot claim `@tibrezus`, the coordinates move to the account's
+   real scope (`@tibrez/...`) while the registry name stays
+   `io.github.tibrezus/harmostes` — that is a new decision, not a typo fix,
+   and it must be made BEFORE the first publish (npm never releases a name
+   once used). A claimed scope doubles as ownership proof for the registry.
 3. **MCP Registry listing via `server.json` + `mcp-publisher`.** Registry
    names are namespace-bound by auth: GitHub auth grants
    `io.github.<username>/*` (org namespace needs Owner role — fleet PAT lacks
@@ -69,23 +75,24 @@ can discover it. That is the rail this ADR adopts.
 
 - `npx -y @tibrezus/harmostes mcp -n <ns>` is the fleet/agents install line;
   `mcp.json` entries stop being host-specific.
-- **Publish rights = the Actions OIDC identity — no long-lived credential
-  in the design.** npm trusted publishing is enabled on the npm side
-  (`npm trusted-publishing add tibrezus/harmostes <repo> --branch release`,
-  scoped to the packages) and the registry side exchanges the same identity
-  (`login github-oidc`). The job's `id-token: write` is the whole grant; the
-  run's provenance attestation is the audit trail. `NPM_TOKEN` exists in the
-  publish script only as a **legacy fallback** for non-Actions use, and is
-  reported as the mode actually taken (the suite pins both arms). No
-  `MCP_GITHUB_TOKEN` is stored or needed. Neither publish may run from a
+- **Publish rights end at the Actions OIDC identity — no long-lived credential
+  in the steady state.** npm trusted publishing is the target: `npm trust
+  github <pkg> --file release.yml --repo tibrezus/harmostes --allow-publish`
+  per package (5 of them; one trust config per package — revoke then recreate
+  to change it), and the registry side exchanges the same identity
+  (`mcp-publisher login github-oidc`). `NPM_TOKEN` is the BOOTSTRAP ONLY —
+  npm's own trust prerequisites list "package must exist", so trusted
+  publishing cannot be the first publish. It is now provisioned (BSM key
+  `NPM_ACCESS_TOKEN` → Actions secret); the rail's success is measured by it
+  becoming deletable. Neither publish may run from a
   `pull_request_target`-triggered job (a trigger this fleet deleted in
   #1018 anyway).
 - **Enabling the rail is an operator action, not a code change.** The publish
   steps sit behind `vars.NPM_PUBLISH == 'on'` so an unconfigured repo cannot
-  red — or half-publish — every release. As of this ADR the variable is
-  unset and the vault holds no npm credential: nothing is published yet.
-  Flip it only once npm-side trusted publishing exists, or the gate green-lights
-  a run that fails on auth.
+  red — or half-publish — every release. As of 2026-12-11 the variable is
+  unset and nothing is published; the two npm-side blockers (2FA-locked token
+  → `EOTP`; account username `tibrez` vs the `@tibrezus` scope) are recorded
+  on the how-to page, since both are settled on npmjs.com, not in this repo.
 - Five packages, one version: a partial publish is a failed release. The
   publish step is one ordered transaction (platform packages first, main
   last — the main package is what hosts see; if platforms fail, main must
