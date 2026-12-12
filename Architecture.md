@@ -8,138 +8,138 @@
 ```mermaid
 graph TB
   subgraph Harmostes["`harmostes`"]
-    Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-ui" }
-    Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-worker" }
-    Harmostes.GithubComTibrezusHarmostesInternalK8sK8sconform@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/k8s/k8sconform" }
-    Harmostes.GithubComTibrezusHarmostesCmdHarmostes@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes" }
-    Harmostes.GithubComTibrezusHarmostesCmdHarmostesAgent@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-agent" }
-    Harmostes.GithubComTibrezusHarmostesCmdHarmostesController@{ shape: rectangle, label: "github.com/tibrezus/harmostes/cmd/harmostes-controller" }
-    Harmostes.GithubComTibrezusHarmostesInternalPiargsGen@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/piargs/gen" }
-    Harmostes.GithubComTibrezusHarmostes@{ shape: rectangle, label: "github.com/tibrezus/harmostes" }
-    Harmostes.GithubComTibrezusHarmostesInternalUiFixture@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ui/fixture" }
-    Harmostes.GithubComTibrezusHarmostesInternalAgentlineage@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/agentlineage" }
-    Harmostes.GithubComTibrezusHarmostesInternalOps@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ops" }
-    Harmostes.GithubComTibrezusHarmostesInternalController@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/controller" }
-    Harmostes.GithubComTibrezusHarmostesInternalWebhook@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/webhook" }
-    Harmostes.GithubComTibrezusHarmostesInternalPiargs@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/piargs" }
-    Harmostes.GithubComTibrezusHarmostesInternalCrdwalk@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/crdwalk" }
-    Harmostes.GithubComTibrezusHarmostesInternalUi@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/ui" }
-    Harmostes.GithubComTibrezusHarmostesInternalGraph@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/graph" }
-    Harmostes.GithubComTibrezusHarmostesVersion@{ shape: rectangle, label: "github.com/tibrezus/harmostes/version" }
-    Harmostes.GithubComTibrezusHarmostesInternalCapability@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/capability" }
-    Harmostes.GithubComTibrezusHarmostesInternalWorker@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/worker" }
-    Harmostes.GithubComTibrezusHarmostesInternalAgent@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/agent" }
-    Harmostes.GithubComTibrezusHarmostesInternalGate@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/gate" }
-    Harmostes.GithubComTibrezusHarmostesInternalMaterialize@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/materialize" }
-    Harmostes.GithubComTibrezusHarmostesInternalPijsonl@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/pijsonl" }
-    Harmostes.GithubComTibrezusHarmostesInternalAttempt@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/attempt" }
-    Harmostes.GithubComTibrezusHarmostesInternalK8s@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/k8s" }
-    Harmostes.GithubComTibrezusHarmostesInternalReview@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/review" }
-    Harmostes.GithubComTibrezusHarmostesInternalTimeline@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/timeline" }
-    Harmostes.GithubComTibrezusHarmostesInternalClaim@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/claim" }
-    Harmostes.GithubComTibrezusHarmostesInternalSessionstore@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/sessionstore" }
-    Harmostes.GithubComTibrezusHarmostesInternalDapr@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/dapr" }
-    Harmostes.GithubComTibrezusHarmostesApiV1alpha1@{ shape: rectangle, label: "github.com/tibrezus/harmostes/api/v1alpha1" }
-    Harmostes.GithubComTibrezusHarmostesInternalObservability@{ shape: rectangle, label: "github.com/tibrezus/harmostes/internal/observability" }
-    Harmostes.GithubComTibrezusHarmostesTestIntegration@{ shape: rectangle, label: "github.com/tibrezus/harmostes/test/integration" }
-    Harmostes.GithubComTibrezusHarmostesToolsConformance@{ shape: rectangle, label: "github.com/tibrezus/harmostes/tools/conformance" }
+    Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-ui" }
+    Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-worker" }
+    Harmostes.GithubComHarmostesHarmostesInternalK8sK8sconform@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/k8s/k8sconform" }
+    Harmostes.GithubComHarmostesHarmostesCmdHarmostes@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes" }
+    Harmostes.GithubComHarmostesHarmostesCmdHarmostesAgent@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-agent" }
+    Harmostes.GithubComHarmostesHarmostesCmdHarmostesController@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-controller" }
+    Harmostes.GithubComHarmostesHarmostesInternalPiargsGen@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/piargs/gen" }
+    Harmostes.GithubComHarmostesHarmostes@{ shape: rectangle, label: "github.com/Harmostes/harmostes" }
+    Harmostes.GithubComHarmostesHarmostesInternalUiFixture@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ui/fixture" }
+    Harmostes.GithubComHarmostesHarmostesInternalAgentlineage@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/agentlineage" }
+    Harmostes.GithubComHarmostesHarmostesInternalOps@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ops" }
+    Harmostes.GithubComHarmostesHarmostesInternalController@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/controller" }
+    Harmostes.GithubComHarmostesHarmostesInternalWebhook@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/webhook" }
+    Harmostes.GithubComHarmostesHarmostesInternalPiargs@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/piargs" }
+    Harmostes.GithubComHarmostesHarmostesInternalCrdwalk@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/crdwalk" }
+    Harmostes.GithubComHarmostesHarmostesInternalUi@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ui" }
+    Harmostes.GithubComHarmostesHarmostesInternalGraph@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/graph" }
+    Harmostes.GithubComHarmostesHarmostesVersion@{ shape: rectangle, label: "github.com/Harmostes/harmostes/version" }
+    Harmostes.GithubComHarmostesHarmostesInternalCapability@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/capability" }
+    Harmostes.GithubComHarmostesHarmostesInternalWorker@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/worker" }
+    Harmostes.GithubComHarmostesHarmostesInternalAgent@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/agent" }
+    Harmostes.GithubComHarmostesHarmostesInternalGate@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/gate" }
+    Harmostes.GithubComHarmostesHarmostesInternalMaterialize@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/materialize" }
+    Harmostes.GithubComHarmostesHarmostesInternalPijsonl@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/pijsonl" }
+    Harmostes.GithubComHarmostesHarmostesInternalAttempt@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/attempt" }
+    Harmostes.GithubComHarmostesHarmostesInternalK8s@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/k8s" }
+    Harmostes.GithubComHarmostesHarmostesInternalReview@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/review" }
+    Harmostes.GithubComHarmostesHarmostesInternalTimeline@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/timeline" }
+    Harmostes.GithubComHarmostesHarmostesInternalClaim@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/claim" }
+    Harmostes.GithubComHarmostesHarmostesInternalSessionstore@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/sessionstore" }
+    Harmostes.GithubComHarmostesHarmostesInternalDapr@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/dapr" }
+    Harmostes.GithubComHarmostesHarmostesApiV1alpha1@{ shape: rectangle, label: "github.com/Harmostes/harmostes/api/v1alpha1" }
+    Harmostes.GithubComHarmostesHarmostesInternalObservability@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/observability" }
+    Harmostes.GithubComHarmostesHarmostesTestIntegration@{ shape: rectangle, label: "github.com/Harmostes/harmostes/test/integration" }
+    Harmostes.GithubComHarmostesHarmostesToolsConformance@{ shape: rectangle, label: "github.com/Harmostes/harmostes/tools/conformance" }
   end
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostes
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalAttempt -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalCapability -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalClaim -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalK8s -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalK8sK8sconform -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalOps -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalReview -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalWebhook -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesApiV1alpha1
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostes -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalOps
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostes -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalPiargs
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalController
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalWebhook
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalUi
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalUiFixture
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgentlineage
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAttempt
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalGate
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalGraph
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalPiargs
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalSessionstore
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalWorker
-  Harmostes.GithubComTibrezusHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesInternalAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesInternalAgent -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalPijsonl
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAgent
-  Harmostes.GithubComTibrezusHarmostesInternalAgentlineage -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesInternalAgentlineage -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalSessionstore
-  Harmostes.GithubComTibrezusHarmostesInternalAttempt -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalClaim
-  Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAttempt
-  Harmostes.GithubComTibrezusHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAttempt
-  Harmostes.GithubComTibrezusHarmostesInternalK8sK8sconform -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAttempt
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalAttempt
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalCapability
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalClaim
-  Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalCrdwalk
-  Harmostes.GithubComTibrezusHarmostesInternalDapr -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesInternalTimeline -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalDapr
-  Harmostes.GithubComTibrezusHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalReview
-  Harmostes.GithubComTibrezusHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalGate
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
-  Harmostes.GithubComTibrezusHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalWorker
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalGraph
-  Harmostes.GithubComTibrezusHarmostesInternalK8s -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalSessionstore
-  Harmostes.GithubComTibrezusHarmostesInternalK8sK8sconform -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesInternalOps -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalK8s
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalMaterialize
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalObservability
-  Harmostes.GithubComTibrezusHarmostesInternalPiargsGen -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalPiargs
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalReview
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalReview
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalSessionstore
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
-  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
-  Harmostes.GithubComTibrezusHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalTimeline
-  Harmostes.GithubComTibrezusHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesVersion
-  Harmostes.GithubComTibrezusHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComTibrezusHarmostesInternalUi
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostes
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalAttempt -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalCapability -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalClaim -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalK8s -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalK8sK8sconform -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalOps -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalReview -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalWebhook -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesApiV1alpha1
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostes -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalOps
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostes -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesVersion
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAgent
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalPiargs
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesAgent -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesVersion
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalController
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalWebhook
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesVersion
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalUi
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalUiFixture
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesVersion
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAgent
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAgentlineage
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAttempt
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalGate
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalGraph
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalPiargs
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalSessionstore
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalWorker
+  Harmostes.GithubComHarmostesHarmostesCmdHarmostesWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesVersion
+  Harmostes.GithubComHarmostesHarmostesInternalAgent -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesInternalAgent -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalPijsonl
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAgent
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAgent
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAgent
+  Harmostes.GithubComHarmostesHarmostesInternalAgentlineage -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesInternalAgentlineage -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalSessionstore
+  Harmostes.GithubComHarmostesHarmostesInternalAttempt -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalClaim
+  Harmostes.GithubComHarmostesHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAttempt
+  Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAttempt
+  Harmostes.GithubComHarmostesHarmostesInternalK8sK8sconform -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAttempt
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalAttempt
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalCapability
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalClaim
+  Harmostes.GithubComHarmostesHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesInternalController -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesVersion
+  Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalCrdwalk
+  Harmostes.GithubComHarmostesHarmostesInternalDapr -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesInternalTimeline -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalDapr
+  Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalReview
+  Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalGate
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalWorker
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalGraph
+  Harmostes.GithubComHarmostesHarmostesInternalK8s -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalSessionstore
+  Harmostes.GithubComHarmostesHarmostesInternalK8sK8sconform -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesInternalOps -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalMaterialize
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
+  Harmostes.GithubComHarmostesHarmostesInternalPiargsGen -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalPiargs
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalReview
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalReview
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalSessionstore
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
+  Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
+  Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesVersion
+  Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalUi
 ```
 
 ## Source Files
@@ -148,297 +148,297 @@ Every source file in the repository, grouped by build target:
 
 ```mermaid
 graph TB
-  subgraph comp_github_com_tibrezus_harmostes["`github.com/tibrezus/harmostes (package_library)`"]
-    comp_github_com_tibrezus_harmostes_chartfs_go["`chartfs.go`"]
+  subgraph comp_github_com_Harmostes_harmostes["`github.com/Harmostes/harmostes (package_library)`"]
+    comp_github_com_Harmostes_harmostes_chartfs_go["`chartfs.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_api_v1alpha1["`github.com/tibrezus/harmostes/api/v1alpha1 (package_library)`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_actions_go["`actions.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_agentprofile_types_go["`agentprofile_types.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_attempt_types_go["`attempt_types.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_binding_types_go["`binding_types.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_connectionprofile_types_go["`connectionprofile_types.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_extensions_go["`extensions.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_gates_go["`gates.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_graph_types_go["`graph_types.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_labels_go["`labels.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_result_types_go["`result_types.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_reviewready_go["`reviewready.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_template_go["`template.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_workflow_config_go["`workflow_config.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_workflow_types_go["`workflow_types.go`"]
-    comp_github_com_tibrezus_harmostes_api_v1alpha1_workflowtemplate_types_go["`workflowtemplate_types.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_api_v1alpha1["`github.com/Harmostes/harmostes/api/v1alpha1 (package_library)`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_actions_go["`actions.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_agentprofile_types_go["`agentprofile_types.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_attempt_types_go["`attempt_types.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_binding_types_go["`binding_types.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_connectionprofile_types_go["`connectionprofile_types.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_extensions_go["`extensions.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_gates_go["`gates.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_graph_types_go["`graph_types.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_labels_go["`labels.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_result_types_go["`result_types.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_reviewready_go["`reviewready.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_template_go["`template.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_workflow_config_go["`workflow_config.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_workflow_types_go["`workflow_types.go`"]
+    comp_github_com_Harmostes_harmostes_api_v1alpha1_workflowtemplate_types_go["`workflowtemplate_types.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_cmd_harmostes["`github.com/tibrezus/harmostes/cmd/harmostes (executable)`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_globals_go["`globals.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_main_go["`main.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_mcp_go["`mcp.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_output_go["`output.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_parse_go["`parse.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_render_go["`render.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_resource_go["`resource.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_verbs_go["`verbs.go`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_version_go["`version.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_cmd_harmostes["`github.com/Harmostes/harmostes/cmd/harmostes (executable)`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_globals_go["`globals.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_main_go["`main.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_mcp_go["`mcp.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_output_go["`output.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_parse_go["`parse.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_render_go["`render.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_resource_go["`resource.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_verbs_go["`verbs.go`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_version_go["`version.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_cmd_harmostes_agent["`github.com/tibrezus/harmostes/cmd/harmostes-agent (executable)`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_agent_main_go["`main.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_cmd_harmostes_agent["`github.com/Harmostes/harmostes/cmd/harmostes-agent (executable)`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_agent_main_go["`main.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_cmd_harmostes_controller["`github.com/tibrezus/harmostes/cmd/harmostes-controller (executable)`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_controller_main_go["`main.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_cmd_harmostes_controller["`github.com/Harmostes/harmostes/cmd/harmostes-controller (executable)`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_controller_main_go["`main.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_cmd_harmostes_ui["`github.com/tibrezus/harmostes/cmd/harmostes-ui (executable)`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_ui_main_go["`main.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_cmd_harmostes_ui["`github.com/Harmostes/harmostes/cmd/harmostes-ui (executable)`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_ui_main_go["`main.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_cmd_harmostes_worker["`github.com/tibrezus/harmostes/cmd/harmostes-worker (executable)`"]
-    comp_github_com_tibrezus_harmostes_cmd_harmostes_worker_main_go["`main.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_cmd_harmostes_worker["`github.com/Harmostes/harmostes/cmd/harmostes-worker (executable)`"]
+    comp_github_com_Harmostes_harmostes_cmd_harmostes_worker_main_go["`main.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_agent["`github.com/tibrezus/harmostes/internal/agent (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_agent_agent_go["`agent.go`"]
-    comp_github_com_tibrezus_harmostes_internal_agent_rpc_go["`rpc.go`"]
-    comp_github_com_tibrezus_harmostes_internal_agent_session_go["`session.go`"]
-    comp_github_com_tibrezus_harmostes_internal_agent_telemetry_go["`telemetry.go`"]
-    comp_github_com_tibrezus_harmostes_internal_agent_usage_go["`usage.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_agent["`github.com/Harmostes/harmostes/internal/agent (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_agent_agent_go["`agent.go`"]
+    comp_github_com_Harmostes_harmostes_internal_agent_rpc_go["`rpc.go`"]
+    comp_github_com_Harmostes_harmostes_internal_agent_session_go["`session.go`"]
+    comp_github_com_Harmostes_harmostes_internal_agent_telemetry_go["`telemetry.go`"]
+    comp_github_com_Harmostes_harmostes_internal_agent_usage_go["`usage.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_agentlineage["`github.com/tibrezus/harmostes/internal/agentlineage (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_agentlineage_actor_go["`actor.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_agentlineage["`github.com/Harmostes/harmostes/internal/agentlineage (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_agentlineage_actor_go["`actor.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_attempt["`github.com/tibrezus/harmostes/internal/attempt (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_attempt_attempt_go["`attempt.go`"]
-    comp_github_com_tibrezus_harmostes_internal_attempt_claim_go["`claim.go`"]
-    comp_github_com_tibrezus_harmostes_internal_attempt_lifecycle_go["`lifecycle.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_attempt["`github.com/Harmostes/harmostes/internal/attempt (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_attempt_attempt_go["`attempt.go`"]
+    comp_github_com_Harmostes_harmostes_internal_attempt_claim_go["`claim.go`"]
+    comp_github_com_Harmostes_harmostes_internal_attempt_lifecycle_go["`lifecycle.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_capability["`github.com/tibrezus/harmostes/internal/capability (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_capability_policy_go["`policy.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_capability["`github.com/Harmostes/harmostes/internal/capability (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_capability_policy_go["`policy.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_claim["`github.com/tibrezus/harmostes/internal/claim (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_claim_trust_go["`trust.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_claim["`github.com/Harmostes/harmostes/internal/claim (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_claim_trust_go["`trust.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_controller["`github.com/tibrezus/harmostes/internal/controller (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_controller_attempt_trigger_go["`attempt_trigger.go`"]
-    comp_github_com_tibrezus_harmostes_internal_controller_janitor_go["`janitor.go`"]
-    comp_github_com_tibrezus_harmostes_internal_controller_telemetry_go["`telemetry.go`"]
-    comp_github_com_tibrezus_harmostes_internal_controller_template_history_go["`template_history.go`"]
-    comp_github_com_tibrezus_harmostes_internal_controller_trigger_go["`trigger.go`"]
-    comp_github_com_tibrezus_harmostes_internal_controller_workflow_controller_go["`workflow_controller.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_controller["`github.com/Harmostes/harmostes/internal/controller (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_controller_attempt_trigger_go["`attempt_trigger.go`"]
+    comp_github_com_Harmostes_harmostes_internal_controller_janitor_go["`janitor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_controller_telemetry_go["`telemetry.go`"]
+    comp_github_com_Harmostes_harmostes_internal_controller_template_history_go["`template_history.go`"]
+    comp_github_com_Harmostes_harmostes_internal_controller_trigger_go["`trigger.go`"]
+    comp_github_com_Harmostes_harmostes_internal_controller_workflow_controller_go["`workflow_controller.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_crdwalk["`github.com/tibrezus/harmostes/internal/crdwalk (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_crdwalk_crdwalk_go["`crdwalk.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_crdwalk["`github.com/Harmostes/harmostes/internal/crdwalk (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_crdwalk_crdwalk_go["`crdwalk.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_dapr["`github.com/tibrezus/harmostes/internal/dapr (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_dapr_client_go["`client.go`"]
-    comp_github_com_tibrezus_harmostes_internal_dapr_sidecar_go["`sidecar.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_dapr["`github.com/Harmostes/harmostes/internal/dapr (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_dapr_client_go["`client.go`"]
+    comp_github_com_Harmostes_harmostes_internal_dapr_sidecar_go["`sidecar.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_gate["`github.com/tibrezus/harmostes/internal/gate (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_gate_sweep_go["`sweep.go`"]
-    comp_github_com_tibrezus_harmostes_internal_gate_telemetry_go["`telemetry.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_gate["`github.com/Harmostes/harmostes/internal/gate (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_gate_sweep_go["`sweep.go`"]
+    comp_github_com_Harmostes_harmostes_internal_gate_telemetry_go["`telemetry.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_graph["`github.com/tibrezus/harmostes/internal/graph (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_agent_executor_go["`agent_executor.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_branch_executor_go["`branch_executor.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_compile_go["`compile.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_config_go["`config.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_dapr_executors_go["`dapr_executors.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_deploy_executors_go["`deploy_executors.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_executor_go["`executor.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_gate_executor_go["`gate_executor.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_node_go["`node.go`"]
-    comp_github_com_tibrezus_harmostes_internal_graph_plugin_executor_go["`plugin_executor.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_graph["`github.com/Harmostes/harmostes/internal/graph (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_agent_executor_go["`agent_executor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_branch_executor_go["`branch_executor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_compile_go["`compile.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_config_go["`config.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_dapr_executors_go["`dapr_executors.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_deploy_executors_go["`deploy_executors.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_executor_go["`executor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_gate_executor_go["`gate_executor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_node_go["`node.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_plugin_executor_go["`plugin_executor.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_k8s["`github.com/tibrezus/harmostes/internal/k8s (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_k8s_job_go["`job.go`"]
-    comp_github_com_tibrezus_harmostes_internal_k8s_k8s_go["`k8s.go`"]
-    comp_github_com_tibrezus_harmostes_internal_k8s_podobs_go["`podobs.go`"]
-    comp_github_com_tibrezus_harmostes_internal_k8s_selfpod_go["`selfpod.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_k8s["`github.com/Harmostes/harmostes/internal/k8s (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_k8s_job_go["`job.go`"]
+    comp_github_com_Harmostes_harmostes_internal_k8s_k8s_go["`k8s.go`"]
+    comp_github_com_Harmostes_harmostes_internal_k8s_podobs_go["`podobs.go`"]
+    comp_github_com_Harmostes_harmostes_internal_k8s_selfpod_go["`selfpod.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_k8s_k8sconform["`github.com/tibrezus/harmostes/internal/k8s/k8sconform (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_k8s_k8sconform_conformance_go["`conformance.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform["`github.com/Harmostes/harmostes/internal/k8s/k8sconform (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform_conformance_go["`conformance.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_materialize["`github.com/tibrezus/harmostes/internal/materialize (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_materialize_materialize_go["`materialize.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_materialize["`github.com/Harmostes/harmostes/internal/materialize (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_materialize_materialize_go["`materialize.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_observability["`github.com/tibrezus/harmostes/internal/observability (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_observability_logging_go["`logging.go`"]
-    comp_github_com_tibrezus_harmostes_internal_observability_observability_go["`observability.go`"]
-    comp_github_com_tibrezus_harmostes_internal_observability_propagation_go["`propagation.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_observability["`github.com/Harmostes/harmostes/internal/observability (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_observability_logging_go["`logging.go`"]
+    comp_github_com_Harmostes_harmostes_internal_observability_observability_go["`observability.go`"]
+    comp_github_com_Harmostes_harmostes_internal_observability_propagation_go["`propagation.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_ops["`github.com/tibrezus/harmostes/internal/ops (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_ops_ops_go["`ops.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ops_registry_go["`registry.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_ops["`github.com/Harmostes/harmostes/internal/ops (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_ops_ops_go["`ops.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ops_registry_go["`registry.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_piargs["`github.com/tibrezus/harmostes/internal/piargs (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_piargs_piargs_go["`piargs.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_piargs["`github.com/Harmostes/harmostes/internal/piargs (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_piargs_piargs_go["`piargs.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_piargs_gen["`github.com/tibrezus/harmostes/internal/piargs/gen (executable)`"]
-    comp_github_com_tibrezus_harmostes_internal_piargs_gen_main_go["`main.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_piargs_gen["`github.com/Harmostes/harmostes/internal/piargs/gen (executable)`"]
+    comp_github_com_Harmostes_harmostes_internal_piargs_gen_main_go["`main.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_pijsonl["`github.com/tibrezus/harmostes/internal/pijsonl (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_pijsonl_types_go["`types.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_pijsonl["`github.com/Harmostes/harmostes/internal/pijsonl (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_pijsonl_types_go["`types.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_review["`github.com/tibrezus/harmostes/internal/review (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_review_review_go["`review.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_review["`github.com/Harmostes/harmostes/internal/review (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_review_review_go["`review.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_sessionstore["`github.com/tibrezus/harmostes/internal/sessionstore (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_sessionstore_carry_go["`carry.go`"]
-    comp_github_com_tibrezus_harmostes_internal_sessionstore_mountpoint_unix_go["`mountpoint_unix.go`"]
-    comp_github_com_tibrezus_harmostes_internal_sessionstore_sessionstore_go["`sessionstore.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_sessionstore["`github.com/Harmostes/harmostes/internal/sessionstore (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_sessionstore_carry_go["`carry.go`"]
+    comp_github_com_Harmostes_harmostes_internal_sessionstore_mountpoint_unix_go["`mountpoint_unix.go`"]
+    comp_github_com_Harmostes_harmostes_internal_sessionstore_sessionstore_go["`sessionstore.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_timeline["`github.com/tibrezus/harmostes/internal/timeline (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_timeline_timeline_go["`timeline.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_timeline["`github.com/Harmostes/harmostes/internal/timeline (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_timeline_timeline_go["`timeline.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_ui["`github.com/tibrezus/harmostes/internal/ui (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_api_helpers_go["`api_helpers.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_attempts_go["`attempts.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_auth_go["`auth.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_dapr_go["`dapr.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_event_timeline_go["`event_timeline.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_events_go["`events.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_graph_cards_go["`graph_cards.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_handlers_go["`handlers.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_inspect_go["`inspect.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_lifecycle_go["`lifecycle.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_logs_go["`logs.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_metrics_go["`metrics.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_naming_go["`naming.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_pipeline_view_go["`pipeline_view.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_platforms_go["`platforms.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_progress_go["`progress.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_run_graph_go["`run_graph.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_runs_go["`runs.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_schema_go["`schema.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_server_go["`server.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_source_bridge_go["`source_bridge.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_sse_go["`sse.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_templates_ui_go["`templates_ui.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_topology_go["`topology.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_wall_go["`wall.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_workflow_graph_go["`workflow_graph.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_workflows_go["`workflows.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_yamldiff_go["`yamldiff.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_ui["`github.com/Harmostes/harmostes/internal/ui (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_api_helpers_go["`api_helpers.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_attempts_go["`attempts.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_auth_go["`auth.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_dapr_go["`dapr.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_event_timeline_go["`event_timeline.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_events_go["`events.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_graph_cards_go["`graph_cards.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_handlers_go["`handlers.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_inspect_go["`inspect.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_lifecycle_go["`lifecycle.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_logs_go["`logs.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_metrics_go["`metrics.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_naming_go["`naming.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_pipeline_view_go["`pipeline_view.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_platforms_go["`platforms.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_progress_go["`progress.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_run_graph_go["`run_graph.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_runs_go["`runs.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_schema_go["`schema.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_server_go["`server.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_source_bridge_go["`source_bridge.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_sse_go["`sse.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_templates_ui_go["`templates_ui.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_topology_go["`topology.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_wall_go["`wall.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_workflow_graph_go["`workflow_graph.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_workflows_go["`workflows.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_yamldiff_go["`yamldiff.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_ui_fixture["`github.com/tibrezus/harmostes/internal/ui/fixture (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_fixture_fixture_go["`fixture.go`"]
-    comp_github_com_tibrezus_harmostes_internal_ui_fixture_timeline_go["`timeline.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_ui_fixture["`github.com/Harmostes/harmostes/internal/ui/fixture (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_fixture_fixture_go["`fixture.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_fixture_timeline_go["`timeline.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_webhook["`github.com/tibrezus/harmostes/internal/webhook (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_webhook_landing_go["`landing.go`"]
-    comp_github_com_tibrezus_harmostes_internal_webhook_webhook_go["`webhook.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_webhook["`github.com/Harmostes/harmostes/internal/webhook (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_webhook_landing_go["`landing.go`"]
+    comp_github_com_Harmostes_harmostes_internal_webhook_webhook_go["`webhook.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_internal_worker["`github.com/tibrezus/harmostes/internal/worker (package_library)`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_agentprofile_go["`agentprofile.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_consumer_go["`consumer.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_dispatch_go["`dispatch.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_extensions_go["`extensions.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_initruntime_go["`initruntime.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_pi_usage_go["`pi_usage.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_pipeline_go["`pipeline.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_plugin_go["`plugin.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_procgroup_unix_go["`procgroup_unix.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_research_go["`research.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_sessions_janitor_go["`sessions_janitor.go`"]
-    comp_github_com_tibrezus_harmostes_internal_worker_toolchain_go["`toolchain.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_internal_worker["`github.com/Harmostes/harmostes/internal/worker (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_agentprofile_go["`agentprofile.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_consumer_go["`consumer.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_dispatch_go["`dispatch.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_extensions_go["`extensions.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_initruntime_go["`initruntime.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_pi_usage_go["`pi_usage.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_pipeline_go["`pipeline.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_plugin_go["`plugin.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_procgroup_unix_go["`procgroup_unix.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_research_go["`research.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_sessions_janitor_go["`sessions_janitor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_worker_toolchain_go["`toolchain.go`"]
   end
-  comp_github_com_tibrezus_harmostes_test_integration["`github.com/tibrezus/harmostes/test/integration (package_library)`"]
-  subgraph comp_github_com_tibrezus_harmostes_tools_conformance["`github.com/tibrezus/harmostes/tools/conformance (executable)`"]
-    comp_github_com_tibrezus_harmostes_tools_conformance_main_go["`main.go`"]
+  comp_github_com_Harmostes_harmostes_test_integration["`github.com/Harmostes/harmostes/test/integration (package_library)`"]
+  subgraph comp_github_com_Harmostes_harmostes_tools_conformance["`github.com/Harmostes/harmostes/tools/conformance (executable)`"]
+    comp_github_com_Harmostes_harmostes_tools_conformance_main_go["`main.go`"]
   end
-  subgraph comp_github_com_tibrezus_harmostes_version["`github.com/tibrezus/harmostes/version (package_library)`"]
-    comp_github_com_tibrezus_harmostes_version_version_go["`version.go`"]
+  subgraph comp_github_com_Harmostes_harmostes_version["`github.com/Harmostes/harmostes/version (package_library)`"]
+    comp_github_com_Harmostes_harmostes_version_version_go["`version.go`"]
   end
-  comp_github_com_tibrezus_harmostes_internal_attempt -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_claim
-  comp_github_com_tibrezus_harmostes_internal_attempt -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_capability -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_claim -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_attempt
-  comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
-  comp_github_com_tibrezus_harmostes_internal_dapr -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_attempt
-  comp_github_com_tibrezus_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_review
-  comp_github_com_tibrezus_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_capability
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_claim
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_worker
-  comp_github_com_tibrezus_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
-  comp_github_com_tibrezus_harmostes_internal_k8s -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_k8s -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_sessionstore
-  comp_github_com_tibrezus_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_attempt
-  comp_github_com_tibrezus_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_piargs_gen -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_piargs
-  comp_github_com_tibrezus_harmostes_internal_review -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_timeline -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_graph
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_review
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
-  comp_github_com_tibrezus_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
-  comp_github_com_tibrezus_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ops
-  comp_github_com_tibrezus_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
-  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_crdwalk
-  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
-  comp_github_com_tibrezus_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ui
-  comp_github_com_tibrezus_harmostes_internal_webhook -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_attempt
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_gate
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_materialize
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_review
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_sessionstore
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
-  comp_github_com_tibrezus_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_piargs
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_controller
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_webhook
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ui
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_ui_fixture
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_attempt
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_gate
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_graph
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_k8s
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_api_v1alpha1
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_piargs
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_sessionstore
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_timeline
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_worker
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_version
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agent
-  comp_github_com_tibrezus_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_agentlineage
-  comp_github_com_tibrezus_harmostes_internal_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_observability
-  comp_github_com_tibrezus_harmostes_internal_agent -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_pijsonl
-  comp_github_com_tibrezus_harmostes_internal_agentlineage -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_dapr
-  comp_github_com_tibrezus_harmostes_internal_agentlineage -. "`depends on`" .-> comp_github_com_tibrezus_harmostes_internal_sessionstore
+  comp_github_com_Harmostes_harmostes_internal_attempt -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_claim
+  comp_github_com_Harmostes_harmostes_internal_attempt -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_capability -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_claim -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_attempt
+  comp_github_com_Harmostes_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_internal_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
+  comp_github_com_Harmostes_harmostes_internal_dapr -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_attempt
+  comp_github_com_Harmostes_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_review
+  comp_github_com_Harmostes_harmostes_internal_gate -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_capability
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_claim
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_worker
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_agent
+  comp_github_com_Harmostes_harmostes_internal_k8s -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_k8s -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_sessionstore
+  comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_attempt
+  comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_piargs_gen -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_piargs
+  comp_github_com_Harmostes_harmostes_internal_review -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_timeline -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_graph
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_review
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_agent
+  comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ops
+  comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
+  comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_crdwalk
+  comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
+  comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ui
+  comp_github_com_Harmostes_harmostes_internal_webhook -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_attempt
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_gate
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_materialize
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_review
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_sessionstore
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
+  comp_github_com_Harmostes_harmostes_internal_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_agent
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_piargs
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_agent -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_agent
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_controller
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_webhook
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_controller -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ui
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ui_fixture
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_attempt
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_gate
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_graph
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_piargs
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_sessionstore
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_worker
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_agent
+  comp_github_com_Harmostes_harmostes_cmd_harmostes_worker -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_agentlineage
+  comp_github_com_Harmostes_harmostes_internal_agent -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
+  comp_github_com_Harmostes_harmostes_internal_agent -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_pijsonl
+  comp_github_com_Harmostes_harmostes_internal_agentlineage -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
+  comp_github_com_Harmostes_harmostes_internal_agentlineage -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_sessionstore
 ```
 
 ## Component Views
@@ -447,8 +447,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostes["`github.com/tibrezus/harmostes`"]
-    HarmostesGithubComTibrezusHarmostes.Chartfs@{ shape: rectangle, label: "chartfs.go" }
+  subgraph HarmostesGithubComHarmostesHarmostes["`github.com/Harmostes/harmostes`"]
+    HarmostesGithubComHarmostesHarmostes.Chartfs@{ shape: rectangle, label: "chartfs.go" }
   end
 ```
 
@@ -456,22 +456,22 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesApiV1alpha1["`github.com/tibrezus/harmostes/api/v1alpha1`"]
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Actions@{ shape: rectangle, label: "actions.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.AgentprofileTypes@{ shape: rectangle, label: "agentprofile_types.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.AttemptTypes@{ shape: rectangle, label: "attempt_types.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.BindingTypes@{ shape: rectangle, label: "binding_types.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.ConnectionprofileTypes@{ shape: rectangle, label: "connectionprofile_types.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Extensions@{ shape: rectangle, label: "extensions.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Gates@{ shape: rectangle, label: "gates.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.GraphTypes@{ shape: rectangle, label: "graph_types.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Labels@{ shape: rectangle, label: "labels.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.ResultTypes@{ shape: rectangle, label: "result_types.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Reviewready@{ shape: rectangle, label: "reviewready.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.Template@{ shape: rectangle, label: "template.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.WorkflowConfig@{ shape: rectangle, label: "workflow_config.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.WorkflowTypes@{ shape: rectangle, label: "workflow_types.go" }
-    HarmostesGithubComTibrezusHarmostesApiV1alpha1.WorkflowtemplateTypes@{ shape: rectangle, label: "workflowtemplate_types.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesApiV1alpha1["`github.com/Harmostes/harmostes/api/v1alpha1`"]
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.Actions@{ shape: rectangle, label: "actions.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.AgentprofileTypes@{ shape: rectangle, label: "agentprofile_types.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.AttemptTypes@{ shape: rectangle, label: "attempt_types.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.BindingTypes@{ shape: rectangle, label: "binding_types.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.ConnectionprofileTypes@{ shape: rectangle, label: "connectionprofile_types.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.Extensions@{ shape: rectangle, label: "extensions.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.Gates@{ shape: rectangle, label: "gates.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.GraphTypes@{ shape: rectangle, label: "graph_types.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.Labels@{ shape: rectangle, label: "labels.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.ResultTypes@{ shape: rectangle, label: "result_types.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.Reviewready@{ shape: rectangle, label: "reviewready.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.Template@{ shape: rectangle, label: "template.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.WorkflowConfig@{ shape: rectangle, label: "workflow_config.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.WorkflowTypes@{ shape: rectangle, label: "workflow_types.go" }
+    HarmostesGithubComHarmostesHarmostesApiV1alpha1.WorkflowtemplateTypes@{ shape: rectangle, label: "workflowtemplate_types.go" }
   end
 ```
 
@@ -479,8 +479,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesCmdHarmostes["`github.com/tibrezus/harmostes/cmd/harmostes`"]
-    HarmostesGithubComTibrezusHarmostesCmdHarmostes.Main@{ shape: rectangle, label: "main.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesCmdHarmostes["`github.com/Harmostes/harmostes/cmd/harmostes`"]
+    HarmostesGithubComHarmostesHarmostesCmdHarmostes.Main@{ shape: rectangle, label: "main.go" }
   end
 ```
 
@@ -488,8 +488,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesCmdHarmostesAgent["`github.com/tibrezus/harmostes/cmd/harmostes-agent`"]
-    HarmostesGithubComTibrezusHarmostesCmdHarmostesAgent.Main2@{ shape: rectangle, label: "main.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesCmdHarmostesAgent["`github.com/Harmostes/harmostes/cmd/harmostes-agent`"]
+    HarmostesGithubComHarmostesHarmostesCmdHarmostesAgent.Main2@{ shape: rectangle, label: "main.go" }
   end
 ```
 
@@ -497,8 +497,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesCmdHarmostesController["`github.com/tibrezus/harmostes/cmd/harmostes-controller`"]
-    HarmostesGithubComTibrezusHarmostesCmdHarmostesController.Main3@{ shape: rectangle, label: "main.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesCmdHarmostesController["`github.com/Harmostes/harmostes/cmd/harmostes-controller`"]
+    HarmostesGithubComHarmostesHarmostesCmdHarmostesController.Main3@{ shape: rectangle, label: "main.go" }
   end
 ```
 
@@ -506,8 +506,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesCmdHarmostesUi["`github.com/tibrezus/harmostes/cmd/harmostes-ui`"]
-    HarmostesGithubComTibrezusHarmostesCmdHarmostesUi.Main4@{ shape: rectangle, label: "main.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesCmdHarmostesUi["`github.com/Harmostes/harmostes/cmd/harmostes-ui`"]
+    HarmostesGithubComHarmostesHarmostesCmdHarmostesUi.Main4@{ shape: rectangle, label: "main.go" }
   end
 ```
 
@@ -515,8 +515,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesCmdHarmostesWorker["`github.com/tibrezus/harmostes/cmd/harmostes-worker`"]
-    HarmostesGithubComTibrezusHarmostesCmdHarmostesWorker.Main5@{ shape: rectangle, label: "main.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesCmdHarmostesWorker["`github.com/Harmostes/harmostes/cmd/harmostes-worker`"]
+    HarmostesGithubComHarmostesHarmostesCmdHarmostesWorker.Main5@{ shape: rectangle, label: "main.go" }
   end
 ```
 
@@ -524,12 +524,12 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalAgent["`github.com/tibrezus/harmostes/internal/agent`"]
-    HarmostesGithubComTibrezusHarmostesInternalAgent.Agent@{ shape: rectangle, label: "agent.go" }
-    HarmostesGithubComTibrezusHarmostesInternalAgent.Rpc@{ shape: rectangle, label: "rpc.go" }
-    HarmostesGithubComTibrezusHarmostesInternalAgent.Session@{ shape: rectangle, label: "session.go" }
-    HarmostesGithubComTibrezusHarmostesInternalAgent.Telemetry@{ shape: rectangle, label: "telemetry.go" }
-    HarmostesGithubComTibrezusHarmostesInternalAgent.Usage@{ shape: rectangle, label: "usage.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalAgent["`github.com/Harmostes/harmostes/internal/agent`"]
+    HarmostesGithubComHarmostesHarmostesInternalAgent.Agent@{ shape: rectangle, label: "agent.go" }
+    HarmostesGithubComHarmostesHarmostesInternalAgent.Rpc@{ shape: rectangle, label: "rpc.go" }
+    HarmostesGithubComHarmostesHarmostesInternalAgent.Session@{ shape: rectangle, label: "session.go" }
+    HarmostesGithubComHarmostesHarmostesInternalAgent.Telemetry@{ shape: rectangle, label: "telemetry.go" }
+    HarmostesGithubComHarmostesHarmostesInternalAgent.Usage@{ shape: rectangle, label: "usage.go" }
   end
 ```
 
@@ -537,8 +537,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalAgentlineage["`github.com/tibrezus/harmostes/internal/agentlineage`"]
-    HarmostesGithubComTibrezusHarmostesInternalAgentlineage.Actor@{ shape: rectangle, label: "actor.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalAgentlineage["`github.com/Harmostes/harmostes/internal/agentlineage`"]
+    HarmostesGithubComHarmostesHarmostesInternalAgentlineage.Actor@{ shape: rectangle, label: "actor.go" }
   end
 ```
 
@@ -546,10 +546,10 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalAttempt["`github.com/tibrezus/harmostes/internal/attempt`"]
-    HarmostesGithubComTibrezusHarmostesInternalAttempt.Attempt@{ shape: rectangle, label: "attempt.go" }
-    HarmostesGithubComTibrezusHarmostesInternalAttempt.Claim@{ shape: rectangle, label: "claim.go" }
-    HarmostesGithubComTibrezusHarmostesInternalAttempt.Lifecycle@{ shape: rectangle, label: "lifecycle.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalAttempt["`github.com/Harmostes/harmostes/internal/attempt`"]
+    HarmostesGithubComHarmostesHarmostesInternalAttempt.Attempt@{ shape: rectangle, label: "attempt.go" }
+    HarmostesGithubComHarmostesHarmostesInternalAttempt.Claim@{ shape: rectangle, label: "claim.go" }
+    HarmostesGithubComHarmostesHarmostesInternalAttempt.Lifecycle@{ shape: rectangle, label: "lifecycle.go" }
   end
 ```
 
@@ -557,8 +557,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalCapability["`github.com/tibrezus/harmostes/internal/capability`"]
-    HarmostesGithubComTibrezusHarmostesInternalCapability.Policy@{ shape: rectangle, label: "policy.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalCapability["`github.com/Harmostes/harmostes/internal/capability`"]
+    HarmostesGithubComHarmostesHarmostesInternalCapability.Policy@{ shape: rectangle, label: "policy.go" }
   end
 ```
 
@@ -566,8 +566,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalClaim["`github.com/tibrezus/harmostes/internal/claim`"]
-    HarmostesGithubComTibrezusHarmostesInternalClaim.Trust@{ shape: rectangle, label: "trust.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalClaim["`github.com/Harmostes/harmostes/internal/claim`"]
+    HarmostesGithubComHarmostesHarmostesInternalClaim.Trust@{ shape: rectangle, label: "trust.go" }
   end
 ```
 
@@ -575,13 +575,13 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalController["`github.com/tibrezus/harmostes/internal/controller`"]
-    HarmostesGithubComTibrezusHarmostesInternalController.AttemptTrigger@{ shape: rectangle, label: "attempt_trigger.go" }
-    HarmostesGithubComTibrezusHarmostesInternalController.Janitor@{ shape: rectangle, label: "janitor.go" }
-    HarmostesGithubComTibrezusHarmostesInternalController.Telemetry2@{ shape: rectangle, label: "telemetry.go" }
-    HarmostesGithubComTibrezusHarmostesInternalController.TemplateHistory@{ shape: rectangle, label: "template_history.go" }
-    HarmostesGithubComTibrezusHarmostesInternalController.Trigger@{ shape: rectangle, label: "trigger.go" }
-    HarmostesGithubComTibrezusHarmostesInternalController.WorkflowController@{ shape: rectangle, label: "workflow_controller.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalController["`github.com/Harmostes/harmostes/internal/controller`"]
+    HarmostesGithubComHarmostesHarmostesInternalController.AttemptTrigger@{ shape: rectangle, label: "attempt_trigger.go" }
+    HarmostesGithubComHarmostesHarmostesInternalController.Janitor@{ shape: rectangle, label: "janitor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalController.Telemetry2@{ shape: rectangle, label: "telemetry.go" }
+    HarmostesGithubComHarmostesHarmostesInternalController.TemplateHistory@{ shape: rectangle, label: "template_history.go" }
+    HarmostesGithubComHarmostesHarmostesInternalController.Trigger@{ shape: rectangle, label: "trigger.go" }
+    HarmostesGithubComHarmostesHarmostesInternalController.WorkflowController@{ shape: rectangle, label: "workflow_controller.go" }
   end
 ```
 
@@ -589,8 +589,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalCrdwalk["`github.com/tibrezus/harmostes/internal/crdwalk`"]
-    HarmostesGithubComTibrezusHarmostesInternalCrdwalk.Crdwalk@{ shape: rectangle, label: "crdwalk.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalCrdwalk["`github.com/Harmostes/harmostes/internal/crdwalk`"]
+    HarmostesGithubComHarmostesHarmostesInternalCrdwalk.Crdwalk@{ shape: rectangle, label: "crdwalk.go" }
   end
 ```
 
@@ -598,9 +598,9 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalDapr["`github.com/tibrezus/harmostes/internal/dapr`"]
-    HarmostesGithubComTibrezusHarmostesInternalDapr.Client@{ shape: rectangle, label: "client.go" }
-    HarmostesGithubComTibrezusHarmostesInternalDapr.Sidecar@{ shape: rectangle, label: "sidecar.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalDapr["`github.com/Harmostes/harmostes/internal/dapr`"]
+    HarmostesGithubComHarmostesHarmostesInternalDapr.Client@{ shape: rectangle, label: "client.go" }
+    HarmostesGithubComHarmostesHarmostesInternalDapr.Sidecar@{ shape: rectangle, label: "sidecar.go" }
   end
 ```
 
@@ -608,8 +608,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalGate["`github.com/tibrezus/harmostes/internal/gate`"]
-    HarmostesGithubComTibrezusHarmostesInternalGate.Sweep@{ shape: rectangle, label: "sweep.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalGate["`github.com/Harmostes/harmostes/internal/gate`"]
+    HarmostesGithubComHarmostesHarmostesInternalGate.Sweep@{ shape: rectangle, label: "sweep.go" }
   end
 ```
 
@@ -617,17 +617,17 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalGraph["`github.com/tibrezus/harmostes/internal/graph`"]
-    HarmostesGithubComTibrezusHarmostesInternalGraph.AgentExecutor@{ shape: rectangle, label: "agent_executor.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.BranchExecutor@{ shape: rectangle, label: "branch_executor.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.Compile@{ shape: rectangle, label: "compile.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.Config@{ shape: rectangle, label: "config.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.DaprExecutors@{ shape: rectangle, label: "dapr_executors.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.DeployExecutors@{ shape: rectangle, label: "deploy_executors.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.Executor@{ shape: rectangle, label: "executor.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.GateExecutor@{ shape: rectangle, label: "gate_executor.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.Node@{ shape: rectangle, label: "node.go" }
-    HarmostesGithubComTibrezusHarmostesInternalGraph.PluginExecutor@{ shape: rectangle, label: "plugin_executor.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalGraph["`github.com/Harmostes/harmostes/internal/graph`"]
+    HarmostesGithubComHarmostesHarmostesInternalGraph.AgentExecutor@{ shape: rectangle, label: "agent_executor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.BranchExecutor@{ shape: rectangle, label: "branch_executor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.Compile@{ shape: rectangle, label: "compile.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.Config@{ shape: rectangle, label: "config.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.DaprExecutors@{ shape: rectangle, label: "dapr_executors.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.DeployExecutors@{ shape: rectangle, label: "deploy_executors.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.Executor@{ shape: rectangle, label: "executor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.GateExecutor@{ shape: rectangle, label: "gate_executor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.Node@{ shape: rectangle, label: "node.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.PluginExecutor@{ shape: rectangle, label: "plugin_executor.go" }
   end
 ```
 
@@ -635,11 +635,11 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalK8s["`github.com/tibrezus/harmostes/internal/k8s`"]
-    HarmostesGithubComTibrezusHarmostesInternalK8s.Job@{ shape: rectangle, label: "job.go" }
-    HarmostesGithubComTibrezusHarmostesInternalK8s.K8s@{ shape: rectangle, label: "k8s.go" }
-    HarmostesGithubComTibrezusHarmostesInternalK8s.Podobs@{ shape: rectangle, label: "podobs.go" }
-    HarmostesGithubComTibrezusHarmostesInternalK8s.Selfpod@{ shape: rectangle, label: "selfpod.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalK8s["`github.com/Harmostes/harmostes/internal/k8s`"]
+    HarmostesGithubComHarmostesHarmostesInternalK8s.Job@{ shape: rectangle, label: "job.go" }
+    HarmostesGithubComHarmostesHarmostesInternalK8s.K8s@{ shape: rectangle, label: "k8s.go" }
+    HarmostesGithubComHarmostesHarmostesInternalK8s.Podobs@{ shape: rectangle, label: "podobs.go" }
+    HarmostesGithubComHarmostesHarmostesInternalK8s.Selfpod@{ shape: rectangle, label: "selfpod.go" }
   end
 ```
 
@@ -647,8 +647,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalK8sK8sconform["`github.com/tibrezus/harmostes/internal/k8s/k8sconform`"]
-    HarmostesGithubComTibrezusHarmostesInternalK8sK8sconform.Conformance@{ shape: rectangle, label: "conformance.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalK8sK8sconform["`github.com/Harmostes/harmostes/internal/k8s/k8sconform`"]
+    HarmostesGithubComHarmostesHarmostesInternalK8sK8sconform.Conformance@{ shape: rectangle, label: "conformance.go" }
   end
 ```
 
@@ -656,8 +656,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalMaterialize["`github.com/tibrezus/harmostes/internal/materialize`"]
-    HarmostesGithubComTibrezusHarmostesInternalMaterialize.Materialize@{ shape: rectangle, label: "materialize.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalMaterialize["`github.com/Harmostes/harmostes/internal/materialize`"]
+    HarmostesGithubComHarmostesHarmostesInternalMaterialize.Materialize@{ shape: rectangle, label: "materialize.go" }
   end
 ```
 
@@ -665,10 +665,10 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalObservability["`github.com/tibrezus/harmostes/internal/observability`"]
-    HarmostesGithubComTibrezusHarmostesInternalObservability.Logging@{ shape: rectangle, label: "logging.go" }
-    HarmostesGithubComTibrezusHarmostesInternalObservability.Observability@{ shape: rectangle, label: "observability.go" }
-    HarmostesGithubComTibrezusHarmostesInternalObservability.Propagation@{ shape: rectangle, label: "propagation.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalObservability["`github.com/Harmostes/harmostes/internal/observability`"]
+    HarmostesGithubComHarmostesHarmostesInternalObservability.Logging@{ shape: rectangle, label: "logging.go" }
+    HarmostesGithubComHarmostesHarmostesInternalObservability.Observability@{ shape: rectangle, label: "observability.go" }
+    HarmostesGithubComHarmostesHarmostesInternalObservability.Propagation@{ shape: rectangle, label: "propagation.go" }
   end
 ```
 
@@ -676,9 +676,9 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalOps["`github.com/tibrezus/harmostes/internal/ops`"]
-    HarmostesGithubComTibrezusHarmostesInternalOps.Ops@{ shape: rectangle, label: "ops.go" }
-    HarmostesGithubComTibrezusHarmostesInternalOps.Registry@{ shape: rectangle, label: "registry.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalOps["`github.com/Harmostes/harmostes/internal/ops`"]
+    HarmostesGithubComHarmostesHarmostesInternalOps.Ops@{ shape: rectangle, label: "ops.go" }
+    HarmostesGithubComHarmostesHarmostesInternalOps.Registry@{ shape: rectangle, label: "registry.go" }
   end
 ```
 
@@ -686,8 +686,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalPiargs["`github.com/tibrezus/harmostes/internal/piargs`"]
-    HarmostesGithubComTibrezusHarmostesInternalPiargs.Piargs@{ shape: rectangle, label: "piargs.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalPiargs["`github.com/Harmostes/harmostes/internal/piargs`"]
+    HarmostesGithubComHarmostesHarmostesInternalPiargs.Piargs@{ shape: rectangle, label: "piargs.go" }
   end
 ```
 
@@ -695,8 +695,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalPiargsGen["`github.com/tibrezus/harmostes/internal/piargs/gen`"]
-    HarmostesGithubComTibrezusHarmostesInternalPiargsGen.Main6@{ shape: rectangle, label: "main.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalPiargsGen["`github.com/Harmostes/harmostes/internal/piargs/gen`"]
+    HarmostesGithubComHarmostesHarmostesInternalPiargsGen.Main6@{ shape: rectangle, label: "main.go" }
   end
 ```
 
@@ -704,8 +704,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalPijsonl["`github.com/tibrezus/harmostes/internal/pijsonl`"]
-    HarmostesGithubComTibrezusHarmostesInternalPijsonl.Types@{ shape: rectangle, label: "types.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalPijsonl["`github.com/Harmostes/harmostes/internal/pijsonl`"]
+    HarmostesGithubComHarmostesHarmostesInternalPijsonl.Types@{ shape: rectangle, label: "types.go" }
   end
 ```
 
@@ -713,8 +713,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalReview["`github.com/tibrezus/harmostes/internal/review`"]
-    HarmostesGithubComTibrezusHarmostesInternalReview.Review@{ shape: rectangle, label: "review.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalReview["`github.com/Harmostes/harmostes/internal/review`"]
+    HarmostesGithubComHarmostesHarmostesInternalReview.Review@{ shape: rectangle, label: "review.go" }
   end
 ```
 
@@ -722,10 +722,10 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalSessionstore["`github.com/tibrezus/harmostes/internal/sessionstore`"]
-    HarmostesGithubComTibrezusHarmostesInternalSessionstore.Carry@{ shape: rectangle, label: "carry.go" }
-    HarmostesGithubComTibrezusHarmostesInternalSessionstore.MountpointUnix@{ shape: rectangle, label: "mountpoint_unix.go" }
-    HarmostesGithubComTibrezusHarmostesInternalSessionstore.Sessionstore@{ shape: rectangle, label: "sessionstore.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalSessionstore["`github.com/Harmostes/harmostes/internal/sessionstore`"]
+    HarmostesGithubComHarmostesHarmostesInternalSessionstore.Carry@{ shape: rectangle, label: "carry.go" }
+    HarmostesGithubComHarmostesHarmostesInternalSessionstore.MountpointUnix@{ shape: rectangle, label: "mountpoint_unix.go" }
+    HarmostesGithubComHarmostesHarmostesInternalSessionstore.Sessionstore@{ shape: rectangle, label: "sessionstore.go" }
   end
 ```
 
@@ -733,8 +733,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalTimeline["`github.com/tibrezus/harmostes/internal/timeline`"]
-    HarmostesGithubComTibrezusHarmostesInternalTimeline.Timeline@{ shape: rectangle, label: "timeline.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalTimeline["`github.com/Harmostes/harmostes/internal/timeline`"]
+    HarmostesGithubComHarmostesHarmostesInternalTimeline.Timeline@{ shape: rectangle, label: "timeline.go" }
   end
 ```
 
@@ -742,16 +742,16 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalUi["`github.com/tibrezus/harmostes/internal/ui`"]
-    HarmostesGithubComTibrezusHarmostesInternalUi.Auth@{ shape: rectangle, label: "auth.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.Dapr@{ shape: rectangle, label: "dapr.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.EventTimeline@{ shape: rectangle, label: "event_timeline.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.Events@{ shape: rectangle, label: "events.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.PipelineView@{ shape: rectangle, label: "pipeline_view.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.Platforms@{ shape: rectangle, label: "platforms.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.Server@{ shape: rectangle, label: "server.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.SourceBridge@{ shape: rectangle, label: "source_bridge.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUi.Topology@{ shape: rectangle, label: "topology.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalUi["`github.com/Harmostes/harmostes/internal/ui`"]
+    HarmostesGithubComHarmostesHarmostesInternalUi.Auth@{ shape: rectangle, label: "auth.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.Dapr@{ shape: rectangle, label: "dapr.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.EventTimeline@{ shape: rectangle, label: "event_timeline.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.Events@{ shape: rectangle, label: "events.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.PipelineView@{ shape: rectangle, label: "pipeline_view.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.Platforms@{ shape: rectangle, label: "platforms.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.Server@{ shape: rectangle, label: "server.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.SourceBridge@{ shape: rectangle, label: "source_bridge.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.Topology@{ shape: rectangle, label: "topology.go" }
   end
 ```
 
@@ -759,9 +759,9 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalUiFixture["`github.com/tibrezus/harmostes/internal/ui/fixture`"]
-    HarmostesGithubComTibrezusHarmostesInternalUiFixture.Fixture@{ shape: rectangle, label: "fixture.go" }
-    HarmostesGithubComTibrezusHarmostesInternalUiFixture.Timeline2@{ shape: rectangle, label: "timeline.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalUiFixture["`github.com/Harmostes/harmostes/internal/ui/fixture`"]
+    HarmostesGithubComHarmostesHarmostesInternalUiFixture.Fixture@{ shape: rectangle, label: "fixture.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUiFixture.Timeline2@{ shape: rectangle, label: "timeline.go" }
   end
 ```
 
@@ -769,9 +769,9 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalWebhook["`github.com/tibrezus/harmostes/internal/webhook`"]
-    HarmostesGithubComTibrezusHarmostesInternalWebhook.Landing@{ shape: rectangle, label: "landing.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWebhook.Webhook@{ shape: rectangle, label: "webhook.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalWebhook["`github.com/Harmostes/harmostes/internal/webhook`"]
+    HarmostesGithubComHarmostesHarmostesInternalWebhook.Landing@{ shape: rectangle, label: "landing.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWebhook.Webhook@{ shape: rectangle, label: "webhook.go" }
   end
 ```
 
@@ -779,19 +779,19 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesInternalWorker["`github.com/tibrezus/harmostes/internal/worker`"]
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Agentprofile@{ shape: rectangle, label: "agentprofile.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Consumer@{ shape: rectangle, label: "consumer.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Dispatch@{ shape: rectangle, label: "dispatch.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Extensions2@{ shape: rectangle, label: "extensions.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Initruntime@{ shape: rectangle, label: "initruntime.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.PiUsage@{ shape: rectangle, label: "pi_usage.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Pipeline@{ shape: rectangle, label: "pipeline.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Plugin@{ shape: rectangle, label: "plugin.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.ProcgroupUnix@{ shape: rectangle, label: "procgroup_unix.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Research@{ shape: rectangle, label: "research.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.SessionsJanitor@{ shape: rectangle, label: "sessions_janitor.go" }
-    HarmostesGithubComTibrezusHarmostesInternalWorker.Toolchain@{ shape: rectangle, label: "toolchain.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesInternalWorker["`github.com/Harmostes/harmostes/internal/worker`"]
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Agentprofile@{ shape: rectangle, label: "agentprofile.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Consumer@{ shape: rectangle, label: "consumer.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Dispatch@{ shape: rectangle, label: "dispatch.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Extensions2@{ shape: rectangle, label: "extensions.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Initruntime@{ shape: rectangle, label: "initruntime.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.PiUsage@{ shape: rectangle, label: "pi_usage.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Pipeline@{ shape: rectangle, label: "pipeline.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Plugin@{ shape: rectangle, label: "plugin.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.ProcgroupUnix@{ shape: rectangle, label: "procgroup_unix.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Research@{ shape: rectangle, label: "research.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.SessionsJanitor@{ shape: rectangle, label: "sessions_janitor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalWorker.Toolchain@{ shape: rectangle, label: "toolchain.go" }
   end
 ```
 
@@ -799,8 +799,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesToolsConformance["`github.com/tibrezus/harmostes/tools/conformance`"]
-    HarmostesGithubComTibrezusHarmostesToolsConformance.Main7@{ shape: rectangle, label: "main.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesToolsConformance["`github.com/Harmostes/harmostes/tools/conformance`"]
+    HarmostesGithubComHarmostesHarmostesToolsConformance.Main7@{ shape: rectangle, label: "main.go" }
   end
 ```
 
@@ -808,8 +808,8 @@ graph TB
 
 ```mermaid
 graph TB
-  subgraph HarmostesGithubComTibrezusHarmostesVersion["`github.com/tibrezus/harmostes/version`"]
-    HarmostesGithubComTibrezusHarmostesVersion.Version@{ shape: rectangle, label: "version.go" }
+  subgraph HarmostesGithubComHarmostesHarmostesVersion["`github.com/Harmostes/harmostes/version`"]
+    HarmostesGithubComHarmostesHarmostesVersion.Version@{ shape: rectangle, label: "version.go" }
   end
 ```
 
@@ -834,10 +834,10 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 35 build-target components (7 executables, 28 libraries). Entrypoints: github.com/tibrezus/harmostes/cmd/harmostes, github.com/tibrezus/harmostes/cmd/harmostes-agent, github.com/tibrezus/harmostes/cmd/harmostes-controller, github.com/tibrezus/harmostes/cmd/harmostes-ui, github.com/tibrezus/harmostes/cmd/harmostes-worker, github.com/tibrezus/harmostes/internal/piargs/gen, github.com/tibrezus/harmostes/tools/conformance. Test runner: go test ./.... 58 external packages. 30 test definitions covering 30/35 components.'
+    description 'harmostes. 35 build-target components (7 executables, 28 libraries). Entrypoints: github.com/Harmostes/harmostes/cmd/harmostes, github.com/Harmostes/harmostes/cmd/harmostes-agent, github.com/Harmostes/harmostes/cmd/harmostes-controller, github.com/Harmostes/harmostes/cmd/harmostes-ui, github.com/Harmostes/harmostes/cmd/harmostes-worker, github.com/Harmostes/harmostes/internal/piargs/gen, github.com/Harmostes/harmostes/tools/conformance. Test runner: go test ./.... 58 external packages. 30 test definitions covering 30/35 components.'
 
-    // RIG comp-1: github.com/tibrezus/harmostes (package_library, go)
-    githubComTibrezusHarmostes = container 'github.com/tibrezus/harmostes' {
+    // RIG comp-1: github.com/Harmostes/harmostes (package_library, go)
+    githubComHarmostesHarmostes = container 'github.com/Harmostes/harmostes' {
       description 'RIG comp-1: package_library. (go). 1 source file. 1 test.'
 
       // chartfs.go
@@ -853,8 +853,8 @@ build compiled.'
       }
     }
 
-    // RIG comp-2: github.com/tibrezus/harmostes/api/v1alpha1 (package_library, go)
-    githubComTibrezusHarmostesApiV1alpha1 = container 'github.com/tibrezus/harmostes/api/v1alpha1' {
+    // RIG comp-2: github.com/Harmostes/harmostes/api/v1alpha1 (package_library, go)
+    githubComHarmostesHarmostesApiV1alpha1 = container 'github.com/Harmostes/harmostes/api/v1alpha1' {
       description 'RIG comp-2: package_library. (go). 15 source files. 1 test.'
 
       // api/v1alpha1/actions.go
@@ -1026,9 +1026,9 @@ adding a new workflow archetype is a YAML change, not a code change.'
       }
     }
 
-    // RIG comp-3: github.com/tibrezus/harmostes/cmd/harmostes (executable, go)
-    githubComTibrezusHarmostesCmdHarmostes = container 'github.com/tibrezus/harmostes/cmd/harmostes' {
-      description 'RIG comp-3: executable. (go). 9 source files. entrypoint. 1 test. depends on: github.com/tibrezus/harmostes/internal/ops, github.com/tibrezus/harmostes/version.'
+    // RIG comp-3: github.com/Harmostes/harmostes/cmd/harmostes (executable, go)
+    githubComHarmostesHarmostesCmdHarmostes = container 'github.com/Harmostes/harmostes/cmd/harmostes' {
+      description 'RIG comp-3: executable. (go). 9 source files. entrypoint. 1 test. depends on: github.com/Harmostes/harmostes/internal/ops, github.com/Harmostes/harmostes/version.'
 
       // cmd/harmostes/main.go
       main = component 'main.go' {
@@ -1051,9 +1051,9 @@ Exit codes: 0 ok  1 error  2 usage.'
       // 8 file(s) without doc comments or exports: globals.go, mcp.go, output.go, parse.go, render.go, resource.go, verbs.go, version.go
     }
 
-    // RIG comp-4: github.com/tibrezus/harmostes/cmd/harmostes-agent (executable, go)
-    githubComTibrezusHarmostesCmdHarmostesAgent = container 'github.com/tibrezus/harmostes/cmd/harmostes-agent' {
-      description 'RIG comp-4: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/piargs, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
+    // RIG comp-4: github.com/Harmostes/harmostes/cmd/harmostes-agent (executable, go)
+    githubComHarmostesHarmostesCmdHarmostesAgent = container 'github.com/Harmostes/harmostes/cmd/harmostes-agent' {
+      description 'RIG comp-4: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/piargs, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
 
       // cmd/harmostes-agent/main.go
       main2 = component 'main.go' {
@@ -1075,9 +1075,9 @@ Exit: 0 gate green  1 gate failed after --max-fixes  2 agent/pi error.'
       }
     }
 
-    // RIG comp-5: github.com/tibrezus/harmostes/cmd/harmostes-controller (executable, go)
-    githubComTibrezusHarmostesCmdHarmostesController = container 'github.com/tibrezus/harmostes/cmd/harmostes-controller' {
-      description 'RIG comp-5: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/tibrezus/harmostes/internal/controller, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/webhook, github.com/tibrezus/harmostes/version.'
+    // RIG comp-5: github.com/Harmostes/harmostes/cmd/harmostes-controller (executable, go)
+    githubComHarmostesHarmostesCmdHarmostesController = container 'github.com/Harmostes/harmostes/cmd/harmostes-controller' {
+      description 'RIG comp-5: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/Harmostes/harmostes/internal/controller, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/webhook, github.com/Harmostes/harmostes/version.'
 
       // cmd/harmostes-controller/main.go
       // Exports: func ServeHTTP
@@ -1092,9 +1092,9 @@ in-cluster identity (service account + image pull secret).'
       }
     }
 
-    // RIG comp-6: github.com/tibrezus/harmostes/cmd/harmostes-ui (executable, go)
-    githubComTibrezusHarmostesCmdHarmostesUi = container 'github.com/tibrezus/harmostes/cmd/harmostes-ui' {
-      description 'RIG comp-6: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/tibrezus/harmostes, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/ui, github.com/tibrezus/harmostes/internal/ui/fixture, github.com/tibrezus/harmostes/version.'
+    // RIG comp-6: github.com/Harmostes/harmostes/cmd/harmostes-ui (executable, go)
+    githubComHarmostesHarmostesCmdHarmostesUi = container 'github.com/Harmostes/harmostes/cmd/harmostes-ui' {
+      description 'RIG comp-6: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/Harmostes/harmostes, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/ui, github.com/Harmostes/harmostes/internal/ui/fixture, github.com/Harmostes/harmostes/version.'
 
       // cmd/harmostes-ui/main.go
       main4 = component 'main.go' {
@@ -1117,9 +1117,9 @@ Flags:
       }
     }
 
-    // RIG comp-7: github.com/tibrezus/harmostes/cmd/harmostes-worker (executable, go)
-    githubComTibrezusHarmostesCmdHarmostesWorker = container 'github.com/tibrezus/harmostes/cmd/harmostes-worker' {
-      description 'RIG comp-7: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/tibrezus/harmostes/internal/attempt, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/piargs, github.com/tibrezus/harmostes/internal/sessionstore, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/worker, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent, github.com/tibrezus/harmostes/internal/agentlineage.'
+    // RIG comp-7: github.com/Harmostes/harmostes/cmd/harmostes-worker (executable, go)
+    githubComHarmostesHarmostesCmdHarmostesWorker = container 'github.com/Harmostes/harmostes/cmd/harmostes-worker' {
+      description 'RIG comp-7: executable. (go). 1 source file. entrypoint. 1 test. depends on: github.com/Harmostes/harmostes/internal/attempt, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/gate, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/piargs, github.com/Harmostes/harmostes/internal/sessionstore, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent, github.com/Harmostes/harmostes/internal/agentlineage.'
 
       // cmd/harmostes-worker/main.go
       // Exports: func Get
@@ -1143,9 +1143,9 @@ Env (the run form):
       }
     }
 
-    // RIG comp-8: github.com/tibrezus/harmostes/internal/agent (package_library, go)
-    githubComTibrezusHarmostesInternalAgent = container 'github.com/tibrezus/harmostes/internal/agent' {
-      description 'RIG comp-8: package_library. (go). 5 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/pijsonl.'
+    // RIG comp-8: github.com/Harmostes/harmostes/internal/agent (package_library, go)
+    githubComHarmostesHarmostesInternalAgent = container 'github.com/Harmostes/harmostes/internal/agent' {
+      description 'RIG comp-8: package_library. (go). 5 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/pijsonl.'
 
       // internal/agent/agent.go
       // Exports: type Event, type Logger, type PiSession, type Gate, type CmdGate, func Run, type Result, type TaskOption, func WithSessionWriter, func WithToolPublisher, type TurnProgress, type TurnPublisher, func WithTurnPublisher, func WithSessionMeta, func Task
@@ -1203,9 +1203,9 @@ output so every workflow run reports its token consumption.'
       }
     }
 
-    // RIG comp-9: github.com/tibrezus/harmostes/internal/agentlineage (package_library, go)
-    githubComTibrezusHarmostesInternalAgentlineage = container 'github.com/tibrezus/harmostes/internal/agentlineage' {
-      description 'RIG comp-9: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/sessionstore.'
+    // RIG comp-9: github.com/Harmostes/harmostes/internal/agentlineage (package_library, go)
+    githubComHarmostesHarmostesInternalAgentlineage = container 'github.com/Harmostes/harmostes/internal/agentlineage' {
+      description 'RIG comp-9: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/sessionstore.'
 
       // internal/agentlineage/actor.go
       // Exports: ActorType, type Session, func ActorID, type Host, func Config, func ServeHTTP
@@ -1229,9 +1229,9 @@ Contract (dapr docs: reference/api/actors_api): the hosting app serves
       }
     }
 
-    // RIG comp-10: github.com/tibrezus/harmostes/internal/attempt (package_library, go)
-    githubComTibrezusHarmostesInternalAttempt = container 'github.com/tibrezus/harmostes/internal/attempt' {
-      description 'RIG comp-10: package_library. (go). 3 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/claim, github.com/tibrezus/harmostes/api/v1alpha1.'
+    // RIG comp-10: github.com/Harmostes/harmostes/internal/attempt (package_library, go)
+    githubComHarmostesHarmostesInternalAttempt = container 'github.com/Harmostes/harmostes/internal/attempt' {
+      description 'RIG comp-10: package_library. (go). 3 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/attempt/attempt.go
       // Exports: type TriggerContext, func DeriveObjective, func DeriveKind, func DeriveTargetedState, func DesiredOutcome, func RepoID, func Identity, func AttemptName
@@ -1262,9 +1262,9 @@ fragmenting history.'
       }
     }
 
-    // RIG comp-11: github.com/tibrezus/harmostes/internal/capability (package_library, go)
-    githubComTibrezusHarmostesInternalCapability = container 'github.com/tibrezus/harmostes/internal/capability' {
-      description 'RIG comp-11: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+    // RIG comp-11: github.com/Harmostes/harmostes/internal/capability (package_library, go)
+    githubComHarmostesHarmostesInternalCapability = container 'github.com/Harmostes/harmostes/internal/capability' {
+      description 'RIG comp-11: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/capability/policy.go
       // Exports: type Violation, type Error, func Error, func Authorize, func AuthorizeNode, func NewError, func FormatViolations
@@ -1288,9 +1288,9 @@ bindings Granted slice is the authority scope for that binding. A nodes
       }
     }
 
-    // RIG comp-12: github.com/tibrezus/harmostes/internal/claim (package_library, go)
-    githubComTibrezusHarmostesInternalClaim = container 'github.com/tibrezus/harmostes/internal/claim' {
-      description 'RIG comp-12: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+    // RIG comp-12: github.com/Harmostes/harmostes/internal/claim (package_library, go)
+    githubComHarmostesHarmostesInternalClaim = container 'github.com/Harmostes/harmostes/internal/claim' {
+      description 'RIG comp-12: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/claim/trust.go
       // Exports: type ValidationScope, func IsEmpty, type Promotion, func Enforce, func Promote, func HasValidated, func MatchGlob
@@ -1310,9 +1310,9 @@ recorded. The kernel never trusts tea leaves.'
       }
     }
 
-    // RIG comp-13: github.com/tibrezus/harmostes/internal/controller (package_library, go)
-    githubComTibrezusHarmostesInternalController = container 'github.com/tibrezus/harmostes/internal/controller' {
-      description 'RIG comp-13: package_library. (go). 6 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/attempt, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/version.'
+    // RIG comp-13: github.com/Harmostes/harmostes/internal/controller (package_library, go)
+    githubComHarmostesHarmostesInternalController = container 'github.com/Harmostes/harmostes/internal/controller' {
+      description 'RIG comp-13: package_library. (go). 6 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/attempt, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/version.'
 
       // internal/controller/attempt_trigger.go
       // Exports: func Create, func Delete, func Generic, func Update
@@ -1359,8 +1359,8 @@ owns the run outcome.'
       }
     }
 
-    // RIG comp-14: github.com/tibrezus/harmostes/internal/crdwalk (package_library, go)
-    githubComTibrezusHarmostesInternalCrdwalk = container 'github.com/tibrezus/harmostes/internal/crdwalk' {
+    // RIG comp-14: github.com/Harmostes/harmostes/internal/crdwalk (package_library, go)
+    githubComHarmostesHarmostesInternalCrdwalk = container 'github.com/Harmostes/harmostes/internal/crdwalk' {
       description 'RIG comp-14: package_library. (go). 1 source file. 1 test.'
 
       // internal/crdwalk/crdwalk.go
@@ -1385,9 +1385,9 @@ round-trip. The acceptance matrix is derived from the same walk, so new
       }
     }
 
-    // RIG comp-15: github.com/tibrezus/harmostes/internal/dapr (package_library, go)
-    githubComTibrezusHarmostesInternalDapr = container 'github.com/tibrezus/harmostes/internal/dapr' {
-      description 'RIG comp-15: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/observability.'
+    // RIG comp-15: github.com/Harmostes/harmostes/internal/dapr (package_library, go)
+    githubComHarmostesHarmostesInternalDapr = container 'github.com/Harmostes/harmostes/internal/dapr' {
+      description 'RIG comp-15: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/observability.'
 
       // internal/dapr/client.go
       // Exports: type Client, type HTTPClient, func New, func GetState, func InvokeActor, func GetActorState, func SaveActorState, func SaveState, func SaveStateTTL, func GetBulkState, func DeleteState, func Publish, func GetSecret, func Tracing, func InvokeActor, func GetActorState, func SaveActorState, func GetState, func SaveState, func SaveStateTTL
@@ -1406,9 +1406,9 @@ Component CR) so this client never talks to Valkey directly.'
       }
     }
 
-    // RIG comp-16: github.com/tibrezus/harmostes/internal/gate (package_library, go)
-    githubComTibrezusHarmostesInternalGate = container 'github.com/tibrezus/harmostes/internal/gate' {
-      description 'RIG comp-16: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/attempt, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline.'
+    // RIG comp-16: github.com/Harmostes/harmostes/internal/gate (package_library, go)
+    githubComHarmostesHarmostesInternalGate = container 'github.com/Harmostes/harmostes/internal/gate' {
+      description 'RIG comp-16: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/attempt, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline.'
 
       // internal/gate/sweep.go
       // Exports: type StatusPatcher, type GateDeps, type GateWake, type GateDispatch, func RunReviewGateSweep, func RunReviewGateWake
@@ -1418,9 +1418,9 @@ Component CR) so this client never talks to Valkey directly.'
       // 1 file(s) without doc comments or exports: telemetry.go
     }
 
-    // RIG comp-17: github.com/tibrezus/harmostes/internal/graph (package_library, go)
-    githubComTibrezusHarmostesInternalGraph = container 'github.com/tibrezus/harmostes/internal/graph' {
-      description 'RIG comp-17: package_library. (go). 10 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/capability, github.com/tibrezus/harmostes/internal/claim, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/worker, github.com/tibrezus/harmostes/internal/agent.'
+    // RIG comp-17: github.com/Harmostes/harmostes/internal/graph (package_library, go)
+    githubComHarmostesHarmostesInternalGraph = container 'github.com/Harmostes/harmostes/internal/graph' {
+      description 'RIG comp-17: package_library. (go). 10 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/capability, github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/graph/agent_executor.go
       // Exports: type AgentExecutor, func NewAgentExecutor, func Type, func Deterministic, func ExecutionClass, func Execute
@@ -1497,9 +1497,9 @@ Registry.Register.'
       }
     }
 
-    // RIG comp-18: github.com/tibrezus/harmostes/internal/k8s (package_library, go)
-    githubComTibrezusHarmostesInternalK8s = container 'github.com/tibrezus/harmostes/internal/k8s' {
-      description 'RIG comp-18: package_library. (go). 4 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/sessionstore.'
+    // RIG comp-18: github.com/Harmostes/harmostes/internal/k8s (package_library, go)
+    githubComHarmostesHarmostesInternalK8s = container 'github.com/Harmostes/harmostes/internal/k8s' {
+      description 'RIG comp-18: package_library. (go). 4 source files. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/sessionstore.'
 
       // internal/k8s/job.go
       // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, func SkillsTokenSecret, type AttemptJobParams, func AttachmentSubPath, func ReservedAttemptMountPaths, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListLiveAgentSessionJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed
@@ -1528,9 +1528,9 @@ Workflow CR) and a ConfigMap-backed TaskResolver.'
       }
     }
 
-    // RIG comp-19: github.com/tibrezus/harmostes/internal/k8s/k8sconform (package_library, go)
-    githubComTibrezusHarmostesInternalK8sK8sconform = container 'github.com/tibrezus/harmostes/internal/k8s/k8sconform' {
-      description 'RIG comp-19: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/internal/attempt, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1.'
+    // RIG comp-19: github.com/Harmostes/harmostes/internal/k8s/k8sconform (package_library, go)
+    githubComHarmostesHarmostesInternalK8sK8sconform = container 'github.com/Harmostes/harmostes/internal/k8s/k8sconform' {
+      description 'RIG comp-19: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/internal/attempt, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/k8s/k8sconform/conformance.go
       // Exports: type Backend, func Run
@@ -1551,8 +1551,8 @@ behavior therefore fails on Envtest, never silently on Fake.'
       }
     }
 
-    // RIG comp-20: github.com/tibrezus/harmostes/internal/materialize (package_library, go)
-    githubComTibrezusHarmostesInternalMaterialize = container 'github.com/tibrezus/harmostes/internal/materialize' {
+    // RIG comp-20: github.com/Harmostes/harmostes/internal/materialize (package_library, go)
+    githubComHarmostesHarmostesInternalMaterialize = container 'github.com/Harmostes/harmostes/internal/materialize' {
       description 'RIG comp-20: package_library. (go). 1 source file. 1 test.'
 
       // internal/materialize/materialize.go
@@ -1577,8 +1577,8 @@ mount, template-count-agnostic.
       }
     }
 
-    // RIG comp-21: github.com/tibrezus/harmostes/internal/observability (package_library, go)
-    githubComTibrezusHarmostesInternalObservability = container 'github.com/tibrezus/harmostes/internal/observability' {
+    // RIG comp-21: github.com/Harmostes/harmostes/internal/observability (package_library, go)
+    githubComHarmostesHarmostesInternalObservability = container 'github.com/Harmostes/harmostes/internal/observability' {
       description 'RIG comp-21: package_library. (go). 3 source files. 1 test.'
 
       // internal/observability/logging.go
@@ -1607,9 +1607,9 @@ a short-lived worker Job flushes its telemetry before os.Exit.'
       }
     }
 
-    // RIG comp-22: github.com/tibrezus/harmostes/internal/ops (package_library, go)
-    githubComTibrezusHarmostesInternalOps = container 'github.com/tibrezus/harmostes/internal/ops' {
-      description 'RIG comp-22: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1.'
+    // RIG comp-22: github.com/Harmostes/harmostes/internal/ops (package_library, go)
+    githubComHarmostesHarmostesInternalOps = container 'github.com/Harmostes/harmostes/internal/ops' {
+      description 'RIG comp-22: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/ops/ops.go
       // Exports: ErrNotFound, type Config, type Core, func New, func NewWithClient, func Namespace, type WorkflowSummary, type AttemptSummary, type AttemptDetail, type RunSummary, type NodeSummary, type TemplateSummary, type LogResult, func ListWorkflows, func GetWorkflow, func TriggerWorkflow, func ListAttempts, func GetAttempt, func WaitAttempt, func AttemptLogs
@@ -1652,8 +1652,8 @@ the resource NotSurfaced with a reason, deliberately).
       }
     }
 
-    // RIG comp-23: github.com/tibrezus/harmostes/internal/piargs (package_library, go)
-    githubComTibrezusHarmostesInternalPiargs = container 'github.com/tibrezus/harmostes/internal/piargs' {
+    // RIG comp-23: github.com/Harmostes/harmostes/internal/piargs (package_library, go)
+    githubComHarmostesHarmostesInternalPiargs = container 'github.com/Harmostes/harmostes/internal/piargs' {
       description 'RIG comp-23: package_library. (go). 1 source file. 1 test.'
 
       // internal/piargs/piargs.go
@@ -1671,9 +1671,9 @@ flags). TestPiargsIsLeaf keeps it that way.'
       }
     }
 
-    // RIG comp-24: github.com/tibrezus/harmostes/internal/piargs/gen (executable, go)
-    githubComTibrezusHarmostesInternalPiargsGen = container 'github.com/tibrezus/harmostes/internal/piargs/gen' {
-      description 'RIG comp-24: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/tibrezus/harmostes/internal/piargs.'
+    // RIG comp-24: github.com/Harmostes/harmostes/internal/piargs/gen (executable, go)
+    githubComHarmostesHarmostesInternalPiargsGen = container 'github.com/Harmostes/harmostes/internal/piargs/gen' {
+      description 'RIG comp-24: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/Harmostes/harmostes/internal/piargs.'
 
       // internal/piargs/gen/main.go
       main6 = component 'main.go' {
@@ -1686,8 +1686,8 @@ runtime). Run: go generate ./internal/piargs'
       }
     }
 
-    // RIG comp-25: github.com/tibrezus/harmostes/internal/pijsonl (package_library, go)
-    githubComTibrezusHarmostesInternalPijsonl = container 'github.com/tibrezus/harmostes/internal/pijsonl' {
+    // RIG comp-25: github.com/Harmostes/harmostes/internal/pijsonl (package_library, go)
+    githubComHarmostesHarmostesInternalPijsonl = container 'github.com/Harmostes/harmostes/internal/pijsonl' {
       description 'RIG comp-25: package_library. (go). 1 source file. no tests.'
 
       // internal/pijsonl/types.go
@@ -1710,9 +1710,9 @@ restart.'
       }
     }
 
-    // RIG comp-26: github.com/tibrezus/harmostes/internal/review (package_library, go)
-    githubComTibrezusHarmostesInternalReview = container 'github.com/tibrezus/harmostes/internal/review' {
-      description 'RIG comp-26: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+    // RIG comp-26: github.com/Harmostes/harmostes/internal/review (package_library, go)
+    githubComHarmostesHarmostesInternalReview = container 'github.com/Harmostes/harmostes/internal/review' {
+      description 'RIG comp-26: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/review/review.go
       // Exports: type Decision, type Envelope, type Evaluation, type ReleaseCode, type HoldCause, func HoldCauseOf, type API, type ReviewThread, type PullRequest, func HasLabel, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func PostComment, func DeleteLabel, func PostCommitStatus, func ListReviewThreads
@@ -1736,8 +1736,8 @@ Trigger Envelope and let the pipeline continue (the kernel
       }
     }
 
-    // RIG comp-27: github.com/tibrezus/harmostes/internal/sessionstore (package_library, go)
-    githubComTibrezusHarmostesInternalSessionstore = container 'github.com/tibrezus/harmostes/internal/sessionstore' {
+    // RIG comp-27: github.com/Harmostes/harmostes/internal/sessionstore (package_library, go)
+    githubComHarmostesHarmostesInternalSessionstore = container 'github.com/Harmostes/harmostes/internal/sessionstore' {
       description 'RIG comp-27: package_library. (go). 3 source files. 1 test.'
 
       // internal/sessionstore/carry.go
@@ -1766,9 +1766,9 @@ contract bug (#497s inert publish) required debugging all of them.'
       }
     }
 
-    // RIG comp-28: github.com/tibrezus/harmostes/internal/timeline (package_library, go)
-    githubComTibrezusHarmostesInternalTimeline = container 'github.com/tibrezus/harmostes/internal/timeline' {
-      description 'RIG comp-28: package_library. (go). 1 source file. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr.'
+    // RIG comp-28: github.com/Harmostes/harmostes/internal/timeline (package_library, go)
+    githubComHarmostesHarmostesInternalTimeline = container 'github.com/Harmostes/harmostes/internal/timeline' {
+      description 'RIG comp-28: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr.'
 
       // internal/timeline/timeline.go
       // Exports: KeyPrefix, DefaultTTL, GateTTL, type Subject, type Event, type Writer, type DaprWriter, func NewWriter, func NewGateWriter, func SaveSubject, func Emit, type Filter, type Reader, type DaprReader, func NewReader, func Attempt, func GateEvents, func Subjects
@@ -1792,9 +1792,9 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
       }
     }
 
-    // RIG comp-29: github.com/tibrezus/harmostes/internal/ui (package_library, go)
-    githubComTibrezusHarmostesInternalUi = container 'github.com/tibrezus/harmostes/internal/ui' {
-      description 'RIG comp-29: package_library. (go). 28 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/graph, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/version, github.com/tibrezus/harmostes/internal/agent.'
+    // RIG comp-29: github.com/Harmostes/harmostes/internal/ui (package_library, go)
+    githubComHarmostesHarmostesInternalUi = container 'github.com/Harmostes/harmostes/internal/ui' {
+      description 'RIG comp-29: package_library. (go). 28 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1857,9 +1857,9 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
       // 19 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, lifecycle.go, logs.go, metrics.go, naming.go, progress.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, wor
     }
 
-    // RIG comp-30: github.com/tibrezus/harmostes/internal/ui/fixture (package_library, go)
-    githubComTibrezusHarmostesInternalUiFixture = container 'github.com/tibrezus/harmostes/internal/ui/fixture' {
-      description 'RIG comp-30: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/crdwalk, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/ui.'
+    // RIG comp-30: github.com/Harmostes/harmostes/internal/ui/fixture (package_library, go)
+    githubComHarmostesHarmostesInternalUiFixture = container 'github.com/Harmostes/harmostes/internal/ui/fixture' {
+      description 'RIG comp-30: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/crdwalk, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/ui.'
 
       // internal/ui/fixture/fixture.go
       // Exports: DevUser, func Objects, func Attempts, func Scheme, func DevIdentity, type World, func ClearTemplateSource, func Server, func Routes, func NewWorld
@@ -1880,9 +1880,9 @@ repositorys workflow spec.'
       }
     }
 
-    // RIG comp-31: github.com/tibrezus/harmostes/internal/webhook (package_library, go)
-    githubComTibrezusHarmostesInternalWebhook = container 'github.com/tibrezus/harmostes/internal/webhook' {
-      description 'RIG comp-31: package_library. (go). 2 source files. 1 test. depends on: github.com/tibrezus/harmostes/api/v1alpha1.'
+    // RIG comp-31: github.com/Harmostes/harmostes/internal/webhook (package_library, go)
+    githubComHarmostesHarmostesInternalWebhook = container 'github.com/Harmostes/harmostes/internal/webhook' {
+      description 'RIG comp-31: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/webhook/landing.go
       // Exports: func ServeTemplateLanding
@@ -1906,9 +1906,9 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
     }
 
-    // RIG comp-32: github.com/tibrezus/harmostes/internal/worker (package_library, go)
-    githubComTibrezusHarmostesInternalWorker = container 'github.com/tibrezus/harmostes/internal/worker' {
-      description 'RIG comp-32: package_library. (go). 12 source files. 1 test. depends on: github.com/tibrezus/harmostes/internal/attempt, github.com/tibrezus/harmostes/internal/dapr, github.com/tibrezus/harmostes/internal/gate, github.com/tibrezus/harmostes/internal/k8s, github.com/tibrezus/harmostes/api/v1alpha1, github.com/tibrezus/harmostes/internal/materialize, github.com/tibrezus/harmostes/internal/observability, github.com/tibrezus/harmostes/internal/review, github.com/tibrezus/harmostes/internal/sessionstore, github.com/tibrezus/harmostes/internal/timeline, github.com/tibrezus/harmostes/internal/agent.'
+    // RIG comp-32: github.com/Harmostes/harmostes/internal/worker (package_library, go)
+    githubComHarmostesHarmostesInternalWorker = container 'github.com/Harmostes/harmostes/internal/worker' {
+      description 'RIG comp-32: package_library. (go). 12 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/attempt, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/gate, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/materialize, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/sessionstore, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/worker/agentprofile.go
       // Exports: func FetchAgentProfile, func ResolveModelWithProfile
@@ -1988,13 +1988,13 @@ with the Workflows spec.agent.'
       }
     }
 
-    // RIG comp-33: github.com/tibrezus/harmostes/test/integration (package_library, go)
-    githubComTibrezusHarmostesTestIntegration = container 'github.com/tibrezus/harmostes/test/integration' {
+    // RIG comp-33: github.com/Harmostes/harmostes/test/integration (package_library, go)
+    githubComHarmostesHarmostesTestIntegration = container 'github.com/Harmostes/harmostes/test/integration' {
       description 'RIG comp-33: package_library. (go). 0 source files. 1 test.'
     }
 
-    // RIG comp-34: github.com/tibrezus/harmostes/tools/conformance (executable, go)
-    githubComTibrezusHarmostesToolsConformance = container 'github.com/tibrezus/harmostes/tools/conformance' {
+    // RIG comp-34: github.com/Harmostes/harmostes/tools/conformance (executable, go)
+    githubComHarmostesHarmostesToolsConformance = container 'github.com/Harmostes/harmostes/tools/conformance' {
       description 'RIG comp-34: executable. (go). 1 source file. entrypoint. 1 test.'
 
       // tools/conformance/main.go
@@ -2018,8 +2018,8 @@ the public consumers have a public, tag-pinnable source.
       }
     }
 
-    // RIG comp-35: github.com/tibrezus/harmostes/version (package_library, go)
-    githubComTibrezusHarmostesVersion = container 'github.com/tibrezus/harmostes/version' {
+    // RIG comp-35: github.com/Harmostes/harmostes/version (package_library, go)
+    githubComHarmostesHarmostesVersion = container 'github.com/Harmostes/harmostes/version' {
       description 'RIG comp-35: package_library. (go). 1 source file. no tests.'
 
       // version/version.go
@@ -2033,102 +2033,102 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   }
 
   // Relationships — from RIG depends_on_ids
-  githubComTibrezusHarmostesCmdHarmostes -> githubComTibrezusHarmostesInternalOps 'imports'
-  githubComTibrezusHarmostesCmdHarmostes -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesCmdHarmostesAgent -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesCmdHarmostesAgent -> githubComTibrezusHarmostesInternalPiargs 'imports'
-  githubComTibrezusHarmostesCmdHarmostesAgent -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesCmdHarmostesAgent -> githubComTibrezusHarmostesInternalAgent 'imports'
-  githubComTibrezusHarmostesCmdHarmostesController -> githubComTibrezusHarmostesInternalController 'imports'
-  githubComTibrezusHarmostesCmdHarmostesController -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesCmdHarmostesController -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesCmdHarmostesController -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesCmdHarmostesController -> githubComTibrezusHarmostesInternalWebhook 'imports'
-  githubComTibrezusHarmostesCmdHarmostesController -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostes 'imports'
-  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalTimeline 'imports'
-  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalUi 'imports'
-  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesInternalUiFixture 'imports'
-  githubComTibrezusHarmostesCmdHarmostesUi -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalAttempt 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalGate 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalGraph 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalPiargs 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalSessionstore 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalTimeline 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalWorker 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalAgent 'imports'
-  githubComTibrezusHarmostesCmdHarmostesWorker -> githubComTibrezusHarmostesInternalAgentlineage 'imports'
-  githubComTibrezusHarmostesInternalAgent -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesInternalAgent -> githubComTibrezusHarmostesInternalPijsonl 'imports'
-  githubComTibrezusHarmostesInternalAgentlineage -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesInternalAgentlineage -> githubComTibrezusHarmostesInternalSessionstore 'imports'
-  githubComTibrezusHarmostesInternalAttempt -> githubComTibrezusHarmostesInternalClaim 'imports'
-  githubComTibrezusHarmostesInternalAttempt -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalCapability -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalClaim -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesInternalAttempt 'imports'
-  githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesInternalController -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesInternalDapr -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesInternalGate -> githubComTibrezusHarmostesInternalAttempt 'imports'
-  githubComTibrezusHarmostesInternalGate -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesInternalGate -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalGate -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesInternalGate -> githubComTibrezusHarmostesInternalReview 'imports'
-  githubComTibrezusHarmostesInternalGate -> githubComTibrezusHarmostesInternalTimeline 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalCapability 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalClaim 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalTimeline 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalWorker 'imports'
-  githubComTibrezusHarmostesInternalGraph -> githubComTibrezusHarmostesInternalAgent 'imports'
-  githubComTibrezusHarmostesInternalK8s -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalK8s -> githubComTibrezusHarmostesInternalSessionstore 'imports'
-  githubComTibrezusHarmostesInternalK8sK8sconform -> githubComTibrezusHarmostesInternalAttempt 'imports'
-  githubComTibrezusHarmostesInternalK8sK8sconform -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesInternalK8sK8sconform -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalOps -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesInternalOps -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalPiargsGen -> githubComTibrezusHarmostesInternalPiargs 'imports'
-  githubComTibrezusHarmostesInternalReview -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalTimeline -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalGraph 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalReview 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalTimeline 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesVersion 'imports'
-  githubComTibrezusHarmostesInternalUi -> githubComTibrezusHarmostesInternalAgent 'imports'
-  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesInternalCrdwalk 'imports'
-  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesInternalTimeline 'imports'
-  githubComTibrezusHarmostesInternalUiFixture -> githubComTibrezusHarmostesInternalUi 'imports'
-  githubComTibrezusHarmostesInternalWebhook -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalAttempt 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalDapr 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalGate 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalK8s 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesApiV1alpha1 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalMaterialize 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalObservability 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalReview 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalSessionstore 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalTimeline 'imports'
-  githubComTibrezusHarmostesInternalWorker -> githubComTibrezusHarmostesInternalAgent 'imports'
+  githubComHarmostesHarmostesCmdHarmostes -> githubComHarmostesHarmostesInternalOps 'imports'
+  githubComHarmostesHarmostesCmdHarmostes -> githubComHarmostesHarmostesVersion 'imports'
+  githubComHarmostesHarmostesCmdHarmostesAgent -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesCmdHarmostesAgent -> githubComHarmostesHarmostesInternalPiargs 'imports'
+  githubComHarmostesHarmostesCmdHarmostesAgent -> githubComHarmostesHarmostesVersion 'imports'
+  githubComHarmostesHarmostesCmdHarmostesAgent -> githubComHarmostesHarmostesInternalAgent 'imports'
+  githubComHarmostesHarmostesCmdHarmostesController -> githubComHarmostesHarmostesInternalController 'imports'
+  githubComHarmostesHarmostesCmdHarmostesController -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesCmdHarmostesController -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesCmdHarmostesController -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesCmdHarmostesController -> githubComHarmostesHarmostesInternalWebhook 'imports'
+  githubComHarmostesHarmostesCmdHarmostesController -> githubComHarmostesHarmostesVersion 'imports'
+  githubComHarmostesHarmostesCmdHarmostesUi -> githubComHarmostesHarmostes 'imports'
+  githubComHarmostesHarmostesCmdHarmostesUi -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesCmdHarmostesUi -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesCmdHarmostesUi -> githubComHarmostesHarmostesInternalTimeline 'imports'
+  githubComHarmostesHarmostesCmdHarmostesUi -> githubComHarmostesHarmostesInternalUi 'imports'
+  githubComHarmostesHarmostesCmdHarmostesUi -> githubComHarmostesHarmostesInternalUiFixture 'imports'
+  githubComHarmostesHarmostesCmdHarmostesUi -> githubComHarmostesHarmostesVersion 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalAttempt 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalGate 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalGraph 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalPiargs 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalSessionstore 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalTimeline 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalWorker 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesVersion 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalAgent 'imports'
+  githubComHarmostesHarmostesCmdHarmostesWorker -> githubComHarmostesHarmostesInternalAgentlineage 'imports'
+  githubComHarmostesHarmostesInternalAgent -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesInternalAgent -> githubComHarmostesHarmostesInternalPijsonl 'imports'
+  githubComHarmostesHarmostesInternalAgentlineage -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesInternalAgentlineage -> githubComHarmostesHarmostesInternalSessionstore 'imports'
+  githubComHarmostesHarmostesInternalAttempt -> githubComHarmostesHarmostesInternalClaim 'imports'
+  githubComHarmostesHarmostesInternalAttempt -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalCapability -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalClaim -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalController -> githubComHarmostesHarmostesInternalAttempt 'imports'
+  githubComHarmostesHarmostesInternalController -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesInternalController -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalController -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesInternalController -> githubComHarmostesHarmostesVersion 'imports'
+  githubComHarmostesHarmostesInternalDapr -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesInternalGate -> githubComHarmostesHarmostesInternalAttempt 'imports'
+  githubComHarmostesHarmostesInternalGate -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesInternalGate -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalGate -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesInternalGate -> githubComHarmostesHarmostesInternalReview 'imports'
+  githubComHarmostesHarmostesInternalGate -> githubComHarmostesHarmostesInternalTimeline 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalCapability 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalClaim 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalTimeline 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalWorker 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalAgent 'imports'
+  githubComHarmostesHarmostesInternalK8s -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalK8s -> githubComHarmostesHarmostesInternalSessionstore 'imports'
+  githubComHarmostesHarmostesInternalK8sK8sconform -> githubComHarmostesHarmostesInternalAttempt 'imports'
+  githubComHarmostesHarmostesInternalK8sK8sconform -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesInternalK8sK8sconform -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalPiargsGen -> githubComHarmostesHarmostesInternalPiargs 'imports'
+  githubComHarmostesHarmostesInternalReview -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalTimeline -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalGraph 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalReview 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalTimeline 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesVersion 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalAgent 'imports'
+  githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalCrdwalk 'imports'
+  githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalTimeline 'imports'
+  githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalUi 'imports'
+  githubComHarmostesHarmostesInternalWebhook -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalAttempt 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalDapr 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalGate 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalK8s 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalMaterialize 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalObservability 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalReview 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalSessionstore 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalTimeline 'imports'
+  githubComHarmostesHarmostesInternalWorker -> githubComHarmostesHarmostesInternalAgent 'imports'
 }
 
 views {
@@ -2137,173 +2137,173 @@ views {
     include *
   }
 
-  view viewGithubcomtibrezusharmostes of githubComTibrezusHarmostes {
-    title 'github.com/tibrezus/harmostes — Components'
+  view viewGithubcomharmostesharmostes of githubComHarmostesHarmostes {
+    title 'github.com/Harmostes/harmostes — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesapiv1alpha1 of githubComTibrezusHarmostesApiV1alpha1 {
-    title 'github.com/tibrezus/harmostes/api/v1alpha1 — Components'
+  view viewGithubcomharmostesharmostesapiv1alpha1 of githubComHarmostesHarmostesApiV1alpha1 {
+    title 'github.com/Harmostes/harmostes/api/v1alpha1 — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostescmdharmostes of githubComTibrezusHarmostesCmdHarmostes {
-    title 'github.com/tibrezus/harmostes/cmd/harmostes — Components'
+  view viewGithubcomharmostesharmostescmdharmostes of githubComHarmostesHarmostesCmdHarmostes {
+    title 'github.com/Harmostes/harmostes/cmd/harmostes — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostescmdharmostesagent of githubComTibrezusHarmostesCmdHarmostesAgent {
-    title 'github.com/tibrezus/harmostes/cmd/harmostes-agent — Components'
+  view viewGithubcomharmostesharmostescmdharmostesagent of githubComHarmostesHarmostesCmdHarmostesAgent {
+    title 'github.com/Harmostes/harmostes/cmd/harmostes-agent — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostescmdharmostescontroller of githubComTibrezusHarmostesCmdHarmostesController {
-    title 'github.com/tibrezus/harmostes/cmd/harmostes-controller — Components'
+  view viewGithubcomharmostesharmostescmdharmostescontroller of githubComHarmostesHarmostesCmdHarmostesController {
+    title 'github.com/Harmostes/harmostes/cmd/harmostes-controller — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostescmdharmostesui of githubComTibrezusHarmostesCmdHarmostesUi {
-    title 'github.com/tibrezus/harmostes/cmd/harmostes-ui — Components'
+  view viewGithubcomharmostesharmostescmdharmostesui of githubComHarmostesHarmostesCmdHarmostesUi {
+    title 'github.com/Harmostes/harmostes/cmd/harmostes-ui — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostescmdharmostesworker of githubComTibrezusHarmostesCmdHarmostesWorker {
-    title 'github.com/tibrezus/harmostes/cmd/harmostes-worker — Components'
+  view viewGithubcomharmostesharmostescmdharmostesworker of githubComHarmostesHarmostesCmdHarmostesWorker {
+    title 'github.com/Harmostes/harmostes/cmd/harmostes-worker — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalagent of githubComTibrezusHarmostesInternalAgent {
-    title 'github.com/tibrezus/harmostes/internal/agent — Components'
+  view viewGithubcomharmostesharmostesinternalagent of githubComHarmostesHarmostesInternalAgent {
+    title 'github.com/Harmostes/harmostes/internal/agent — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalagentlineage of githubComTibrezusHarmostesInternalAgentlineage {
-    title 'github.com/tibrezus/harmostes/internal/agentlineage — Components'
+  view viewGithubcomharmostesharmostesinternalagentlineage of githubComHarmostesHarmostesInternalAgentlineage {
+    title 'github.com/Harmostes/harmostes/internal/agentlineage — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalattempt of githubComTibrezusHarmostesInternalAttempt {
-    title 'github.com/tibrezus/harmostes/internal/attempt — Components'
+  view viewGithubcomharmostesharmostesinternalattempt of githubComHarmostesHarmostesInternalAttempt {
+    title 'github.com/Harmostes/harmostes/internal/attempt — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalcapability of githubComTibrezusHarmostesInternalCapability {
-    title 'github.com/tibrezus/harmostes/internal/capability — Components'
+  view viewGithubcomharmostesharmostesinternalcapability of githubComHarmostesHarmostesInternalCapability {
+    title 'github.com/Harmostes/harmostes/internal/capability — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalclaim of githubComTibrezusHarmostesInternalClaim {
-    title 'github.com/tibrezus/harmostes/internal/claim — Components'
+  view viewGithubcomharmostesharmostesinternalclaim of githubComHarmostesHarmostesInternalClaim {
+    title 'github.com/Harmostes/harmostes/internal/claim — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalcontroller of githubComTibrezusHarmostesInternalController {
-    title 'github.com/tibrezus/harmostes/internal/controller — Components'
+  view viewGithubcomharmostesharmostesinternalcontroller of githubComHarmostesHarmostesInternalController {
+    title 'github.com/Harmostes/harmostes/internal/controller — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalcrdwalk of githubComTibrezusHarmostesInternalCrdwalk {
-    title 'github.com/tibrezus/harmostes/internal/crdwalk — Components'
+  view viewGithubcomharmostesharmostesinternalcrdwalk of githubComHarmostesHarmostesInternalCrdwalk {
+    title 'github.com/Harmostes/harmostes/internal/crdwalk — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternaldapr of githubComTibrezusHarmostesInternalDapr {
-    title 'github.com/tibrezus/harmostes/internal/dapr — Components'
+  view viewGithubcomharmostesharmostesinternaldapr of githubComHarmostesHarmostesInternalDapr {
+    title 'github.com/Harmostes/harmostes/internal/dapr — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalgate of githubComTibrezusHarmostesInternalGate {
-    title 'github.com/tibrezus/harmostes/internal/gate — Components'
+  view viewGithubcomharmostesharmostesinternalgate of githubComHarmostesHarmostesInternalGate {
+    title 'github.com/Harmostes/harmostes/internal/gate — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalgraph of githubComTibrezusHarmostesInternalGraph {
-    title 'github.com/tibrezus/harmostes/internal/graph — Components'
+  view viewGithubcomharmostesharmostesinternalgraph of githubComHarmostesHarmostesInternalGraph {
+    title 'github.com/Harmostes/harmostes/internal/graph — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalk8s of githubComTibrezusHarmostesInternalK8s {
-    title 'github.com/tibrezus/harmostes/internal/k8s — Components'
+  view viewGithubcomharmostesharmostesinternalk8s of githubComHarmostesHarmostesInternalK8s {
+    title 'github.com/Harmostes/harmostes/internal/k8s — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalk8sk8sconform of githubComTibrezusHarmostesInternalK8sK8sconform {
-    title 'github.com/tibrezus/harmostes/internal/k8s/k8sconform — Components'
+  view viewGithubcomharmostesharmostesinternalk8sk8sconform of githubComHarmostesHarmostesInternalK8sK8sconform {
+    title 'github.com/Harmostes/harmostes/internal/k8s/k8sconform — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalmaterialize of githubComTibrezusHarmostesInternalMaterialize {
-    title 'github.com/tibrezus/harmostes/internal/materialize — Components'
+  view viewGithubcomharmostesharmostesinternalmaterialize of githubComHarmostesHarmostesInternalMaterialize {
+    title 'github.com/Harmostes/harmostes/internal/materialize — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalobservability of githubComTibrezusHarmostesInternalObservability {
-    title 'github.com/tibrezus/harmostes/internal/observability — Components'
+  view viewGithubcomharmostesharmostesinternalobservability of githubComHarmostesHarmostesInternalObservability {
+    title 'github.com/Harmostes/harmostes/internal/observability — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalops of githubComTibrezusHarmostesInternalOps {
-    title 'github.com/tibrezus/harmostes/internal/ops — Components'
+  view viewGithubcomharmostesharmostesinternalops of githubComHarmostesHarmostesInternalOps {
+    title 'github.com/Harmostes/harmostes/internal/ops — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalpiargs of githubComTibrezusHarmostesInternalPiargs {
-    title 'github.com/tibrezus/harmostes/internal/piargs — Components'
+  view viewGithubcomharmostesharmostesinternalpiargs of githubComHarmostesHarmostesInternalPiargs {
+    title 'github.com/Harmostes/harmostes/internal/piargs — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalpiargsgen of githubComTibrezusHarmostesInternalPiargsGen {
-    title 'github.com/tibrezus/harmostes/internal/piargs/gen — Components'
+  view viewGithubcomharmostesharmostesinternalpiargsgen of githubComHarmostesHarmostesInternalPiargsGen {
+    title 'github.com/Harmostes/harmostes/internal/piargs/gen — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalpijsonl of githubComTibrezusHarmostesInternalPijsonl {
-    title 'github.com/tibrezus/harmostes/internal/pijsonl — Components'
+  view viewGithubcomharmostesharmostesinternalpijsonl of githubComHarmostesHarmostesInternalPijsonl {
+    title 'github.com/Harmostes/harmostes/internal/pijsonl — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalreview of githubComTibrezusHarmostesInternalReview {
-    title 'github.com/tibrezus/harmostes/internal/review — Components'
+  view viewGithubcomharmostesharmostesinternalreview of githubComHarmostesHarmostesInternalReview {
+    title 'github.com/Harmostes/harmostes/internal/review — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalsessionstore of githubComTibrezusHarmostesInternalSessionstore {
-    title 'github.com/tibrezus/harmostes/internal/sessionstore — Components'
+  view viewGithubcomharmostesharmostesinternalsessionstore of githubComHarmostesHarmostesInternalSessionstore {
+    title 'github.com/Harmostes/harmostes/internal/sessionstore — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternaltimeline of githubComTibrezusHarmostesInternalTimeline {
-    title 'github.com/tibrezus/harmostes/internal/timeline — Components'
+  view viewGithubcomharmostesharmostesinternaltimeline of githubComHarmostesHarmostesInternalTimeline {
+    title 'github.com/Harmostes/harmostes/internal/timeline — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalui of githubComTibrezusHarmostesInternalUi {
-    title 'github.com/tibrezus/harmostes/internal/ui — Components'
+  view viewGithubcomharmostesharmostesinternalui of githubComHarmostesHarmostesInternalUi {
+    title 'github.com/Harmostes/harmostes/internal/ui — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternaluifixture of githubComTibrezusHarmostesInternalUiFixture {
-    title 'github.com/tibrezus/harmostes/internal/ui/fixture — Components'
+  view viewGithubcomharmostesharmostesinternaluifixture of githubComHarmostesHarmostesInternalUiFixture {
+    title 'github.com/Harmostes/harmostes/internal/ui/fixture — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalwebhook of githubComTibrezusHarmostesInternalWebhook {
-    title 'github.com/tibrezus/harmostes/internal/webhook — Components'
+  view viewGithubcomharmostesharmostesinternalwebhook of githubComHarmostesHarmostesInternalWebhook {
+    title 'github.com/Harmostes/harmostes/internal/webhook — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesinternalworker of githubComTibrezusHarmostesInternalWorker {
-    title 'github.com/tibrezus/harmostes/internal/worker — Components'
+  view viewGithubcomharmostesharmostesinternalworker of githubComHarmostesHarmostesInternalWorker {
+    title 'github.com/Harmostes/harmostes/internal/worker — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostestoolsconformance of githubComTibrezusHarmostesToolsConformance {
-    title 'github.com/tibrezus/harmostes/tools/conformance — Components'
+  view viewGithubcomharmostesharmostestoolsconformance of githubComHarmostesHarmostesToolsConformance {
+    title 'github.com/Harmostes/harmostes/tools/conformance — Components'
     include *
   }
 
-  view viewGithubcomtibrezusharmostesversion of githubComTibrezusHarmostesVersion {
-    title 'github.com/tibrezus/harmostes/version — Components'
+  view viewGithubcomharmostesharmostesversion of githubComHarmostesHarmostesVersion {
+    title 'github.com/Harmostes/harmostes/version — Components'
     include *
   }
 
