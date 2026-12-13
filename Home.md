@@ -131,6 +131,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0024 — One Ops Core, Three Surfaces](./ADR-0024-One-Ops-Core-Three-Surfaces)
 - [ADR-0025 — The Surface Is Generated From The Ops Registry](./ADR-0025-The-Surface-Is-Generated-From-The-Ops-Registry)
 - [ADR-0026 — The MCP Surface Ships On The Industry's Distribution Rail](./ADR-0026-MCP-Distribution-Rail)
+- [ADR-0027 — The Canvas Is A Projection, Not A Model](./ADR-0027-The-Canvas-Is-A-Projection-Not-A-Model)
 
 ## Legacy & reference docs
 
