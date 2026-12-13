@@ -1,6 +1,6 @@
 # ADR-0024: One Ops Core, Three Surfaces
 
-Date: 2026-12-06 · Status: accepted · Issue: [#996](https://github.com/tibrezus/harmostes/issues/996)
+Date: 2026-12-06 · Status: accepted · Issue: [#996](https://github.com/Harmostes/harmostes/issues/996)
 
 ## Context
 

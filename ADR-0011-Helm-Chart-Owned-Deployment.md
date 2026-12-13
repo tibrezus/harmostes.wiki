@@ -262,7 +262,7 @@ most self-contained; pr-review second — hottest traffic; wiki-lint, noop
 last) → k8s-config shrink → decommission (vendored sol-pi, `extensions/`,
 chart content, old bridge target) → doc-layer reconciliation in the same
 PRs (CONTEXT.md vocabulary, How-Harmostes-Works, skills). The work is
-tracked as the `three-tier-migration` issue series on tibrezus/harmostes.
+tracked as the `three-tier-migration` issue series on Harmostes/harmostes.
 
 ---
 
@@ -270,7 +270,7 @@ tracked as the `three-tier-migration` issue series on tibrezus/harmostes.
 
 The migration's terminal state, landed and live on both environments:
 
-- **Every WorkflowTemplate ships from its own repo** (`tibrezus/harmostes-template-{fork-maintenance,pr-review,wiki-lint,noop}`), wired by per-env Flux Kustomizations. The chart renders ZERO templates by construction (`workflow-templates.yaml` and the task-text ConfigMap deleted, v1.9.4) — not by null keys, which remain only as documented ≤1.9.3 transition compatibility.
+- **Every WorkflowTemplate ships from its own repo** (`Harmostes/harmostes-template-{fork-maintenance,pr-review,wiki-lint,noop}`), wired by per-env Flux Kustomizations. The chart renders ZERO templates by construction (`workflow-templates.yaml` and the task-text ConfigMap deleted, v1.9.4) — not by null keys, which remain only as documented ≤1.9.3 transition compatibility.
 - **The fork-maintenance engine** (scripts/checks/hooks/skill) ships from its template repo; the fork DEFS (per-env data) from the config tier (`harmostes-config/overlays/{dev,prod}`). The chart renders only the consumer side (pool mounts, `HARMOSTES_EXTRA_CONFIGMAP_MOUNTS`, the resolver). `forkMaintenance.payload: chart` fails the render naming the removal and the new home (#504).
 - **Decisions live in the three-tier surfaces**: the AgentProfile (model windows, config tier) resolves models; per-env tuning rides delivery patches (the k8s-config strategic merge — the owner's `tune/thinking-low` directive landed through it 30 minutes after the flip); decision-field presence is the DELIVERY's contract, not the chart's (the bare render succeeds with zero templates).
 - **Contract guards moved with their subjects**: the task-text↔kernel-contract suite + pillar/skill parity run in the pr-review repo's CI (`task-contract` job, kernel at `KERNEL_TAG`); the engine suites + the go_test gate fixture in the fork-maintenance repo's `engine-contracts`; the chart's render assertions now pin ABSENCE (zero templates, zero task texts, zero engine ConfigMaps — a leftover render is the two-writer thrash class).
@@ -301,7 +301,7 @@ now unit-pinned in the kernel.
 
 **Residuals resolved**: the instances residual EVAPORATES — the Workflow instances were already in k8s-config, so config content and its instances now co-locate with no CR move and no fresh-schedule trap; the config-RSIP preview follow-up dies with the repo (k8s-config MR pipelines + the conformance job are the gate).
 
-The tier table now reads: kernel (`tibrezus/harmostes`) · templates (one repo each) · **config + delivery (k8s-config)**.
+The tier table now reads: kernel (`Harmostes/harmostes`) · templates (one repo each) · **config + delivery (k8s-config)**.
 
 ### Amendment 2026-12-14 — templates: ONE repo (`Harmostes/templates`), one directory each (Harmostes#1073)
 

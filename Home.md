@@ -102,6 +102,8 @@ Each workflow is documented across all applicable Diátaxis quadrants:
 Dependency-ordered. 0001 defines the execution model everything else assumes;
 0005 depends on the authority model in 0003–0004.
 
+_ADR policy (owner, 2026-12-13): amend existing ADRs; a new ADR number is created only for a genuinely new decision, never to record an increment of an existing one._
+
 - [ADR-0001 — Graph-native orchestration kernel](./ADR-0001-graph-native-orchestration-kernel)
 - [ADR-0002 — Execution classes](./ADR-0002-execution-classes)
 - [ADR-0003 — External System Bindings](./ADR-0003-external-system-bindings)
@@ -131,7 +133,7 @@ Dependency-ordered. 0001 defines the execution model everything else assumes;
 - [ADR-0024 — One Ops Core, Three Surfaces](./ADR-0024-One-Ops-Core-Three-Surfaces)
 - [ADR-0025 — The Surface Is Generated From The Ops Registry](./ADR-0025-The-Surface-Is-Generated-From-The-Ops-Registry)
 - [ADR-0026 — The MCP Surface Ships On The Industry's Distribution Rail](./ADR-0026-MCP-Distribution-Rail)
-- [ADR-0027 — The Canvas Is A Projection, Not A Model](./ADR-0027-The-Canvas-Is-A-Projection-Not-A-Model)
+- [ADR-0027 — Fork Maintenance Via a Temp K8s Job / the component-localization hard requirement](./ADR-0027-Running-Fork-Maintenance-Via-A-Temp-K8s-Job)
 
 ## Legacy & reference docs
 

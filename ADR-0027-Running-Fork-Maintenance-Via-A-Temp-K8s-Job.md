@@ -1,3 +1,20 @@
+# ADR-0027 — Running Fork Maintenance Via a Temp K8s Job (and the component-localization hard requirement)
+
+Status: accepted (introduced 2026-09-14 as part of the fork-maintenance design; renumbered from the conflicting ADR-0011 slot, 2026-12-13 — two documents had carried the ADR-0011 number; the deployment-tier ADR keeps it)
+Relates: ADR-0011 (Helm-chart-owned deployment → three-tier), ADR-0016-era fork-maintenance arcs, #573 (the temp-job decision), #627 (engine ownership), #1073 (the templates monorepo)
+
+## Context
+
+Fork conflicts (upstream refusals to merge) need an asynchronous resolution
+service: an agent-driven reconciler that picks up `fork.conflict.needs-resolution`
+events, resolves the conflict through the safeguard chain, and merges. The
+original decision ran it as a temp-K8s-Job spawned per conflict; it then became
+a chart-owned Deployment, and the localization amendment below is its final
+shape. The three numbered rules in the amendment are the load-bearing
+requirement every later workflow has been held to.
+
+---
+
 
 ## Amendment 2026-11-03 — the component-localization hard requirement
 

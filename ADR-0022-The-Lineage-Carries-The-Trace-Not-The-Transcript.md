@@ -10,8 +10,10 @@ map, skill, prior findings) was paid once per PR, and the provider-side
 prompt cache could hit across rounds. Two facts have since reversed the
 argument:
 
-1. **The engine's prefill is slow.** The fleet's pinned primary
-   (`litellm/mtplx/anthropic/qwen38-27b-optimized-speed-fp16`) prefills at
+1. **The engine's prefill is slow.** The then-pinned primary
+   (`litellm/mtplx/anthropic/qwen38-27b-optimized-speed-fp16` — retired by
+   owner ruling 2026-11-15, #776; the standing primary is
+   `litellm/strata/anthropic/q2_0`) prefills at
    ~100 tok/s (owner measurement, 2026-10-25; a 23k-token request took
    224s). Pi's own auto-compaction is itself a full-window request —
    resuming a large lineage means paying a window-sized prefill before

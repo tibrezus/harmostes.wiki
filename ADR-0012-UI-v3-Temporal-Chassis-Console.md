@@ -335,7 +335,61 @@ CRD model, GitOps, and template/instance separation — the YAML *is* the
 Go-side archetype catalogs (previously rejected, remain rejected).
 
 **Milestone.** Implemented as milestone `ui-v3` (GitHub,
-`tibrezus/harmostes`): dev environment first, then doc reconciliation,
+`Harmostes/harmostes`): dev environment first, then doc reconciliation,
 schema endpoint + write-path foundations, Event Timeline (read-only value
 first), Workflow Code editor, topology + graph diff, run-with-inputs,
 inspector + versioning, MR round-trip bridge, test-tier extension.
+
+
+## Amendment (2026-12-13) — canvas template authoring (grilling session, owner-confirmed)
+
+Template authoring gains a **visual canvas** — and this amendment fixes its
+relationship to the chassis so the §3/§6 deferral is not misread. The donor
+study (kestra `e2e3400275`, windmill `77575c878b`, conductor `fb3504f3b` —
+read at current upstream) found a 3/3 convergent pattern: **no donor converts
+diagrams to definitions.** The YAML/JSON document is the source of truth; the
+canvas is a view + edit-affordance layer that is always *derived from* the
+document; edits write back through the document's own machinery.
+
+**Decision (six branches, each owner-confirmed):**
+
+1. **Visual editor** (React Flow-class), not a text-diagram DSL compile;
+   LikeC4 ruled out (architecture semantics, not control flow). The YAML
+   editor stays — the canvas is an alternative surface, not a replacement.
+2. **The Canvas is a projection that edits the canonical Document**
+   (`template.yaml` in the templates monorepo), with **per-field Ownership
+   Boundaries** (CONTEXT.md): it writes only what it models; everything else
+   round-trips verbatim (the #459/#810 splice discipline). **No sidecar, no
+   persisted layout** — the CR stores nothing for the canvas's benefit. Saving
+   rides the existing propose flow; there is no compiler.
+3. **The splice evolves to per-path goyaml.Node patches** (kestra-style
+   minimal diffs) replacing the whole-spec splice whose reorder noise was
+   observed live (templates#3). The document-mode round-trip guard (#1074)
+   is the correctness baseline.
+4. **Payload files are first-class authoring surfaces** — the canvas edits the
+   repo's plugin payload files (Python included). **No inline-code node kind**:
+   payloads stay named, referenced, CI-gated files (ADR-0011's
+   payload-out-of-CR discipline). Requires the MR bridge to grow a multi-file
+   commit (one tree-commit per proposal).
+5. **Full-fidelity panels**: every spec field is modeled in exactly one
+   inspector surface, schema-driven from `/api/schema` (the #419 machinery).
+   Monaco remains the raw view. Draw-time validation = schema diagnostics;
+   save-gate = `CompileTemplate`.
+6. **Embedded console island** — `@xyflow/react` + dagre as a third committed
+   esbuild bundle (the #416 precedent; pinned regen path in `tools/`).
+   **v1 = edit-existing**; new-template creation is a follow-up arc
+   preconditioned on collapsing the per-template Flux Kustomizations into one
+   root (the blocker is two-repo delivery wiring, not the canvas).
+
+**Relationship to the deferral (§3/§6):** the run graph STAYS the custom SVG
+renderer — one layout engine, two paint jobs; that deferral stands. The editor
+canvas is an AUTHORING surface (ports, dragging, connection validation,
+inspector wiring) — a different component with different requirements. Terms:
+**Canvas** and **Ownership Boundary** (CONTEXT.md).
+
+**Rejected:** one-way diagram→CR compile (a second, immediately-stale source
+of truth); inline code in the CR (breaks payload-out-of-CR and CI gating of
+payload code — the #504 class in a new hat); a standalone authoring tool
+(fragments the surface; all donors embed); bpmn-js as the primary model
+(BPMN semantics ≠ typed pipeline); hand-curated panel subsets (duplicates the
+form generator, leaves Monaco-only fields the canvas can silently clobber).

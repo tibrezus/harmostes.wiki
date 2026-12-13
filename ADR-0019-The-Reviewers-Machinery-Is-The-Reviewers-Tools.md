@@ -61,7 +61,7 @@ host-issued refs in #2834, spread across 20 minutes, zero 403s.
    anchored thread on its snippet, posted the moment it is confirmed —
    aggregation into one long comment violates the requirement even if
    the content is identical.
-6. **Phasing** (each shippable): 1 extension tools → 2 playbook/task-text
+7. **Phasing** (each shippable): 1 extension tools → 2 playbook/task-text
    flip + export → 3 sweep gains verdict-event-from-ledger → 4 delete
    post-review.sh. Live gate per phase: one rhesadox round, lineage as
    evidence.

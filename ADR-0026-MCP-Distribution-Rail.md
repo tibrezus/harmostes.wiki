@@ -20,8 +20,8 @@ can discover it. That is the rail this ADR adopts.
 
 1. **npm packaging, esbuild-style (binary via platform packages, no install
    script).** One main package plus four platform packages:
-   `@tibrezus/harmostes` (JS shim in `bin`, `optionalDependencies` on the
-   platform packages) and `@tibrezus/harmostes-{darwin,linux}-{x64,arm64}`
+   `@Harmostes/harmostes` (JS shim in `bin`, `optionalDependencies` on the
+   platform packages) and `@Harmostes/harmostes-{darwin,linux}-{x64,arm64}`
    (each carries the Go binary, gated by npm's `os`/`arch` fields — only the
    matching platform downloads). npm arch names are node's (`x64`, not
    `amd64`); the shim resolves `require.resolve`/`node_modules` layout and
@@ -42,13 +42,13 @@ can discover it. That is the rail this ADR adopts.
    two halves of one coordinate are not guaranteed to share a name. If the
    npm account cannot claim `@tibrezus`, the coordinates move to the account's
    real scope (`@tibrez/...`) while the registry name stays
-   `io.github.tibrezus/harmostes` — that is a new decision, not a typo fix,
+   `io.github.Harmostes/harmostes` — that is a new decision, not a typo fix,
    and it must be made BEFORE the first publish (npm never releases a name
    once used). A claimed scope doubles as ownership proof for the registry.
 3. **MCP Registry listing via `server.json` + `mcp-publisher`.** Registry
    names are namespace-bound by auth: GitHub auth grants
    `io.github.<username>/*` (org namespace needs Owner role — fleet PAT lacks
-   `read:org`), so the registered name is **`io.github.tibrezus/harmostes`**
+   `read:org`), so the registered name is **`io.github.Harmostes/harmostes`**
    (NOT bare `harmostes` — illegal), mirrored in `package.json` as
    `"mcpName"`. The publish step pins `mcp-publisher` to a release with a
    committed sha256 (their own CI guidance; never `releases/latest`), and runs
@@ -73,11 +73,11 @@ can discover it. That is the rail this ADR adopts.
 
 ## Consequences
 
-- `npx -y @tibrezus/harmostes mcp -n <ns>` is the fleet/agents install line;
+- `npx -y @Harmostes/harmostes mcp -n <ns>` is the fleet/agents install line;
   `mcp.json` entries stop being host-specific.
 - **Publish rights end at the Actions OIDC identity — no long-lived credential
   in the steady state.** npm trusted publishing is the target: `npm trust
-  github <pkg> --file release.yml --repo tibrezus/harmostes --allow-publish`
+  github <pkg> --file release.yml --repo Harmostes/harmostes --allow-publish`
   per package (5 of them; one trust config per package — revoke then recreate
   to change it), and the registry side exchanges the same identity
   (`mcp-publisher login github-oidc`). `NPM_TOKEN` is the BOOTSTRAP ONLY —

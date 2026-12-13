@@ -110,3 +110,26 @@ Conclusions that survive measurement:
   tokens ≤ 2048 and a posted verdict inside the wall.
 - Extension tests: `extensions/litellm-provider/thinking.test.ts`
   (table round-trip, envelope parsing, foreign/malformed pass-through).
+
+
+## Amendment (2026-12-13) — the measured engine is retired; what survives
+
+The engine this ADR measured (`litellm/mtplx/anthropic/qwen38-27b-optimized-speed-fp16`)
+was **retired by owner ruling** (#776 closed 2026-11-15: "mtplx will no longer
+be used"); the standing primary is `litellm/strata/anthropic/q2_0` via the
+AgentProfile. What survives the retirement unchanged:
+
+- **The wire-shape decision** — the kernel owns the thinking WIRE SHAPE (the
+  anthropic object via the litellm-provider extension's `before_provider_request`
+  seam); the deployment owns the DEPTH (`agent.thinking`). The seam is
+  engine-independent and remains the only thinking-control path.
+- **The bounded-thinking posture** — pr-review still runs `thinking: low`
+  (2048/request); the advisory-budget finding (the tail is unbounded on
+  hint-treating engines) remains the reason depth is a per-deployment
+  decision, never a default.
+- **The routing lever** — the conclusion "the lever left is ROUTING, not a
+  knob" is exactly what happened: deep reviews moved to a faster-decode
+  engine (q2_0) rather than a bigger budget.
+
+The decode-bound economics table above describes the RETIRED engine; do not
+read it as the current fleet's profile.
