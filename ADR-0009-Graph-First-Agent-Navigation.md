@@ -79,3 +79,27 @@ What was missing was the query surface between the two.
 Live acceptance: a pr-review run on rhesadox #1800 after deploy, read from
 the session transcript — archaeology calls must collapse to 2–3 `rig` calls
 without a verdict-quality regression.
+
+## Amendment (2026-12-14) — the navigation substrate moves into the store
+
+Trigger: ADR-0028 (the Knowledge System) replaces the RIG pipeline with enola
+code-graph snapshots stored per-SHA in the kernel's Knowledge Store, and
+retires the static artifacts (`rig.db` as a shipped file, `Architecture.md`,
+`model.c4`).
+
+**The contract of this ADR is unchanged; the substrate beneath it changes:**
+
+- `overview | component | search | files | deps`, the 6000-char caps, the
+  substring-honest search, SHA-exactness, graceful degradation, and the
+  task-owned contract all hold — queries now resolve against the store's
+  per-SHA Code Graphs through kernel queries instead of a workspace
+  `rig.db` file.
+- The freshness contract ports verbatim: armed+stamped → the store must
+  serve the expected SHA (mismatch/malformed/unreachable → REFUSED);
+  armed+unstamped → serve with the unverified-graph caveat; run-level
+  degradation (`graph: absent`) stays logged at worker startup.
+- `extensions/rig-query` remains TypeScript and stays thin — it delegates to
+  kernel queries and never embeds store logic. `TestPiargsIsLeaf` and
+  `TestExtensionsSingleSource` discipline continue to hold.
+- Project CIs stop publishing rig.db packages; the emit-rig action is retired
+  with the RIG standard's other machinery (ADR-0028 §4).

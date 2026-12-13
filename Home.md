@@ -134,6 +134,7 @@ _ADR policy (owner, 2026-12-13): amend existing ADRs; a new ADR number is create
 - [ADR-0025 — The Surface Is Generated From The Ops Registry](./ADR-0025-The-Surface-Is-Generated-From-The-Ops-Registry)
 - [ADR-0026 — The MCP Surface Ships On The Industry's Distribution Rail](./ADR-0026-MCP-Distribution-Rail)
 - [ADR-0027 — Fork Maintenance Via a Temp K8s Job / the component-localization hard requirement](./ADR-0027-Running-Fork-Maintenance-Via-A-Temp-K8s-Job)
+- [ADR-0028 — The Knowledge System *(2026-12-14: kernel-embedded store, sealed machine/human domains, enola code graphs, Knowledge Scopes; amends ADR-0009/0021/0026)*](./ADR-0028-The-Knowledge-System)
 
 ## Legacy & reference docs
 

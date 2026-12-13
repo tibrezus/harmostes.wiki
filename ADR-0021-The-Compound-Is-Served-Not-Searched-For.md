@@ -60,3 +60,23 @@ round-start discovery.**
   file, no failure, no new failure modes.
 - The in-repo store keeps its provenance path (`review_research_publish`
   stamps; the digest only reads) — the write contract is unchanged.
+
+## Amendment (2026-12-14) — the served compound gains a recall layer
+
+Trigger: ADR-0028 (the Knowledge System) adds a kernel-embedded store with
+hybrid retrieval (FTS5 + scoped vectors) behind MCP knowledge tools.
+
+The principle stands and extends: **the compound is served mechanically —
+now also at recall time.** The auto-routing classifier picks the retrieval
+strategy; an agent never discovers its own context. Two scoping rules keep
+this ADR's discipline intact:
+
+1. **Vectors never cover code symbols** — symbol navigation stays
+   graph-query-first (ADR-0009); the vector tier serves page prose and
+   entity descriptions only, where "searched-for" would otherwise re-enter.
+2. Retrieval surfaces provenance with every claim (which source, which page
+   revision, which attempt produced it) — served facts stay inspectable, per
+   the store's never-delete semantics.
+
+The `research-prior.md` mechanism above is unchanged; knowledge tools
+generalize it beyond the pr-review workspace.

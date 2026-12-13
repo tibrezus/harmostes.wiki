@@ -102,3 +102,13 @@ can discover it. That is the rail this ADR adopts.
   runtime migration stay separate work.
 - amd64-only cluster binaries are untouched; the npm rail uses the `cli`
   build's four cross-compiled pairs.
+
+## Amendment (2026-12-14) — knowledge tools ride the same rail
+
+ADR-0028 adds three tools to the generated surface (ADR-0025 ops registry):
+`knowledge.query` (auto-routed hybrid recall over the Knowledge Store),
+`graph.query` (per-SHA code graphs — the re-platformed rig surface),
+`wiki.read` (compiled pages). Packaging, npm/registry coordinates, the
+provenance gate, and the versioning discipline are unchanged — the rail
+carries the new tools with the next release; MCP-Tools-Reference updates in
+the same change.
