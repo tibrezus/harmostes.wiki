@@ -14,6 +14,7 @@ graph TB
     Harmostes.GithubComHarmostesHarmostesCmdHarmostes@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes" }
     Harmostes.GithubComHarmostesHarmostesCmdHarmostesAgent@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-agent" }
     Harmostes.GithubComHarmostesHarmostesCmdHarmostesController@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-controller" }
+    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/store" }
     Harmostes.GithubComHarmostesHarmostesInternalPiargsGen@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/piargs/gen" }
     Harmostes.GithubComHarmostesHarmostes@{ shape: rectangle, label: "github.com/Harmostes/harmostes" }
     Harmostes.GithubComHarmostesHarmostesInternalUiFixture@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ui/fixture" }
@@ -21,9 +22,11 @@ graph TB
     Harmostes.GithubComHarmostesHarmostesInternalOps@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ops" }
     Harmostes.GithubComHarmostesHarmostesInternalController@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/controller" }
     Harmostes.GithubComHarmostesHarmostesInternalWebhook@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/webhook" }
+    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeConflicts@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/conflicts" }
     Harmostes.GithubComHarmostesHarmostesInternalPiargs@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/piargs" }
     Harmostes.GithubComHarmostesHarmostesInternalCrdwalk@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/crdwalk" }
     Harmostes.GithubComHarmostesHarmostesInternalUi@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ui" }
+    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/model" }
     Harmostes.GithubComHarmostesHarmostesInternalGraph@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/graph" }
     Harmostes.GithubComHarmostesHarmostesVersion@{ shape: rectangle, label: "github.com/Harmostes/harmostes/version" }
     Harmostes.GithubComHarmostesHarmostesInternalCapability@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/capability" }
@@ -129,6 +132,9 @@ graph TB
   Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
   Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
   Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalK8s
+  Harmostes.GithubComHarmostesHarmostesInternalKnowledgeConflicts -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel
+  Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeConflicts
+  Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel
   Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalMaterialize
   Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
   Harmostes.GithubComHarmostesHarmostesInternalPiargsGen -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalPiargs
@@ -252,6 +258,16 @@ graph TB
   subgraph comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform["`github.com/Harmostes/harmostes/internal/k8s/k8sconform (package_library)`"]
     comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform_conformance_go["`conformance.go`"]
   end
+  subgraph comp_github_com_Harmostes_harmostes_internal_knowledge_conflicts["`github.com/Harmostes/harmostes/internal/knowledge/conflicts (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_knowledge_conflicts_policy_go["`policy.go`"]
+  end
+  subgraph comp_github_com_Harmostes_harmostes_internal_knowledge_model["`github.com/Harmostes/harmostes/internal/knowledge/model (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_knowledge_model_model_go["`model.go`"]
+  end
+  subgraph comp_github_com_Harmostes_harmostes_internal_knowledge_store["`github.com/Harmostes/harmostes/internal/knowledge/store (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_knowledge_store_schema_go["`schema.go`"]
+    comp_github_com_Harmostes_harmostes_internal_knowledge_store_store_go["`store.go`"]
+  end
   subgraph comp_github_com_Harmostes_harmostes_internal_materialize["`github.com/Harmostes/harmostes/internal/materialize (package_library)`"]
     comp_github_com_Harmostes_harmostes_internal_materialize_materialize_go["`materialize.go`"]
   end
@@ -372,10 +388,15 @@ graph TB
   comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_attempt
   comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
   comp_github_com_Harmostes_harmostes_internal_k8s_k8sconform -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_knowledge_conflicts -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
+  comp_github_com_Harmostes_harmostes_internal_knowledge_store -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_conflicts
+  comp_github_com_Harmostes_harmostes_internal_knowledge_store -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
   comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
   comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
   comp_github_com_Harmostes_harmostes_internal_piargs_gen -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_piargs
   comp_github_com_Harmostes_harmostes_internal_review -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ops
+  comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
   comp_github_com_Harmostes_harmostes_internal_timeline -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_graph
@@ -385,8 +406,6 @@ graph TB
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_agent
-  comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ops
-  comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_crdwalk
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
@@ -652,6 +671,33 @@ graph TB
   end
 ```
 
+### conflicts
+
+```mermaid
+graph TB
+  subgraph HarmostesGithubComHarmostesHarmostesInternalKnowledgeConflicts["`github.com/Harmostes/harmostes/internal/knowledge/conflicts`"]
+    HarmostesGithubComHarmostesHarmostesInternalKnowledgeConflicts.Policy2@{ shape: rectangle, label: "policy.go" }
+  end
+```
+
+### model
+
+```mermaid
+graph TB
+  subgraph HarmostesGithubComHarmostesHarmostesInternalKnowledgeModel["`github.com/Harmostes/harmostes/internal/knowledge/model`"]
+    HarmostesGithubComHarmostesHarmostesInternalKnowledgeModel.Model@{ shape: rectangle, label: "model.go" }
+  end
+```
+
+### store
+
+```mermaid
+graph TB
+  subgraph HarmostesGithubComHarmostesHarmostesInternalKnowledgeStore["`github.com/Harmostes/harmostes/internal/knowledge/store`"]
+    HarmostesGithubComHarmostesHarmostesInternalKnowledgeStore.Store@{ shape: rectangle, label: "store.go" }
+  end
+```
+
 ### materialize
 
 ```mermaid
@@ -822,7 +868,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 35 components, 96 edges, 7 entrypoints, 30 test definitions.
+// 38 components, 99 edges, 7 entrypoints, 33 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -834,7 +880,7 @@ specification {
 
 model {
   harmostes = softwareSystem 'harmostes' {
-    description 'harmostes. 35 build-target components (7 executables, 28 libraries). Entrypoints: github.com/Harmostes/harmostes/cmd/harmostes, github.com/Harmostes/harmostes/cmd/harmostes-agent, github.com/Harmostes/harmostes/cmd/harmostes-controller, github.com/Harmostes/harmostes/cmd/harmostes-ui, github.com/Harmostes/harmostes/cmd/harmostes-worker, github.com/Harmostes/harmostes/internal/piargs/gen, github.com/Harmostes/harmostes/tools/conformance. Test runner: go test ./.... 58 external packages. 30 test definitions covering 30/35 components.'
+    description 'harmostes. 38 build-target components (7 executables, 31 libraries). Entrypoints: github.com/Harmostes/harmostes/cmd/harmostes, github.com/Harmostes/harmostes/cmd/harmostes-agent, github.com/Harmostes/harmostes/cmd/harmostes-controller, github.com/Harmostes/harmostes/cmd/harmostes-ui, github.com/Harmostes/harmostes/cmd/harmostes-worker, github.com/Harmostes/harmostes/internal/piargs/gen, github.com/Harmostes/harmostes/tools/conformance. Test runner: go test ./.... 59 external packages. 33 test definitions covering 33/38 components.'
 
     // RIG comp-1: github.com/Harmostes/harmostes (package_library, go)
     githubComHarmostesHarmostes = container 'github.com/Harmostes/harmostes' {
@@ -1551,9 +1597,88 @@ behavior therefore fails on Envtest, never silently on Fake.'
       }
     }
 
-    // RIG comp-20: github.com/Harmostes/harmostes/internal/materialize (package_library, go)
+    // RIG comp-20: github.com/Harmostes/harmostes/internal/knowledge/conflicts (package_library, go)
+    githubComHarmostesHarmostesInternalKnowledgeConflicts = container 'github.com/Harmostes/harmostes/internal/knowledge/conflicts' {
+      description 'RIG comp-20: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/internal/knowledge/model.'
+
+      // internal/knowledge/conflicts/policy.go
+      // Exports: type Resolution, type Candidate, func Evaluate, func Readjudicate, type ReconcileAction, func String, func Reconcile, func Label
+      policy2 = component 'policy.go' {
+        description 'Package conflicts is the machine resolution policy of the Knowledge
+System (ADR-0028 5) - a pure engine with no storage of its own, the
+same shape as internal/claims trust engine. The store calls it when a
+fact lands; it decides winner, losers, ambiguity, and the
+DecisionRecord to persist, and never deletes anything: losing facts
+stay, annotated superseded (Graphitis rule, adopted via cognee).
+
+Ported from cognees conflict machinery
+(modules/graph/utils/fact_conflicts.py, review_conflicts,
+resolve_conflicts) with one deliberate divergence: cognees "user
+selected outranks every review" becomes origin rank - in the sealed
+machine domain there is no human adjudication; human authority enters
+only through wiki-origin facts (ADR-0028 1: the wiki edit is the
+lever). Survival semantics port verbatim: a decision whose accepted
+fact is retracted is replaced or dropped; a new competing claim is
+...'
+      }
+    }
+
+    // RIG comp-21: github.com/Harmostes/harmostes/internal/knowledge/model (package_library, go)
+    githubComHarmostesHarmostesInternalKnowledgeModel = container 'github.com/Harmostes/harmostes/internal/knowledge/model' {
+      description 'RIG comp-21: package_library. (go). 1 source file. 1 test.'
+
+      // internal/knowledge/model/model.go
+      // Exports: type Origin, func Valid, func Rank, type Status, type Provenance, func Validate, type Entity, type Relation, type Fact, type DecisionRecord, type EntityWrite, type RelationWrite, type FactWrite
+      model = component 'model.go' {
+        description 'Package model holds the typed entities of the Knowledge System store
+(ADR-0028): entities, relations, facts, decision records, and the
+provenance every mutation carries.
+
+The store is the system of record for the MACHINE knowledge layer -
+sealed from human writes; the wiki remains the record of the human
+layer and is mirrored in one-way (ADR-0028 1). Types here are plain
+contiguous structures on purpose: they round-trip through SQLite rows
+and JSON attributes without mapping machinery, and every mutation is
+attributable to a workflow attempt (ADR-0005 lineage) via Provenance.
+
+Trust classes follow ADR-0028 5: a facts Origin ranks Wiki > Source >
+Enriched. Wiki-origin carries human authority by provenance of origin
+(the page is human-edited); Source outranks Enriched because an
+enriched claim is derived from sources and cannot outrank what it was
+...'
+      }
+    }
+
+    // RIG comp-22: github.com/Harmostes/harmostes/internal/knowledge/store (package_library, go)
+    githubComHarmostesHarmostesInternalKnowledgeStore = container 'github.com/Harmostes/harmostes/internal/knowledge/store' {
+      description 'RIG comp-22: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/knowledge/conflicts, github.com/Harmostes/harmostes/internal/knowledge/model.'
+
+      // internal/knowledge/store/store.go
+      // Exports: ErrNotFound, type AddFactResult, type VectorHit, type Stats, type ScopeStore, func Open, func Close, func UpsertEntity, func Entity, func UpsertRelation, func RelationsFrom, func AddFact, func Fact, func FactsFor, func DecisionRecord, func RetractBySource, func ReconcileSurvivors, func SearchEntities, func PutVector, func SimilarVectors
+      store = component 'store.go' {
+        description 'Package store is the kernel-embedded Knowledge Store - the system of
+record for the machine knowledge layer (ADR-0028): one SQLite file per
+Knowledge Scope on PVC, typed graph tables, an FTS5 lexical tier, and
+a small scoped vector tier. Pure Go (modernc.org/sqlite - the kernels
+first database; no cgo, no FFI, no external engine: harmostes single
+writer / kernel-API reads topology is single-writer SQLites ideal
+shape, and cognees multi-process lock machinery has nothing to port).
+
+Sealed domain: nothing here authenticates a human. Writes arrive from
+workflows (attempt-scoped, ADR-0007/0008) through the ingest path; the
+UI reads (ADR-0028 1). Every mutation carries model.Provenance -
+attempt, node, input SHA - so a facts lineage is its attempts
+evidence chain (ADR-0005/0016).
+
+Conflict policy lives in internal/knowledge/conflicts; this package
+...'
+      }
+      // 1 file(s) without doc comments or exports: schema.go
+    }
+
+    // RIG comp-23: github.com/Harmostes/harmostes/internal/materialize (package_library, go)
     githubComHarmostesHarmostesInternalMaterialize = container 'github.com/Harmostes/harmostes/internal/materialize' {
-      description 'RIG comp-20: package_library. (go). 1 source file. 1 test.'
+      description 'RIG comp-23: package_library. (go). 1 source file. 1 test.'
 
       // internal/materialize/materialize.go
       // Exports: type RegistryBase, DefaultRegistry, func ParseNPMSpec, func FetchExtension, func FetchHarness, func ProjectPlugins, func ProjectPluginRefs, func HTTPClient
@@ -1577,9 +1702,9 @@ mount, template-count-agnostic.
       }
     }
 
-    // RIG comp-21: github.com/Harmostes/harmostes/internal/observability (package_library, go)
+    // RIG comp-24: github.com/Harmostes/harmostes/internal/observability (package_library, go)
     githubComHarmostesHarmostesInternalObservability = container 'github.com/Harmostes/harmostes/internal/observability' {
-      description 'RIG comp-21: package_library. (go). 3 source files. 1 test.'
+      description 'RIG comp-24: package_library. (go). 3 source files. 1 test.'
 
       // internal/observability/logging.go
       // Exports: func Handle, func WithAttrs, func WithGroup, func NewLogger
@@ -1607,9 +1732,9 @@ a short-lived worker Job flushes its telemetry before os.Exit.'
       }
     }
 
-    // RIG comp-22: github.com/Harmostes/harmostes/internal/ops (package_library, go)
+    // RIG comp-25: github.com/Harmostes/harmostes/internal/ops (package_library, go)
     githubComHarmostesHarmostesInternalOps = container 'github.com/Harmostes/harmostes/internal/ops' {
-      description 'RIG comp-22: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1.'
+      description 'RIG comp-25: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/ops/ops.go
       // Exports: ErrNotFound, type Config, type Core, func New, func NewWithClient, func Namespace, type WorkflowSummary, type AttemptSummary, type AttemptDetail, type RunSummary, type NodeSummary, type TemplateSummary, type LogResult, func ListWorkflows, func GetWorkflow, func TriggerWorkflow, func ListAttempts, func GetAttempt, func WaitAttempt, func AttemptLogs
@@ -1652,9 +1777,9 @@ the resource NotSurfaced with a reason, deliberately).
       }
     }
 
-    // RIG comp-23: github.com/Harmostes/harmostes/internal/piargs (package_library, go)
+    // RIG comp-26: github.com/Harmostes/harmostes/internal/piargs (package_library, go)
     githubComHarmostesHarmostesInternalPiargs = container 'github.com/Harmostes/harmostes/internal/piargs' {
-      description 'RIG comp-23: package_library. (go). 1 source file. 1 test.'
+      description 'RIG comp-26: package_library. (go). 1 source file. 1 test.'
 
       // internal/piargs/piargs.go
       // Exports: func RenderExtensions, Extensions, func LoadedExtensions, func ExtensionsLogLine, RigGraphPath, func PiArgs, type Loadout, func PiArgsLoadout
@@ -1671,9 +1796,9 @@ flags). TestPiargsIsLeaf keeps it that way.'
       }
     }
 
-    // RIG comp-24: github.com/Harmostes/harmostes/internal/piargs/gen (executable, go)
+    // RIG comp-27: github.com/Harmostes/harmostes/internal/piargs/gen (executable, go)
     githubComHarmostesHarmostesInternalPiargsGen = container 'github.com/Harmostes/harmostes/internal/piargs/gen' {
-      description 'RIG comp-24: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/Harmostes/harmostes/internal/piargs.'
+      description 'RIG comp-27: executable. (go). 1 source file. entrypoint. no tests. depends on: github.com/Harmostes/harmostes/internal/piargs.'
 
       // internal/piargs/gen/main.go
       main6 = component 'main.go' {
@@ -1686,9 +1811,9 @@ runtime). Run: go generate ./internal/piargs'
       }
     }
 
-    // RIG comp-25: github.com/Harmostes/harmostes/internal/pijsonl (package_library, go)
+    // RIG comp-28: github.com/Harmostes/harmostes/internal/pijsonl (package_library, go)
     githubComHarmostesHarmostesInternalPijsonl = container 'github.com/Harmostes/harmostes/internal/pijsonl' {
-      description 'RIG comp-25: package_library. (go). 1 source file. no tests.'
+      description 'RIG comp-28: package_library. (go). 1 source file. no tests.'
 
       // internal/pijsonl/types.go
       // Exports: type Prompt, type Abort, type Event, func UnmarshalJSON
@@ -1710,9 +1835,9 @@ restart.'
       }
     }
 
-    // RIG comp-26: github.com/Harmostes/harmostes/internal/review (package_library, go)
+    // RIG comp-29: github.com/Harmostes/harmostes/internal/review (package_library, go)
     githubComHarmostesHarmostesInternalReview = container 'github.com/Harmostes/harmostes/internal/review' {
-      description 'RIG comp-26: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
+      description 'RIG comp-29: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/review/review.go
       // Exports: type Decision, type Envelope, type Evaluation, type ReleaseCode, type HoldCause, func HoldCauseOf, type API, type ReviewThread, type PullRequest, func HasLabel, type HostKind, type Host, func ResolveHost, func TokenEnvNames, type RESTAPI, func Error, func PostComment, func DeleteLabel, func PostCommitStatus, func ListReviewThreads
@@ -1736,9 +1861,9 @@ Trigger Envelope and let the pipeline continue (the kernel
       }
     }
 
-    // RIG comp-27: github.com/Harmostes/harmostes/internal/sessionstore (package_library, go)
+    // RIG comp-30: github.com/Harmostes/harmostes/internal/sessionstore (package_library, go)
     githubComHarmostesHarmostesInternalSessionstore = container 'github.com/Harmostes/harmostes/internal/sessionstore' {
-      description 'RIG comp-27: package_library. (go). 3 source files. 1 test.'
+      description 'RIG comp-30: package_library. (go). 3 source files. 1 test.'
 
       // internal/sessionstore/carry.go
       // Exports: func ExtractCarry
@@ -1766,9 +1891,9 @@ contract bug (#497s inert publish) required debugging all of them.'
       }
     }
 
-    // RIG comp-28: github.com/Harmostes/harmostes/internal/timeline (package_library, go)
+    // RIG comp-31: github.com/Harmostes/harmostes/internal/timeline (package_library, go)
     githubComHarmostesHarmostesInternalTimeline = container 'github.com/Harmostes/harmostes/internal/timeline' {
-      description 'RIG comp-28: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr.'
+      description 'RIG comp-31: package_library. (go). 1 source file. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr.'
 
       // internal/timeline/timeline.go
       // Exports: KeyPrefix, DefaultTTL, GateTTL, type Subject, type Event, type Writer, type DaprWriter, func NewWriter, func NewGateWriter, func SaveSubject, func Emit, type Filter, type Reader, type DaprReader, func NewReader, func Attempt, func GateEvents, func Subjects
@@ -1792,9 +1917,9 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
       }
     }
 
-    // RIG comp-29: github.com/Harmostes/harmostes/internal/ui (package_library, go)
+    // RIG comp-32: github.com/Harmostes/harmostes/internal/ui (package_library, go)
     githubComHarmostesHarmostesInternalUi = container 'github.com/Harmostes/harmostes/internal/ui' {
-      description 'RIG comp-29: package_library. (go). 28 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-32: package_library. (go). 28 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1857,9 +1982,9 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
       // 19 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, lifecycle.go, logs.go, metrics.go, naming.go, progress.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, wor
     }
 
-    // RIG comp-30: github.com/Harmostes/harmostes/internal/ui/fixture (package_library, go)
+    // RIG comp-33: github.com/Harmostes/harmostes/internal/ui/fixture (package_library, go)
     githubComHarmostesHarmostesInternalUiFixture = container 'github.com/Harmostes/harmostes/internal/ui/fixture' {
-      description 'RIG comp-30: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/crdwalk, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/ui.'
+      description 'RIG comp-33: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/crdwalk, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/ui.'
 
       // internal/ui/fixture/fixture.go
       // Exports: DevUser, func Objects, func Attempts, func Scheme, func DevIdentity, type World, func ClearTemplateSource, func Server, func Routes, func NewWorld
@@ -1880,9 +2005,9 @@ repositorys workflow spec.'
       }
     }
 
-    // RIG comp-31: github.com/Harmostes/harmostes/internal/webhook (package_library, go)
+    // RIG comp-34: github.com/Harmostes/harmostes/internal/webhook (package_library, go)
     githubComHarmostesHarmostesInternalWebhook = container 'github.com/Harmostes/harmostes/internal/webhook' {
-      description 'RIG comp-31: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
+      description 'RIG comp-34: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1.'
 
       // internal/webhook/landing.go
       // Exports: func ServeTemplateLanding
@@ -1906,9 +2031,9 @@ that trigger workflow runs immediately instead of waiting for the poll interval.
       }
     }
 
-    // RIG comp-32: github.com/Harmostes/harmostes/internal/worker (package_library, go)
+    // RIG comp-35: github.com/Harmostes/harmostes/internal/worker (package_library, go)
     githubComHarmostesHarmostesInternalWorker = container 'github.com/Harmostes/harmostes/internal/worker' {
-      description 'RIG comp-32: package_library. (go). 12 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/attempt, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/gate, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/materialize, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/sessionstore, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-35: package_library. (go). 12 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/attempt, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/gate, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/materialize, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/sessionstore, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/worker/agentprofile.go
       // Exports: func FetchAgentProfile, func ResolveModelWithProfile
@@ -1988,14 +2113,14 @@ with the Workflows spec.agent.'
       }
     }
 
-    // RIG comp-33: github.com/Harmostes/harmostes/test/integration (package_library, go)
+    // RIG comp-36: github.com/Harmostes/harmostes/test/integration (package_library, go)
     githubComHarmostesHarmostesTestIntegration = container 'github.com/Harmostes/harmostes/test/integration' {
-      description 'RIG comp-33: package_library. (go). 0 source files. 1 test.'
+      description 'RIG comp-36: package_library. (go). 0 source files. 1 test.'
     }
 
-    // RIG comp-34: github.com/Harmostes/harmostes/tools/conformance (executable, go)
+    // RIG comp-37: github.com/Harmostes/harmostes/tools/conformance (executable, go)
     githubComHarmostesHarmostesToolsConformance = container 'github.com/Harmostes/harmostes/tools/conformance' {
-      description 'RIG comp-34: executable. (go). 1 source file. entrypoint. 1 test.'
+      description 'RIG comp-37: executable. (go). 1 source file. entrypoint. 1 test.'
 
       // tools/conformance/main.go
       main7 = component 'main.go' {
@@ -2018,9 +2143,9 @@ the public consumers have a public, tag-pinnable source.
       }
     }
 
-    // RIG comp-35: github.com/Harmostes/harmostes/version (package_library, go)
+    // RIG comp-38: github.com/Harmostes/harmostes/version (package_library, go)
     githubComHarmostesHarmostesVersion = container 'github.com/Harmostes/harmostes/version' {
-      description 'RIG comp-35: package_library. (go). 1 source file. no tests.'
+      description 'RIG comp-38: package_library. (go). 1 source file. no tests.'
 
       // version/version.go
       // Exports: func String
@@ -2099,6 +2224,9 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComHarmostesHarmostesInternalK8sK8sconform -> githubComHarmostesHarmostesInternalAttempt 'imports'
   githubComHarmostesHarmostesInternalK8sK8sconform -> githubComHarmostesHarmostesInternalK8s 'imports'
   githubComHarmostesHarmostesInternalK8sK8sconform -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalKnowledgeConflicts -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
+  githubComHarmostesHarmostesInternalKnowledgeStore -> githubComHarmostesHarmostesInternalKnowledgeConflicts 'imports'
+  githubComHarmostesHarmostesInternalKnowledgeStore -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
   githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesInternalK8s 'imports'
   githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesApiV1alpha1 'imports'
   githubComHarmostesHarmostesInternalPiargsGen -> githubComHarmostesHarmostesInternalPiargs 'imports'
@@ -2229,6 +2357,21 @@ views {
 
   view viewGithubcomharmostesharmostesinternalk8sk8sconform of githubComHarmostesHarmostesInternalK8sK8sconform {
     title 'github.com/Harmostes/harmostes/internal/k8s/k8sconform — Components'
+    include *
+  }
+
+  view viewGithubcomharmostesharmostesinternalknowledgeconflicts of githubComHarmostesHarmostesInternalKnowledgeConflicts {
+    title 'github.com/Harmostes/harmostes/internal/knowledge/conflicts — Components'
+    include *
+  }
+
+  view viewGithubcomharmostesharmostesinternalknowledgemodel of githubComHarmostesHarmostesInternalKnowledgeModel {
+    title 'github.com/Harmostes/harmostes/internal/knowledge/model — Components'
+    include *
+  }
+
+  view viewGithubcomharmostesharmostesinternalknowledgestore of githubComHarmostesHarmostesInternalKnowledgeStore {
+    title 'github.com/Harmostes/harmostes/internal/knowledge/store — Components'
     include *
   }
 
