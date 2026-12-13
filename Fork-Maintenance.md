@@ -66,8 +66,9 @@ prod continuously. Four files in the fork repo, zero platform machinery.
 (`sync-fork.sh`, the single event-driven flow) executes the same row
 semantics for forks whose definitions stay engine-shaped. Mapping-table
 defs are recognized and politely declined by the engine (self-hosted
-pointer). The engine ships in `tibrezus/harmostes-template-fork-maintenance`
-(three-tier: the template repo owns its engine, ADR-0011) and is
+pointer). The engine ships in `Harmostes/templates`
+(`templates/fork-maintenance` — the templates monorepo, #1073; three-tier:
+the template dir owns its engine, ADR-0011) and is
 delivered by Flux; the chart has carried no engine bytes since phase 4.
 The phased (graph-node) engine mode was removed (owner-ruled #636
 Option A, 2026-11-09): the architecture is event-driven — Dapr's

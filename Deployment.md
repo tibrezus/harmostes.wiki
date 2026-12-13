@@ -159,10 +159,10 @@ agent reads its SKILL.md from there.
 Everything the workflows need beyond the kernel ships from the three
 tiers — the chart is PLATFORM ONLY (binaries, RBAC, mounts, resolver):
 
-### Templates — one repo each
+### Templates — one monorepo, one directory each
 
 Every WorkflowTemplate ships from its own repo
-(`tibrezus/harmostes-template-{fork-maintenance,pr-review,wiki-lint,noop}`):
+(`Harmostes/templates` — `templates/{fork-maintenance,pr-review,wiki-lint,noop}`; consolidated 2026-12-14, Harmostes#1073):
 the CR (+ its task-text ConfigMap + vendored plugins where the pipeline
 has them), wired per environment by Flux Kustomizations. `spec.source`
 makes the UI's MR-bridge propose against the repo; signed pushes land as
@@ -190,7 +190,7 @@ forkMaintenance:
 ```
 
 The engine payload (scripts/checks/hooks/skill = code) rides
-`tibrezus/harmostes-template-fork-maintenance`; the fork DEFS (per-env
+`Harmostes/templates` (`templates/fork-maintenance`); the fork DEFS (per-env
 data) ride the config tier's overlays — see
 [Fork Maintenance](./Fork-Maintenance).
 

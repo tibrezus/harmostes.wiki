@@ -303,6 +303,14 @@ now unit-pinned in the kernel.
 
 The tier table now reads: kernel (`tibrezus/harmostes`) · templates (one repo each) · **config + delivery (k8s-config)**.
 
+### Amendment 2026-12-14 — templates: ONE repo (`Harmostes/templates`), one directory each (Harmostes#1073)
+
+Owner ruling: `harmostes-template-` is redundant inside the Harmostes org — the four standalone template repos consolidate into **`Harmostes/templates`**, one directory each (`templates/{fork-maintenance,pr-review,wiki-lint,noop}`). The one-repo-each STRUCTURE survives at directory granularity: each dir carries its own `kustomization.yaml`, its own CI job set, its own kernel pins (per-template state — bump in the sync that makes the copy match), and its own `spec.source` (`path: templates/<name>/template.yaml` — the kernel's TemplateSource.path was designed for exactly this; the propose bridge reads/writes that file; the landing webhook annotates per-template and the recorders no-op for templates a push didn't touch).
+
+Delivery: ONE Flux GitRepository (`harmostes-templates`) → four Kustomizations with **unchanged names** (the prune/ownership identity), `sourceRef` + `path` repointed — zero object churn (the harmostes-config source-swap playbook, verified live: ConfigMaps kept their creationTimestamps, the resolver's content-hash suffixes didn't move, decision patches intact). Four webhooks on the monorepo (one per template endpoint, same HMAC secret) armed the landing correlation for the first time on the production template home — the standalone repos never carried hooks.
+
+Also purged: two junk paths a `git add -A` sweep had committed to the old fork-maintenance repo (`f`, `file:/`) — inert, not ported. The old repos are archived after soak; `tibrezus/agents`' skill prose retargeted (PR #157).
+
 ## See also
 
 - [Deployment](./Deployment) — chart structure and values
