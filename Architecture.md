@@ -14,7 +14,6 @@ graph TB
     Harmostes.GithubComHarmostesHarmostesCmdHarmostes@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes" }
     Harmostes.GithubComHarmostesHarmostesCmdHarmostesAgent@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-agent" }
     Harmostes.GithubComHarmostesHarmostesCmdHarmostesController@{ shape: rectangle, label: "github.com/Harmostes/harmostes/cmd/harmostes-controller" }
-    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/store" }
     Harmostes.GithubComHarmostesHarmostesInternalPiargsGen@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/piargs/gen" }
     Harmostes.GithubComHarmostesHarmostes@{ shape: rectangle, label: "github.com/Harmostes/harmostes" }
     Harmostes.GithubComHarmostesHarmostesInternalUiFixture@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ui/fixture" }
@@ -22,18 +21,19 @@ graph TB
     Harmostes.GithubComHarmostesHarmostesInternalOps@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ops" }
     Harmostes.GithubComHarmostesHarmostesInternalController@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/controller" }
     Harmostes.GithubComHarmostesHarmostesInternalWebhook@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/webhook" }
-    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeConflicts@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/conflicts" }
     Harmostes.GithubComHarmostesHarmostesInternalPiargs@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/piargs" }
     Harmostes.GithubComHarmostesHarmostesInternalCrdwalk@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/crdwalk" }
     Harmostes.GithubComHarmostesHarmostesInternalUi@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/ui" }
-    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/model" }
     Harmostes.GithubComHarmostesHarmostesInternalGraph@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/graph" }
     Harmostes.GithubComHarmostesHarmostesVersion@{ shape: rectangle, label: "github.com/Harmostes/harmostes/version" }
     Harmostes.GithubComHarmostesHarmostesInternalCapability@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/capability" }
+    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/store" }
     Harmostes.GithubComHarmostesHarmostesInternalWorker@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/worker" }
+    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeConflicts@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/conflicts" }
     Harmostes.GithubComHarmostesHarmostesInternalAgent@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/agent" }
     Harmostes.GithubComHarmostesHarmostesInternalGate@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/gate" }
     Harmostes.GithubComHarmostesHarmostesInternalMaterialize@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/materialize" }
+    Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/knowledge/model" }
     Harmostes.GithubComHarmostesHarmostesInternalPijsonl@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/pijsonl" }
     Harmostes.GithubComHarmostesHarmostesInternalAttempt@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/attempt" }
     Harmostes.GithubComHarmostesHarmostesInternalK8s@{ shape: rectangle, label: "github.com/Harmostes/harmostes/internal/k8s" }
@@ -122,6 +122,8 @@ graph TB
   Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalReview
   Harmostes.GithubComHarmostesHarmostesInternalGate -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
   Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalGate
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel
+  Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore
   Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
   Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalTimeline
   Harmostes.GithubComHarmostesHarmostesInternalGraph -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalWorker
@@ -246,6 +248,7 @@ graph TB
     comp_github_com_Harmostes_harmostes_internal_graph_deploy_executors_go["`deploy_executors.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_executor_go["`executor.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_gate_executor_go["`gate_executor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_knowledge_executors_go["`knowledge_executors.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_node_go["`node.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_plugin_executor_go["`plugin_executor.go`"]
   end
@@ -379,6 +382,8 @@ graph TB
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_claim
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_store
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_worker
@@ -645,6 +650,7 @@ graph TB
     HarmostesGithubComHarmostesHarmostesInternalGraph.DeployExecutors@{ shape: rectangle, label: "deploy_executors.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.Executor@{ shape: rectangle, label: "executor.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.GateExecutor@{ shape: rectangle, label: "gate_executor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.KnowledgeExecutors@{ shape: rectangle, label: "knowledge_executors.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.Node@{ shape: rectangle, label: "node.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.PluginExecutor@{ shape: rectangle, label: "plugin_executor.go" }
   end
@@ -868,7 +874,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 38 components, 99 edges, 7 entrypoints, 33 test definitions.
+// 38 components, 101 edges, 7 entrypoints, 33 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -987,7 +993,7 @@ share one profile.'
       }
 
       // api/v1alpha1/graph_types.go
-      // Exports: type GraphSpec, type NodeSpec, func IsBackground, type RetryPolicy, type EdgeSpec
+      // Exports: type GraphSpec, type NodeSpec, func GraphHasKnowledgeNodes, func IsBackground, type RetryPolicy, type EdgeSpec
       graphTypes = component 'graph_types.go' {
         description 'Package v1alpha1 - Graph types for the graph-native workflow model (ADR-0001).
 
@@ -1002,9 +1008,9 @@ these graph types survive because the Workflow CRD embeds them directly.'
       }
 
       // api/v1alpha1/labels.go
-      // Exports: func StampOwnerLabel
+      // Exports: func KnowledgeTriggerRevision, func StampOwnerLabel
       labels = component 'labels.go' {
-        description 'No doc comment. Exports: func StampOwnerLabel'
+        description 'No doc comment. Exports: func KnowledgeTriggerRevision, func StampOwnerLabel'
       }
 
       // api/v1alpha1/result_types.go
@@ -1466,7 +1472,7 @@ Component CR) so this client never talks to Valkey directly.'
 
     // RIG comp-17: github.com/Harmostes/harmostes/internal/graph (package_library, go)
     githubComHarmostesHarmostesInternalGraph = container 'github.com/Harmostes/harmostes/internal/graph' {
-      description 'RIG comp-17: package_library. (go). 10 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/capability, github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-17: package_library. (go). 11 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/capability, github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/graph/agent_executor.go
       // Exports: type AgentExecutor, func NewAgentExecutor, func Type, func Deterministic, func ExecutionClass, func Execute
@@ -1519,8 +1525,14 @@ lifecycle events.'
         description 'No doc comment. Exports: type GateExecutor, func NewGateExecutor, func Type, func Deterministic, func ExecutionClass, func Execute, func AsAgentGate'
       }
 
+      // internal/graph/knowledge_executors.go
+      // Exports: type KnowledgeWriteConfig, type KnowledgeEntity, type KnowledgeRelation, type KnowledgeFact, type KnowledgeReadConfig, type KnowledgeWriteExecutor, func NewKnowledgeWriteExecutor, func Type, func Deterministic, func ExecutionClass, func Execute, type KnowledgeReadExecutor, func NewKnowledgeReadExecutor, func Type, func Deterministic, func ExecutionClass, func Execute
+      knowledgeExecutors = component 'knowledge_executors.go' {
+        description 'No doc comment. Exports: type KnowledgeWriteConfig, type KnowledgeEntity, type KnowledgeRelation, type KnowledgeFact, type KnowledgeReadConfig, type KnowledgeWriteExecutor, func NewKnowledgeWriteExecutor, func Type, func Deterministic, func ExecutionClass, func Execute, type KnowledgeReadExecutor, func NewKnowledgeReadExecutor, func Type, func Deterministic, func ExecutionClass, func Execute'
+      }
+
       // internal/graph/node.go
-      // Exports: type NodeStatus, type NodeEnv, type NodeOutputs, type NodeResult, type NodeExecutor, type Registry, func NewRegistry, func Register, func Get, func Types, func Has, type Dependencies, type AgentRunner, type TaskResolver, func NewDefaultRegistry
+      // Exports: type NodeStatus, type NodeEnv, type NodeOutputs, type NodeResult, type NodeExecutor, type Registry, func NewRegistry, func Register, func Get, func Types, func Has, type Dependencies, type AgentRunner, type TaskResolver, type KnowledgeStoreOpener, func KnowledgeDirOpener, func NewDefaultRegistry
       node = component 'node.go' {
         description 'Package graph implements the graph-native pipeline model: a directed graph
 of nodes (deterministic + non-deterministic) connected by edges. Each node
@@ -1548,9 +1560,9 @@ Registry.Register.'
       description 'RIG comp-18: package_library. (go). 4 source files. 1 test. depends on: github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/sessionstore.'
 
       // internal/k8s/job.go
-      // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, func SkillsTokenSecret, type AttemptJobParams, func AttachmentSubPath, func ReservedAttemptMountPaths, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListLiveAgentSessionJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed
+      // Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, func SkillsTokenSecret, type KnowledgeMount, KnowledgeMountPath, type AttemptJobParams, func AttachmentSubPath, func ReservedAttemptMountPaths, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListLiveAgentSessionJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed
       job = component 'job.go' {
-        description 'No doc comment. Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, func SkillsTokenSecret, type AttemptJobParams, func AttachmentSubPath, func ReservedAttemptMountPaths, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListLiveAgentSessionJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed'
+        description 'No doc comment. Exports: DefaultSkillsRepo, func SkillsRepo, func SkillsRev, func SkillsTokenSecret, type KnowledgeMount, KnowledgeMountPath, type AttemptJobParams, func AttachmentSubPath, func ReservedAttemptMountPaths, type ConfigMapMount, func BuildJob, func ListActiveJobs, func ListLiveAgentSessionJobs, func ListAttemptJobs, func DeleteJob, func IsJobFailed'
       }
 
       // internal/k8s/k8s.go
@@ -2215,6 +2227,8 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalClaim 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalDapr 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalKnowledgeStore 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalObservability 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalTimeline 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalWorker 'imports'
