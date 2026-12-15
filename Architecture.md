@@ -137,6 +137,10 @@ graph TB
   Harmostes.GithubComHarmostesHarmostesInternalKnowledgeConflicts -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel
   Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeConflicts
   Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel
+  Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeModel
+  Harmostes.GithubComHarmostesHarmostesInternalUi -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore
+  Harmostes.GithubComHarmostesHarmostesInternalUiFixture -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalKnowledgeStore
   Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalMaterialize
   Harmostes.GithubComHarmostesHarmostesInternalWorker -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalObservability
   Harmostes.GithubComHarmostesHarmostesInternalPiargsGen -. "`imports`" .-> Harmostes.GithubComHarmostesHarmostesInternalPiargs
@@ -313,6 +317,7 @@ graph TB
     comp_github_com_Harmostes_harmostes_internal_ui_graph_cards_go["`graph_cards.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_handlers_go["`handlers.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_inspect_go["`inspect.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_knowledge_go["`knowledge.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_lifecycle_go["`lifecycle.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_logs_go["`logs.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_metrics_go["`metrics.go`"]
@@ -337,6 +342,7 @@ graph TB
   end
   subgraph comp_github_com_Harmostes_harmostes_internal_ui_fixture["`github.com/Harmostes/harmostes/internal/ui/fixture (package_library)`"]
     comp_github_com_Harmostes_harmostes_internal_ui_fixture_fixture_go["`fixture.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_fixture_knowledge_go["`knowledge.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_fixture_timeline_go["`timeline.go`"]
   end
   subgraph comp_github_com_Harmostes_harmostes_internal_webhook["`github.com/Harmostes/harmostes/internal/webhook (package_library)`"]
@@ -409,6 +415,8 @@ graph TB
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_graph
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
+  comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_store
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_review
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
   comp_github_com_Harmostes_harmostes_internal_ui -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
@@ -416,6 +424,8 @@ graph TB
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_crdwalk
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
+  comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_store
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_timeline
   comp_github_com_Harmostes_harmostes_internal_ui_fixture -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ui
   comp_github_com_Harmostes_harmostes_internal_webhook -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
@@ -792,30 +802,13 @@ graph TB
   end
 ```
 
-### ui
-
-```mermaid
-graph TB
-  subgraph HarmostesGithubComHarmostesHarmostesInternalUi["`github.com/Harmostes/harmostes/internal/ui`"]
-    HarmostesGithubComHarmostesHarmostesInternalUi.Auth@{ shape: rectangle, label: "auth.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.Dapr@{ shape: rectangle, label: "dapr.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.EventTimeline@{ shape: rectangle, label: "event_timeline.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.Events@{ shape: rectangle, label: "events.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.PipelineView@{ shape: rectangle, label: "pipeline_view.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.Platforms@{ shape: rectangle, label: "platforms.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.Server@{ shape: rectangle, label: "server.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.SourceBridge@{ shape: rectangle, label: "source_bridge.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.SourceFiles@{ shape: rectangle, label: "source_files.go" }
-    HarmostesGithubComHarmostesHarmostesInternalUi.Topology@{ shape: rectangle, label: "topology.go" }
-  end
-```
-
 ### fixture
 
 ```mermaid
 graph TB
   subgraph HarmostesGithubComHarmostesHarmostesInternalUiFixture["`github.com/Harmostes/harmostes/internal/ui/fixture`"]
     HarmostesGithubComHarmostesHarmostesInternalUiFixture.Fixture@{ shape: rectangle, label: "fixture.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUiFixture.Knowledge@{ shape: rectangle, label: "knowledge.go" }
     HarmostesGithubComHarmostesHarmostesInternalUiFixture.Timeline2@{ shape: rectangle, label: "timeline.go" }
   end
 ```
@@ -877,7 +870,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 38 components, 101 edges, 7 entrypoints, 33 test definitions.
+// 38 components, 105 edges, 7 entrypoints, 33 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -1669,7 +1662,7 @@ enriched claim is derived from sources and cannot outrank what it was
       description 'RIG comp-22: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/knowledge/conflicts, github.com/Harmostes/harmostes/internal/knowledge/model.'
 
       // internal/knowledge/store/store.go
-      // Exports: ErrNotFound, type AddFactResult, type VectorHit, type Stats, type ScopeStore, func Open, func Close, func UpsertEntity, func Entity, func UpsertRelation, func RelationsFrom, func AddFact, func Fact, func FactsFor, func DecisionRecord, func RetractBySource, func ReconcileSurvivors, func SearchEntities, func PutVector, func SimilarVectors
+      // Exports: ErrNotFound, type AddFactResult, type VectorHit, type Stats, type ScopeStore, func Open, func OpenReadOnly, func Scopes, func Close, func UpsertEntity, func Entity, func Entities, func UpsertRelation, func RelationsFrom, func RelationsTo, func AddFact, func Fact, func FactsFor, func ConflictingFacts, func DecisionRecord
       store = component 'store.go' {
         description 'Package store is the kernel-embedded Knowledge Store - the system of
 record for the machine knowledge layer (ADR-0028): one SQLite file per
@@ -1934,7 +1927,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-32: github.com/Harmostes/harmostes/internal/ui (package_library, go)
     githubComHarmostesHarmostesInternalUi = container 'github.com/Harmostes/harmostes/internal/ui' {
-      description 'RIG comp-32: package_library. (go). 30 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-32: package_library. (go). 31 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1975,7 +1968,7 @@ for state, secrets, and pub/sub operations.'
       }
 
       // internal/ui/server.go
-      // Exports: type Server, func SetAdminGroups, func SetTimelineReader, DevOwnerPrefix, func ParseAdminGroups, func SetDevWriteEnabled, func SetReadOnly, func SetReadOnlyAs, func New, func SetDaprClient, func Routes
+      // Exports: type Server, func SetAdminGroups, func SetTimelineReader, func SetKnowledgeRoot, DevOwnerPrefix, func ParseAdminGroups, func SetDevWriteEnabled, func SetReadOnly, func SetReadOnlyAs, func New, func SetDaprClient, func Routes
       server = component 'server.go' {
         description 'Package ui implements the harmostes-ui HTTP server: a self-service web
 interface for managing Workflow CRs. It reads user identity from Authentik
@@ -2011,12 +2004,12 @@ the operator opens a drawer (no page-render latency tax, #551s rule).'
       topology = component 'topology.go' {
         description 'No doc comment. Exports: RevisionsAnnotation'
       }
-      // 20 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, lifecycle.go, logs.go, metrics.go, naming.go, progress.go, run_graph.go, runs.go, schema.go, spec_patches.go, sse.go, templates_ui
+      // 21 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, knowledge.go, lifecycle.go, logs.go, metrics.go, naming.go, progress.go, run_graph.go, runs.go, schema.go, spec_patches.go, sse.go
     }
 
     // RIG comp-33: github.com/Harmostes/harmostes/internal/ui/fixture (package_library, go)
     githubComHarmostesHarmostesInternalUiFixture = container 'github.com/Harmostes/harmostes/internal/ui/fixture' {
-      description 'RIG comp-33: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/crdwalk, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/ui.'
+      description 'RIG comp-33: package_library. (go). 3 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/crdwalk, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/ui.'
 
       // internal/ui/fixture/fixture.go
       // Exports: DevUser, func Objects, func Attempts, func Scheme, func DevIdentity, type World, func ClearTemplateSource, func Server, func Routes, func NewWorld
@@ -2028,6 +2021,12 @@ local development, the goquery component tests, and (later) the Playwright
 E2E target - so all three exercise identical data. Milestone  of #290.
 The world is deliberately synthetic: nothing here copies a real
 repositorys workflow spec.'
+      }
+
+      // internal/ui/fixture/knowledge.go
+      // Exports: KnowledgeScope
+      knowledge = component 'knowledge.go' {
+        description 'No doc comment. Exports: KnowledgeScope'
       }
 
       // internal/ui/fixture/timeline.go
@@ -2270,6 +2269,8 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalGraph 'imports'
   githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalK8s 'imports'
   githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
+  githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalKnowledgeStore 'imports'
   githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalReview 'imports'
   githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesInternalTimeline 'imports'
   githubComHarmostesHarmostesInternalUi -> githubComHarmostesHarmostesVersion 'imports'
@@ -2277,6 +2278,8 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalCrdwalk 'imports'
   githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalK8s 'imports'
   githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
+  githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalKnowledgeStore 'imports'
   githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalTimeline 'imports'
   githubComHarmostesHarmostesInternalUiFixture -> githubComHarmostesHarmostesInternalUi 'imports'
   githubComHarmostesHarmostesInternalWebhook -> githubComHarmostesHarmostesApiV1alpha1 'imports'
@@ -2451,11 +2454,6 @@ views {
 
   view viewGithubcomharmostesharmostesinternaltimeline of githubComHarmostesHarmostesInternalTimeline {
     title 'github.com/Harmostes/harmostes/internal/timeline — Components'
-    include *
-  }
-
-  view viewGithubcomharmostesharmostesinternalui of githubComHarmostesHarmostesInternalUi {
-    title 'github.com/Harmostes/harmostes/internal/ui — Components'
     include *
   }
 
