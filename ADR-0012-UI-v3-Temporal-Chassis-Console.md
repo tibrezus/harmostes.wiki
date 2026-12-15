@@ -393,3 +393,63 @@ payload code — the #504 class in a new hat); a standalone authoring tool
 (fragments the surface; all donors embed); bpmn-js as the primary model
 (BPMN semantics ≠ typed pipeline); hand-curated panel subsets (duplicates the
 form generator, leaves Monaco-only fields the canvas can silently clobber).
+
+## Amendment (2026-12-14) — the fast loop: test via throwaway CR, save via the MR bridge (owner ruling)
+
+The 2026-12-13 amendment's branch 6 precondition (root Flux delivery) shipped
+(slices 5a, k8s-config !420/!421), so new-template authoring is unblocked.
+The owner then fixed the **latency question** that a git-loop save raises for
+an interactive editor:
+
+- **Test = instant throwaway Workflow CR on the running cluster.** The edited
+  document (LOCAL editor state — not the saved template) becomes a
+  owner-stamped, inert-by-default Workflow via the existing UI creation routes
+  (#413) + lifecycle verbs trigger/delete (#418); the run streams onto the
+  canvas via the existing SSE overlay; the CR is deleted after. No kernel
+  change required — the ruling wires existing seams.
+- **Save = the existing MR-bridge git loop, minutes-latency ACCEPTED**, because
+  that loop is the deployment. The editor's dirty state is local; nothing
+  auto-saves.
+- Donor cross-check: n8n always executes the SERVER copy (saves first if
+  dirty, `useRunWorkflow.ts:130`); sim POSTs the live store snapshot without
+  saving. Ours is strictly stronger than both — we test the local document
+  without any implicit or required save.
+
+**Donor recon (2026-12-14, four additional repos cloned shallow at HEAD:
+n8n `cdce6304`, activepieces `dc9d3ac9`, node-red `1921877`, sim `e5d924cf`;
+paths recorded in the thread's AGENTS.md donor matrix):**
+
+- **Confirmed existing decisions**: ADR-0027 (canvas = projection) independently
+  reached by n8n (Vue Flow holds zero domain state; document store is the sole
+  truth; execution overlay is separate render data) and sim (three-store split:
+  structure / param-values / execution — per-keystroke param edits never
+  re-render the graph; document materializes only at save/run). Branch 2's
+  ownership boundaries are the validated shape.
+- **Pattern supply for the editing arc** (cite paths when borrowing): editing
+  operations as serializable typed operations applied by one pure reducer
+  (activepieces `flowOperations.apply`); cycle prevention by reachability
+  living in the shared shape so client and compile gate cannot disagree (sim
+  `wouldCreateCycle`) — CompileTemplate stays authority; delete with
+  downstream re-link (n8n `connectAdjacentNodes`, activepieces splice);
+  splice-on-wire insert, ghost quick-add, click-to-complete-wire (node-red
+  `view.js`); undo as document snapshot-stack (our simplification of n8n's
+  command pattern — our documents are small and specDiff already does the
+  diffing).
+- **New scope identified**: save-conflict handling. node-red's deploy model
+  (content-hash rev echoed on save, 409 on mismatch, client-side three-way
+  diff against an original baseline, merge-vs-overwrite,
+  `runtime/lib/storage/index.js`, `runtime/lib/api/flows.js`,
+  `ui/diff.js`, `ui/deploy.js`) maps 1:1 onto "template CR changed under the
+  editor" — resourceVersion/landing-sha ↔ rev; `internal/ui/yamldiff.go` is
+  the diff-engine seed. This lands with the save slice of the editing arc.
+- **ANTI-PATTERNS on record** (do not adopt): connections keyed on mutable
+  display names forcing transactional renames (n8n — ours re-keys deps via
+  spec patches; do not grow expression cross-refs); regex reference remapping
+  (activepieces, their own TODO admits breakage); parallel hand-synced edge
+  indexes + an 8k-line canvas module (node-red); a 4k-line god component
+  (sim) — extract interaction hooks from day one.
+- **Explicitly still open** (not ruled, not decided): position persistence.
+  Branch 2 says no persisted layout. sim persists positions in the document
+  with auto-layout as a user-invoked action; the alternative here is a layout
+  annotation (keeping the CR spec clean). The owner rules when the editing
+  arc reaches it.
