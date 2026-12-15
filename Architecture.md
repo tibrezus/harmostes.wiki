@@ -325,6 +325,8 @@ graph TB
     comp_github_com_Harmostes_harmostes_internal_ui_schema_go["`schema.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_server_go["`server.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_source_bridge_go["`source_bridge.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_source_files_go["`source_files.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_spec_patches_go["`spec_patches.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_sse_go["`sse.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_templates_ui_go["`templates_ui.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_topology_go["`topology.go`"]
@@ -803,6 +805,7 @@ graph TB
     HarmostesGithubComHarmostesHarmostesInternalUi.Platforms@{ shape: rectangle, label: "platforms.go" }
     HarmostesGithubComHarmostesHarmostesInternalUi.Server@{ shape: rectangle, label: "server.go" }
     HarmostesGithubComHarmostesHarmostesInternalUi.SourceBridge@{ shape: rectangle, label: "source_bridge.go" }
+    HarmostesGithubComHarmostesHarmostesInternalUi.SourceFiles@{ shape: rectangle, label: "source_files.go" }
     HarmostesGithubComHarmostesHarmostesInternalUi.Topology@{ shape: rectangle, label: "topology.go" }
   end
 ```
@@ -1931,7 +1934,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-32: github.com/Harmostes/harmostes/internal/ui (package_library, go)
     githubComHarmostesHarmostesInternalUi = container 'github.com/Harmostes/harmostes/internal/ui' {
-      description 'RIG comp-32: package_library. (go). 28 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-32: package_library. (go). 30 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1986,12 +1989,29 @@ by the harmostes.dev/owner label so each user sees only their own workflows.'
         description 'No doc comment. Exports: type TemplateSource, func ParseTemplateSource, func SetTemplateSource, func SetSourceToken, SourceTokenEnv'
       }
 
+      // internal/ui/source_files.go
+      // Exports: func Error
+      sourceFiles = component 'source_files.go' {
+        description 'Payload-file drawer (ADR-0012 canvas amendment, #1077 slice 3b): the
+template repos own payload files - task text, plugin scripts - surfaced
+read-only on the template detail page. The three-tier model makes these
+files FIRST-CLASS authoring surfaces (the CRs decision fields are the
+small half; the payload is the big half), so the console shows them
+instead of pretending the spec is the whole template.
+
+Read-only by construction: two GET routes over the forge client, roots
+whitelisted (tasks/, plugins/ - the repo conventions the CRs
+taskTemplate/pluginsConfigMapRef point at), paths cleaned and confined.
+Content swaps in via htmx on first expand - nothing is fetched until
+the operator opens a drawer (no page-render latency tax, #551s rule).'
+      }
+
       // internal/ui/topology.go
       // Exports: RevisionsAnnotation
       topology = component 'topology.go' {
         description 'No doc comment. Exports: RevisionsAnnotation'
       }
-      // 19 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, lifecycle.go, logs.go, metrics.go, naming.go, progress.go, run_graph.go, runs.go, schema.go, sse.go, templates_ui.go, wall.go, wor
+      // 20 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, lifecycle.go, logs.go, metrics.go, naming.go, progress.go, run_graph.go, runs.go, schema.go, spec_patches.go, sse.go, templates_ui
     }
 
     // RIG comp-33: github.com/Harmostes/harmostes/internal/ui/fixture (package_library, go)
