@@ -51,7 +51,7 @@ owner of the instance-config surface:
 | `description` | string | no | Per-field hint shown under the input |
 | `default` | string | no | Value used when the field is left empty (a `list` default is comma-separated) |
 
-### `spec.prepare` / `spec.agent` / `spec.deploy`
+### `spec.prepare` / `spec.agent` / `spec.deploy` — or `spec.graph`
 
 The pipeline shape — same field structure as the Workflow CR's declarative
 form ([Workflow CRD Reference](./Workflow-CRD-Reference)). A template must
@@ -60,6 +60,18 @@ carry **full executable defaults** (model, taskTemplate with `configMap` +
 override. Since ADR-0011 the plugins reference in-image built-ins by bare
 name — a `configMap:` ref in a plugin spec is a legacy exception, not the
 norm.
+
+**Graph-native templates (KS-6):** a template may instead declare
+`spec.graph` — explicit nodes + edges, the Workflow's graph-native form at
+TEMPLATE level. The template is the archetype registry: it may ship ANY
+shape. Thin instances inherit the graph whole (they stay thin); a graph on
+the instance itself wins. The worker ignores the fixed fields when graph is
+set — declare one shape. The instance's `spec.config` (built by the
+creation handler from `spec.scope`) overlays the `.config` dialect of
+every PLUGIN node per-KEY; typed executors (agent/codegraph/branch) are
+never overlaid. Fleet example: `code-graph` (Harmostes/templates#7) —
+clone → snapshot, per-SHA code graphs into the Knowledge Store,
+push-armed.
 
 ### Example
 

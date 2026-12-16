@@ -24,6 +24,9 @@ are raw JSON — type-specific validation happens at execution time.
 | [`dapr-publish`](#dapr-publish) | Workload | yes | Publish a message to a Dapr pub/sub topic |
 | [`vela-app`](#vela-app) | K8s API | yes | Create/update/delete/wait a KubeVela Application CR |
 | [`flux-reconcile`](#flux-reconcile) | K8s API | yes | Trigger Flux reconciliation of a resource |
+| [`knowledge-write`](#knowledge-write) | Pure orchestration | yes | One Knowledge Store mutation (ADR-0028) |
+| [`knowledge-read`](#knowledge-read) | Pure orchestration | yes | Query one Knowledge Scope (search/entity/stats) |
+| [`codegraph`](#codegraph) | Workload | yes | enola snapshot → receipt-verified import (per-SHA code graph) |
 
 > `http-call` and `human-gate` are planned but not yet implemented.
 
@@ -278,6 +281,74 @@ annotating it with `fluxcd.io/reconcileAt`, then optionally polls until
 | `timeout` | string | no | e.g. `600s` (default: `300s`) |
 
 > **RBAC:** Same as `vela-app` — requires `worker.deployRBAC.enabled: true`.
+
+---
+
+## knowledge-write
+
+A **Knowledge Store mutation** (KS-2, ADR-0028): one store write against a
+Knowledge Scope. Exactly the chosen op's sub-config must be present —
+strict-parsed, so a typo'd field fails loud. Provenance (attempt + node +
+input SHA) is stamped on every row; the store's own audit rows become the
+node's evidence references.
+
+```yaml
+- id: record
+  type: knowledge-write
+  config:
+    scope: wiki-harmostes
+    op: upsert-entity
+    entity: { id: "…", kind: concept, name: "…" }
+```
+
+**Ops:** `upsert-entity` | `upsert-relation` | `add-fact` | `retract-by-source`.
+Config strings are template-resolved (both grammar forms). `arm` names
+Workflows to wake after the commit.
+
+## knowledge-read
+
+A **Knowledge Scope query** (KS-2): `search` (FTS, limit ≤ 50),
+`entity` (dossier: facts + relations), or `stats` (counts). Reads produce
+no evidence — they are not mutations.
+
+## codegraph
+
+The **per-SHA code graph** node (KS-6, ADR-0028 §4): runs the worker
+image's vendored `enola` binary against a checked-out source dir
+(`enola --generate <dir> --out <out>`), verifies the snapshot against its
+receipt (`format_version` gate + facts-hash), and imports it into the
+Knowledge Scope `codegraph-<repo-slug>-<sha12>`.
+
+```yaml
+- id: snapshot
+  type: codegraph
+  timeout: 12m
+  config:
+    repo: "{{ nodes.clone.outputs.repo }}"
+    dir: "{{ nodes.clone.outputs.dir }}"
+    out: "{{ nodes.clone.outputs.dir }}/../snapshot"
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `repo` | string | yes | Canonical repo identity (`owner/name`) — the scope slug's weight |
+| `dir` | string | yes | Checked-out source dir (the prepare node's clone output) |
+| `out` | string | no | Snapshot dir (default `<dir>/.enola`); explicit is better for cluster runs |
+
+**Outputs:** `scope`, `revision`, `factsSHA` (the evidence-chain join key),
+`entities`, `relations`, `routes`, `skipped`, `parseErrors`.
+
+**Refusals (all loud):** binary absent (non-worker image), source dir
+missing, unresolvable config, callerless attempt (`HARMOSTES_ATTEMPT`
+unset), receipt violation, commitless receipt (identity is
+revision-scoped), **empty graph** (a vacuum is not a green node).
+Parse errors are surfaced, never a rejection.
+
+Deterministic: same tree, same graph, same scope — re-import is upsert.
+Cluster mode rides free: enola auto-detects a folder of ≥2 repos and
+links them; the `matched-route` relations land like any other edge.
 
 ---
 
