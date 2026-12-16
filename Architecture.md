@@ -255,6 +255,7 @@ graph TB
     comp_github_com_Harmostes_harmostes_internal_graph_knowledge_executors_go["`knowledge_executors.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_node_go["`node.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_plugin_executor_go["`plugin_executor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_template_go["`template.go`"]
   end
   subgraph comp_github_com_Harmostes_harmostes_internal_k8s["`github.com/Harmostes/harmostes/internal/k8s (package_library)`"]
     comp_github_com_Harmostes_harmostes_internal_k8s_job_go["`job.go`"]
@@ -1468,7 +1469,7 @@ Component CR) so this client never talks to Valkey directly.'
 
     // RIG comp-17: github.com/Harmostes/harmostes/internal/graph (package_library, go)
     githubComHarmostesHarmostesInternalGraph = container 'github.com/Harmostes/harmostes/internal/graph' {
-      description 'RIG comp-17: package_library. (go). 11 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/capability, github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-17: package_library. (go). 12 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/capability, github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/graph/agent_executor.go
       // Exports: type AgentExecutor, func NewAgentExecutor, func Type, func Deterministic, func ExecutionClass, func Execute
@@ -1549,6 +1550,7 @@ Registry.Register.'
       pluginExecutor = component 'plugin_executor.go' {
         description 'No doc comment. Exports: type PluginExecutor, func NewPluginExecutor, func Type, func Deterministic, func ExecutionClass, func Execute'
       }
+      // 1 file(s) without doc comments or exports: template.go
     }
 
     // RIG comp-18: github.com/Harmostes/harmostes/internal/k8s (package_library, go)
