@@ -123,6 +123,7 @@ graph TB
   subgraph comp_github_com_Harmostes_harmostes_internal_graph["`github.com/Harmostes/harmostes/internal/graph (package_library)`"]
     comp_github_com_Harmostes_harmostes_internal_graph_agent_executor_go["`agent_executor.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_branch_executor_go["`branch_executor.go`"]
+    comp_github_com_Harmostes_harmostes_internal_graph_codegraph_executor_go["`codegraph_executor.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_compile_go["`compile.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_config_go["`config.go`"]
     comp_github_com_Harmostes_harmostes_internal_graph_dapr_executors_go["`dapr_executors.go`"]
@@ -274,6 +275,7 @@ graph TB
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_claim
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_dapr
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_codegraph
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_store
   comp_github_com_Harmostes_harmostes_internal_graph -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_observability
@@ -542,6 +544,7 @@ graph TB
   subgraph HarmostesGithubComHarmostesHarmostesInternalGraph["`github.com/Harmostes/harmostes/internal/graph`"]
     HarmostesGithubComHarmostesHarmostesInternalGraph.AgentExecutor@{ shape: rectangle, label: "agent_executor.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.BranchExecutor@{ shape: rectangle, label: "branch_executor.go" }
+    HarmostesGithubComHarmostesHarmostesInternalGraph.CodegraphExecutor@{ shape: rectangle, label: "codegraph_executor.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.Compile@{ shape: rectangle, label: "compile.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.Config@{ shape: rectangle, label: "config.go" }
     HarmostesGithubComHarmostesHarmostesInternalGraph.DaprExecutors@{ shape: rectangle, label: "dapr_executors.go" }
@@ -712,7 +715,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 39 components, 107 edges, 7 entrypoints, 34 test definitions.
+// 39 components, 108 edges, 7 entrypoints, 34 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -825,9 +828,9 @@ share one profile.'
       }
 
       // api/v1alpha1/gates.go
-      // Exports: GateObjectiveKinds, func ObjectiveKindForGate
+      // Exports: GateObjectiveKinds, func ObjectiveKindForGate, GraphObjectiveKinds, func ObjectiveKindForGraph
       gates = component 'gates.go' {
-        description 'No doc comment. Exports: GateObjectiveKinds, func ObjectiveKindForGate'
+        description 'No doc comment. Exports: GateObjectiveKinds, func ObjectiveKindForGate, GraphObjectiveKinds, func ObjectiveKindForGraph'
       }
 
       // api/v1alpha1/graph_types.go
@@ -885,9 +888,9 @@ Validation (incl. of claimed External Side Effects) before the kernel may
       }
 
       // api/v1alpha1/workflow_config.go
-      // Exports: func WorkflowConfigRepos, func WorkflowConfigFork
+      // Exports: func WorkflowConfigRepos, func WorkflowConfigFork, func WorkflowConfigRepo
       workflowConfig = component 'workflow_config.go' {
-        description 'No doc comment. Exports: func WorkflowConfigRepos, func WorkflowConfigFork'
+        description 'No doc comment. Exports: func WorkflowConfigRepos, func WorkflowConfigFork, func WorkflowConfigRepo'
       }
 
       // api/v1alpha1/workflow_types.go
@@ -1310,7 +1313,7 @@ Component CR) so this client never talks to Valkey directly.'
 
     // RIG comp-17: github.com/Harmostes/harmostes/internal/graph (package_library, go)
     githubComHarmostesHarmostesInternalGraph = container 'github.com/Harmostes/harmostes/internal/graph' {
-      description 'RIG comp-17: package_library. (go). 12 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/capability, github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-17: package_library. (go). 13 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/capability, github.com/Harmostes/harmostes/internal/claim, github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/codegraph, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/observability, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/internal/worker, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/graph/agent_executor.go
       // Exports: type AgentExecutor, func NewAgentExecutor, func Type, func Deterministic, func ExecutionClass, func Execute
@@ -1322,6 +1325,12 @@ Component CR) so this client never talks to Valkey directly.'
       // Exports: type BranchExecutor, func NewBranchExecutor, func Type, func Deterministic, func ExecutionClass, func Execute
       branchExecutor = component 'branch_executor.go' {
         description 'No doc comment. Exports: type BranchExecutor, func NewBranchExecutor, func Type, func Deterministic, func ExecutionClass, func Execute'
+      }
+
+      // internal/graph/codegraph_executor.go
+      // Exports: type CodeGraphConfig, type CodeGraphExecutor, func NewCodeGraphExecutor, func Type, func Deterministic, func ExecutionClass, func Execute
+      codegraphExecutor = component 'codegraph_executor.go' {
+        description 'No doc comment. Exports: type CodeGraphConfig, type CodeGraphExecutor, func NewCodeGraphExecutor, func Type, func Deterministic, func ExecutionClass, func Execute'
       }
 
       // internal/graph/compile.go
@@ -2126,6 +2135,7 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalClaim 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalDapr 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalKnowledgeCodegraph 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalKnowledgeStore 'imports'
   githubComHarmostesHarmostesInternalGraph -> githubComHarmostesHarmostesInternalObservability 'imports'
