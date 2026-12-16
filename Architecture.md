@@ -205,6 +205,7 @@ graph TB
     comp_github_com_Harmostes_harmostes_internal_ui_logs_go["`logs.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_metrics_go["`metrics.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_naming_go["`naming.go`"]
+    comp_github_com_Harmostes_harmostes_internal_ui_newfile_go["`newfile.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_pipeline_view_go["`pipeline_view.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_platforms_go["`platforms.go`"]
     comp_github_com_Harmostes_harmostes_internal_ui_progress_go["`progress.go`"]
@@ -1806,7 +1807,7 @@ Writes are blind appends - no index to maintain, no read-modify-write, no
 
     // RIG comp-33: github.com/Harmostes/harmostes/internal/ui (package_library, go)
     githubComHarmostesHarmostesInternalUi = container 'github.com/Harmostes/harmostes/internal/ui' {
-      description 'RIG comp-33: package_library. (go). 31 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
+      description 'RIG comp-33: package_library. (go). 32 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/dapr, github.com/Harmostes/harmostes/internal/graph, github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store, github.com/Harmostes/harmostes/internal/review, github.com/Harmostes/harmostes/internal/timeline, github.com/Harmostes/harmostes/version, github.com/Harmostes/harmostes/internal/agent.'
 
       // internal/ui/auth.go
       // Exports: type Identity
@@ -1883,7 +1884,7 @@ the operator opens a drawer (no page-render latency tax, #551s rule).'
       topology = component 'topology.go' {
         description 'No doc comment. Exports: RevisionsAnnotation'
       }
-      // 21 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, knowledge.go, lifecycle.go, logs.go, metrics.go, naming.go, progress.go, run_graph.go, runs.go, schema.go, spec_patches.go, sse.go
+      // 22 file(s) without doc comments or exports: api_helpers.go, attempts.go, graph_cards.go, handlers.go, inspect.go, knowledge.go, lifecycle.go, logs.go, metrics.go, naming.go, newfile.go, progress.go, run_graph.go, runs.go, schema.go, spec_patche
     }
 
     // RIG comp-34: github.com/Harmostes/harmostes/internal/ui/fixture (package_library, go)
