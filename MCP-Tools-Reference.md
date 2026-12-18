@@ -105,14 +105,21 @@ tool errors — SQLite is served where it lives, never over a network
 mount.
 
 Arguments: `repo` (required — canonical repo identity), `sha` (revision
-pin, ≥12 hex), `op` (`overview` default | `entity` | `search` | `routes`
+pin, 7..40 hex — the scope key is the pin folded exactly as the
+importer folds the receipt's commit), `op` (`overview` default | `entity` | `search` | `routes`
 | `deps`), `target` (entity id or exact name for `entity`/`deps`; search
 term for `search`), `limit` (row cap, default 40, max 200), `reverse`
 (`deps` only — incoming edges, the blast radius).
 
-The scope is derived by the SAME function the importer used
-(`codegraph-<slug>-<sha12>`) — write and read cannot drift. Every answer
-echoes `scope` + `revision` (the pin actually served).
+The scope is derived by the SAME functions the importer used
+(`SlugFor`/`ShortSHA` → `codegraph-<slug>-<sha12>`) — write and read
+cannot drift. Because scope-name folds collide (`my/org-widgets` and
+`my-org/widgets` derive one scope), the importer stamps the UNFOLDED
+identity (`ingested_repo`) on every entity and every query verifies it:
+a colliding caller is refused with the foreign identity named — never a
+foreign graph with satisfied-looking provenance. Pre-stamping scopes
+fail closed (re-run the workflow to query them). Every answer echoes
+`scope` + `revision` (the pin actually served).
 
 **SHA-pin contract (the RIG_EXPECTED_SHA analog at the query layer):**
 with `RIG_EXPECTED_SHA` armed on the server, an omitted `sha` serves the
