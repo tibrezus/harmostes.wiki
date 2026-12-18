@@ -95,6 +95,42 @@ Returns `TemplateDetail`: the summary plus `scope[]` — the declared
 instance-config params (`name`, `kind`, `label?`, `description?`) the UI
 form renders from.
 
+## graph_query
+
+One SHA-pinned query against a code graph in the Knowledge Store (KS-8,
+ADR-0028 §4 — the re-platformed rig query surface). Co-located access
+only: the server resolves the store root from `--knowledge-root` or
+`$HARMOSTES_KNOWLEDGE_DIR` (the knowledge PVC mount); without it the
+tool errors — SQLite is served where it lives, never over a network
+mount.
+
+Arguments: `repo` (required — canonical repo identity), `sha` (revision
+pin, ≥12 hex), `op` (`overview` default | `entity` | `search` | `routes`
+| `deps`), `target` (entity id or exact name for `entity`/`deps`; search
+term for `search`), `limit` (row cap, default 40, max 200), `reverse`
+(`deps` only — incoming edges, the blast radius).
+
+The scope is derived by the SAME function the importer used
+(`codegraph-<slug>-<sha12>`) — write and read cannot drift. Every answer
+echoes `scope` + `revision` (the pin actually served).
+
+**SHA-pin contract (the RIG_EXPECTED_SHA analog at the query layer):**
+with `RIG_EXPECTED_SHA` armed on the server, an omitted `sha` serves the
+armed revision, and a caller `sha` that does not prefix-match it is
+REFUSED (`mismatch`); with `RIG_REQUIRE_SHA=1` also armed, an omitted
+`sha` refuses (`unchecked`). Unarmed, an omitted `sha` refuses — the
+store never picks a revision for you. A pin with no ingested scope
+refuses and lists the revisions that ARE available for the repo slug
+(indistinguishable-from-missing is not good enough). Coverage boundary,
+carried over from rig: only enola-indexed kinds are in the graph — a
+miss is not evidence of absence.
+
+Returns `{scope, repo, revision, op, ...}` plus the op's payload:
+`kindCounts` + `relationKindCounts` (overview), `entity` dossier with
+`relations` (entity), `entities` (search), `relations` of kind
+`matched-route` (routes), `relations` from/to the target (deps).
+`truncated` marks a capped answer.
+
 ## connectionprofile_list
 
 List external-system profiles. No arguments.

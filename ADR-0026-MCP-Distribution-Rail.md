@@ -108,7 +108,10 @@ can discover it. That is the rail this ADR adopts.
 ADR-0028 adds three tools to the generated surface (ADR-0025 ops registry):
 `knowledge.query` (auto-routed hybrid recall over the Knowledge Store),
 `graph.query` (per-SHA code graphs — the re-platformed rig surface),
-`wiki.read` (compiled pages). Packaging, npm/registry coordinates, the
+`wiki.read` (compiled pages). Naming law: the registry generates
+`noun_verb`, so the tools surface as `graph_query`, `knowledge_query`,
+`wiki_read` — the ADRs' dot notation is prose, not wire names.
+`graph_query` ships with KS-8 (#1076 item 8). Packaging, npm/registry coordinates, the
 provenance gate, and the versioning discipline are unchanged — the rail
 carries the new tools with the next release; MCP-Tools-Reference updates in
 the same change.

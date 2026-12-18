@@ -19,6 +19,7 @@ harmostes <command> [subcommand] [flags]
 workflow list|get|trigger
 attempt list|get|logs|wait
 template list|get
+graph query
 connectionprofile list|get
 agentprofile list|get
 ```
@@ -66,6 +67,7 @@ unconsumed; `lastProcessedRevision` mirrors `status.lastProcessedRevision`.
 |---|---|
 | `template list` | WorkflowTemplates: name, prepare plugin, agent identity (skill path, else model id, else `—no agent—`), deploy plugin, age; sorted by name |
 | `template get <name>` | one template: description, prepare/agent/deploy identity, and the **declared scope params** (the instance-config surface the UI form renders from) |
+| `graph query <repo> <sha> [op]` | SHA-pinned code-graph query over the Knowledge Store — `overview` (kind counts), `entity` (dossier + edges), `search` (FTS over entity names), `routes` (matched-route edges), `deps` (entity edges, `--reverse` = blast radius). Flags: `--target`, `--limit` (default 40), `--reverse`, `--knowledge-root` (or `$HARMOSTES_KNOWLEDGE_DIR`). Refuses without a pin — never serves another revision's graph |
 
 ## `connectionprofile` — external systems
 
