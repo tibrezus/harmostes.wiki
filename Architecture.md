@@ -168,6 +168,7 @@ graph TB
     comp_github_com_Harmostes_harmostes_internal_observability_propagation_go["`propagation.go`"]
   end
   subgraph comp_github_com_Harmostes_harmostes_internal_ops["`github.com/Harmostes/harmostes/internal/ops (package_library)`"]
+    comp_github_com_Harmostes_harmostes_internal_ops_graph_go["`graph.go`"]
     comp_github_com_Harmostes_harmostes_internal_ops_ops_go["`ops.go`"]
     comp_github_com_Harmostes_harmostes_internal_ops_registry_go["`registry.go`"]
   end
@@ -294,6 +295,9 @@ graph TB
   comp_github_com_Harmostes_harmostes_internal_knowledge_store -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
   comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_k8s
   comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_api_v1alpha1
+  comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_codegraph
+  comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_model
+  comp_github_com_Harmostes_harmostes_internal_ops -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_knowledge_store
   comp_github_com_Harmostes_harmostes_internal_piargs_gen -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_piargs
   comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_internal_ops
   comp_github_com_Harmostes_harmostes_cmd_harmostes -. "`depends on`" .-> comp_github_com_Harmostes_harmostes_version
@@ -715,7 +719,7 @@ source code — nothing invented.
 ```likec4
 // LikeC4 C4 model — deterministically generated from the RIG.
 // Project: harmostes | Build: go-modules
-// 39 components, 108 edges, 7 entrypoints, 34 test definitions.
+// 39 components, 111 edges, 7 entrypoints, 34 test definitions.
 // Every element is derived from the RIG — nothing invented.
 
 specification {
@@ -1468,9 +1472,9 @@ behavior therefore fails on Envtest, never silently on Fake.'
       }
 
       // internal/knowledge/codegraph/import.go
-      // Exports: func ScopeFor, type Stats, func Import
+      // Exports: func ScopeFor, func SlugFor, func ShortSHA, type Stats, func Import
       import = component 'import.go' {
-        description 'No doc comment. Exports: func ScopeFor, type Stats, func Import'
+        description 'No doc comment. Exports: func ScopeFor, func SlugFor, func ShortSHA, type Stats, func Import'
       }
 
       // internal/knowledge/codegraph/snapshot.go
@@ -1631,10 +1635,16 @@ a short-lived worker Job flushes its telemetry before os.Exit.'
 
     // RIG comp-26: github.com/Harmostes/harmostes/internal/ops (package_library, go)
     githubComHarmostesHarmostesInternalOps = container 'github.com/Harmostes/harmostes/internal/ops' {
-      description 'RIG comp-26: package_library. (go). 2 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1.'
+      description 'RIG comp-26: package_library. (go). 3 source files. 1 test. depends on: github.com/Harmostes/harmostes/internal/k8s, github.com/Harmostes/harmostes/api/v1alpha1, github.com/Harmostes/harmostes/internal/knowledge/codegraph, github.com/Harmostes/harmostes/internal/knowledge/model, github.com/Harmostes/harmostes/internal/knowledge/store.'
+
+      // internal/ops/graph.go
+      // Exports: type GraphQueryInput, type GraphQueryResult, type GraphEntity, type GraphEdge, func GraphQuery
+      graph = component 'graph.go' {
+        description 'No doc comment. Exports: type GraphQueryInput, type GraphQueryResult, type GraphEntity, type GraphEdge, func GraphQuery'
+      }
 
       // internal/ops/ops.go
-      // Exports: ErrNotFound, type Config, type Core, func New, func NewWithClient, func Namespace, type WorkflowSummary, type AttemptSummary, type AttemptDetail, type RunSummary, type NodeSummary, type TemplateSummary, type LogResult, func ListWorkflows, func GetWorkflow, func TriggerWorkflow, func ListAttempts, func GetAttempt, func WaitAttempt, func AttemptLogs
+      // Exports: ErrNotFound, type Config, type Core, func New, func NewWithClient, func NewWithClientAndKnowledge, func Namespace, type WorkflowSummary, type AttemptSummary, type AttemptDetail, type RunSummary, type NodeSummary, type TemplateSummary, type LogResult, func ListWorkflows, func GetWorkflow, func TriggerWorkflow, func ListAttempts, func GetAttempt, func WaitAttempt
       ops = component 'ops.go' {
         description 'Package ops is the harmostes operations core: typed, kubeconfig-backed
 operations over Workflows, Attempts, and WorkflowTemplates (issue #996,
@@ -2154,6 +2164,9 @@ GoReleaser populates these from GitVersion output (see .github/goreleaser.yaml).
   githubComHarmostesHarmostesInternalKnowledgeStore -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
   githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesInternalK8s 'imports'
   githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesApiV1alpha1 'imports'
+  githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesInternalKnowledgeCodegraph 'imports'
+  githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesInternalKnowledgeModel 'imports'
+  githubComHarmostesHarmostesInternalOps -> githubComHarmostesHarmostesInternalKnowledgeStore 'imports'
   githubComHarmostesHarmostesInternalPiargsGen -> githubComHarmostesHarmostesInternalPiargs 'imports'
   githubComHarmostesHarmostesInternalReview -> githubComHarmostesHarmostesApiV1alpha1 'imports'
   githubComHarmostesHarmostesInternalTimeline -> githubComHarmostesHarmostesInternalDapr 'imports'
