@@ -125,7 +125,11 @@ fail closed (re-run the workflow to query them). Every answer echoes
 with `RIG_EXPECTED_SHA` armed on the server, an omitted `sha` serves the
 armed revision, and a caller `sha` that does not prefix-match it is
 REFUSED (`mismatch`); with `RIG_REQUIRE_SHA=1` also armed, an omitted
-`sha` refuses (`unchecked`). Unarmed, an omitted `sha` refuses — the
+`sha` refuses (`unchecked`). The arming is REPO-SCOPED: the worker
+stamps `RIG_EXPECTED_REPO` (the reviewed repo) next to the sha, and the
+armed pin governs only that repo's queries — every other repo falls
+back to caller-pin-required, so an armed review session does not
+dead-end cross-repo reach. Unarmed, an omitted `sha` refuses — the
 store never picks a revision for you. A pin with no ingested scope
 refuses and lists the revisions that ARE available for the repo slug
 (indistinguishable-from-missing is not good enough). Coverage boundary,
