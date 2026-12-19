@@ -453,3 +453,62 @@ paths recorded in the thread's AGENTS.md donor matrix):**
   with auto-layout as a user-invoked action; the alternative here is a layout
   annotation (keeping the CR spec clean). The owner rules when the editing
   arc reaches it.
+
+## Amendment (2026-12-16) — editing-arc scope + save-conflict contract (grilling session, owner-confirmed)
+
+### Editing arc targets the Template shape only; wire authoring is rejected
+
+The owner's model recap settles the scope: kernel = primitives; Template =
+one problem's functional anatomy (fixed-shape prepare → agent → deploy);
+Workflow = thin configuration carrying where it runs. Under that model the
+user never authors raw kernel topology — arbitrary-edge drawing would bypass
+the Template layer and break problem isolation. Therefore:
+
+- **Wire-completion and cycle prevention are rejected scope** (node-red
+  splice-on-wire, sim `wouldCreateCycle`), not deferred: without free-form
+  topology there is nothing to wire and edges cannot cycle. Revisit only if
+  explicit-graph (`spec.graph`) authoring ever becomes a product surface.
+- The island never becomes an editor: no handles, no drag, no connect.
+  CONTEXT.md's Canvas entry sharpened accordingly ("edges are derived,
+  never drawn") and gained **Template** / **Template Document** entries.
+- Editing = document mutations in the glue, through the Ownership Boundary.
+
+### Save-conflict: stale-base detection, splice-as-merge, no manual three-way UI
+
+Today's propose splices the user's edits into the file **fetched at propose
+time** — a silent semantic merge with two hazards: upstream edits to the
+same path lose silently; upstream deletions/renames of a patched path get
+silently resurrected. The contract:
+
+1. **Base Revision** — at editor load, the page records the forge blob SHA
+   of each file it renders (template document + every payload file). The
+   editor's document is a function of that base; the term enters
+   CONTEXT.md.
+2. Propose carries the base SHAs. Branch head unchanged → proceed as
+   today. Any file moved → **409** naming the stale files, with a
+   structured document diff (existing `yamldiff.go`) of current-vs-base.
+3. The resolution offer is **Re-apply** (recompute the splice against the
+   new file — the default and usually correct answer, since edits are
+   path-addressed and semantic) and **Force** (apply anyway, accepting the
+   silent merge). No manual merge mode: the Document is small, the splice
+   is the merge engine, and a human-differs-three-ways UI would duplicate
+   it badly.
+4. Multi-file payload edits carry per-file bases; a conflict in any file
+   fails the whole propose with per-file status — partial template commits
+   are worse than a retry.
+5. New-file propose inherits the check through its existing
+   file-exists uniqueness leg.
+
+Deliberate difference from the node-red donor: no client-side three-way
+diff/merge — the per-path splice is our merge engine; we add detection and
+transparency around it instead of a second, weaker one.
+
+### Position persistence: the documented rule stands
+
+The Canvas glossary entry (2026-12-13 session) already rules the canvas
+"persists nothing of its own (no sidecar, no layout positions)" — the
+2026-12-14 "explicitly still open" note above is rescinded as a
+misreading. With a deterministic layout (dagre) over a fixed shape,
+positions are stable across opens without persistence; persistence would
+buy something only for free-form topology, which this amendment rejects.
+Auto-layout remains engine-owned and automatic.
