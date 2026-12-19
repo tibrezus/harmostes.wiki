@@ -16,7 +16,6 @@ Current templates:
 |---|---|---|---|
 | `pr-review` | `pr-review` | `label` (default `needs-review`), `repos` (list), `wiki` | `pr-fetch` → agent (pr-review skill v2) → `pr-review` gate → `post-review` |
 | `fork-maintenance` | `noop` (fork-sync validates internally) | `fork` | `fork-sync` → noop → noop (agent disabled) |
-| `wiki-lint` | `wiki-lint` | *(none declared)* | `rig-emit` → agent (wiki skill) → `wiki-lint` → `git-push` |
 | `noop` | `noop` | *(none declared)* | `rig-emit` → noop → `git-push` |
 
 Adding an archetype = adding a WorkflowTemplate YAML (MR → Flux); the
@@ -55,29 +54,21 @@ of CI green. See [PR-Review-Workflow](PR-Review-Workflow.md) and
 
 | Gate | Label | Category | Prepare | Gate | Deploy | Agent? |
 |------|-------|----------|---------|------|--------|--------|
-| `wiki-lint` | Documentation Sync | documentation | `rig-emit` | `wiki-lint` | `git-push` | ✅ |
 | `pr-review` | PR Review | code-review | `pr-fetch` | `pr-review` | `post-review` | ✅ |
 | `fork-maintenance` | Fork Maintenance | fork-maintenance | `fork-sync` | `noop` | `noop` | ❌ |
 | `noop` | Passthrough | passthrough | `rig-emit` | `noop` | `git-push` | ✅ |
 
 ---
 
-## wiki-lint — Documentation Sync
+## wiki-lint — RETIRED (item 9, ADR-0028 §4)
 
-**Purpose:** Synchronise architecture documentation from source code to a wiki
-knowledge base.
-
-**Pipeline:**
-1. **prepare** (`rig-emit`) — extracts a RIG (repo information graph) JSON from
-   the source repo
-2. **agent** — uses the wiki skill to write/update C4 model + wiki pages from
-   the RIG
-3. **gate** (`wiki-lint`) — validates the wiki against KB conventions
-   (frontmatter, links, line count)
-4. **deploy** (`git-push`) — pushes updated pages to the wiki repo
-
-**When it has data:** Every run with a changed RIG produces an agent session,
-token metrics, and attempts.
+The wiki-lint template WAS arch-sync end to end (`rig-emit` → arch-sync
+prose → `wiki-lint` gate → `git-push`). It retired with the rendered
+architecture artifacts (`model.c4`, Mermaid views, the generated
+`Architecture.md`): architecture renders from the Knowledge Store in the
+UI (`/architecture`), agents query per-SHA graphs via `graph_query`.
+The fleet wiki's maintenance duties move to the phase 3 item 10
+`wiki-maintenance` template.
 
 ---
 

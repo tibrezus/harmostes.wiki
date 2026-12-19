@@ -21,7 +21,6 @@ plugin, which skill, which deploy plugin, and which gate plugin are used.
 
 | Gate | Prepare | Agent Skill | Deploy | What it does |
 |------|---------|-------------|--------|--------------|
-| **wiki-lint** | `rig-emit` | `/skills/wiki/SKILL.md` | `git-push` | Source → RIG extraction → agent writes C4 docs → lint validates → push to wiki repo |
 | **pr-review** | `pr-fetch` | `/skills/pr-review/SKILL.md` | `post-review` | Fetch labeled PR → agent reviews → validate → post review to git host |
 | **fork-maintenance** | `merge-sync` | `/skills/fork-maintenance/SKILL.md` | `fork-merge-deploy` | Upstream sync → cherry-pick → agent resolves conflicts → validate build → deploy |
 | **noop** | `rig-emit` | *(none)* | `git-push` | Deterministic-only: no LLM, no validation. Prepare runs, deploy pushes. |
@@ -30,10 +29,11 @@ plugin, which skill, which deploy plugin, and which gate plugin are used.
 
 Every workflow follows the pattern `{gate}-{targetSlug}`:
 
-- `wiki-lint-harmostes` — wiki-lint gate, target = harmostes repo
+- `pr-review-harmostes` — pr-review gate, target = harmostes repo
 - `pr-review-llm-wiki` — pr-review gate, target = llm-wiki repo
 - `fork-maintenance-dapr` — fork-maintenance gate, target = dapr fork
-- `wiki-lint-platform-website` — wiki-lint gate, target = platform-website repo
+- `code-graph-harmostes` — code-graph archetype, target = harmostes repo
+  (the wiki-lint pair retired with arch-sync — item 9, ADR-0028 §4)
 
 The `{targetSlug}` is derived from the repo name (lowercase, hyphens for
 slashes/dots). This makes the gate visible in the name and prevents the
@@ -137,8 +137,9 @@ source = code repo, workspaceRepo = wiki repo).
 
 ### `prepare` — deterministic artifact generation
 
-The prepare plugin runs first. For `wiki-lint`, this is `rig-emit` which
-extracts a RIG (repo intelligence graph) JSON from the source code.
+The prepare plugin runs first — for `code-graph`, `clone.sh`; for
+`pr-review`, `pr-fetch`; for `fork-maintenance`, `fork-sync`. It extracts
+or fetches the deterministic input the rest of the pipeline consumes.
 
 `detect: changed` means the workflow skips if the prepare output hasn't changed
 since the last run (deterministic skip — avoids unnecessary agent calls).
@@ -157,8 +158,9 @@ since the last run (deterministic skip — avoids unnecessary agent calls).
 
 ### `deploy` — ship the result
 
-The deploy plugin runs after the gate passes. For `wiki-lint`, this is
-`git-push` which commits and pushes the wiki changes.
+The deploy plugin runs after the gate passes — for the wiki-shaped
+templates this was `git-push` (commit + push the agent's changes); for
+`pr-review`, `post-review`.
 
 ### `disabled` — pause without deleting
 
@@ -311,98 +313,33 @@ kubectl scale deploy harmostes-controller -n harmostes --replicas=0
 
 ## Common patterns
 
-### wiki-lint for a new project
+### code-graph for a new project
 
 ```yaml
 apiVersion: harmostes.dev/v1alpha1
 kind: Workflow
 metadata:
-  name: wiki-lint-myproject
+  name: code-graph-myproject
   namespace: harmostes
   labels:
     harmostes.dev/owner: tibrez
-  annotations:
-    app.kubernetes.io/managed-by: flux
 spec:
+  templateRef:
+    name: code-graph
   source:
     kind: git
     repo: https://github.com/myorg/myproject.git
     branch: main
-    language: go
-  workspaceRepo:
-    url: https://github.com/myorg/llm-wiki.git
+  config:
+    repo: myorg/myproject   # push-arming scope — one repo per instance
     branch: main
-  prepare:
-    plugin:
-      name: rig-emit
-    detect: changed
-  agent:
-    model: litellm/zai/anthropic/glm-5.3-flash
-    skill: /skills/wiki/SKILL.md
-    tools: [read, bash, edit, grep]
-    taskTemplate:
-      name: arch-sync
-      configMap: harmostes-tasks
-      key: arch-sync.txt
-    gate:
-      plugin:
-        name: wiki-lint
-    maxFixes: 3
-    timeout: 1800
-  deploy:
-    plugin:
-      name: git-push
-  disabled: false
 ```
 
-### pr-review for a new project
-
-```yaml
-apiVersion: harmostes.dev/v1alpha1
-kind: Workflow
-metadata:
-  name: pr-review-myproject
-  namespace: harmostes
-  labels:
-    harmostes.dev/owner: tibrez
-  annotations:
-    app.kubernetes.io/managed-by: flux
-    harmostes.dev/project: myproject
-    harmostes.dev/task-type: pr-review
-spec:
-  source:
-    kind: schedule
-    schedule: "*/5 * * * *"
-  prepare:
-    plugin:
-      name: pr-fetch
-      configMap: harmostes-pr-review
-    detect: changed
-    config:
-      label: needs-review
-      repos:
-        - github.com/myorg/myproject
-      wiki: https://github.com/myorg/llm-wiki.git
-  agent:
-    model: litellm/zai/anthropic/glm-5.3-flash
-    skill: /skills/pr-review/SKILL.md
-    tools: [read, bash, edit, grep, web_search, fetch_content]
-    taskTemplate:
-      name: pr-review
-      configMap: harmostes-pr-review
-      key: pr-review.txt
-    gate:
-      plugin:
-        name: pr-review
-        configMap: harmostes-pr-review
-    maxFixes: 3
-    timeout: 1200
-  deploy:
-    plugin:
-      name: post-review
-      configMap: harmostes-pr-review
-  disabled: false
-```
+Instances stay THIN — nothing of the pipeline shape is duplicated here
+(the graph shape, plugins, and task text live in the template; the
+creation handler builds `spec.config` from the template's declared
+scope). The wiki-lint pattern this replaced retired with arch-sync
+(item 9, ADR-0028 §4).
 
 ---
 

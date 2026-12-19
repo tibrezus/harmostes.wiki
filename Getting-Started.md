@@ -87,63 +87,39 @@ spec:
 
 The agent reads its task prompt from a ConfigMap. Create one with the task text:
 
-```yaml
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: harmostes-tasks
-  namespace: harmostes
-data:
-  arch-sync.txt: |
-    You are working in a wiki repository. Read AGENTS.md for the page format,
-    then update the architecture documentation to match the code using the
-    skill at /skills/wiki/SKILL.md (the 'arch-sync' command).
-```
+> **Retired example (item 9, ADR-0028 §4):** the `arch-sync.txt` task
+> text and the `wiki-lint` template it drove retired with the rendered
+> architecture artifacts. Architecture renders from the Knowledge Store
+> in the UI; the wiki-maintenance successor arrives as phase 3 item 10.
+
 
 ---
 
 ## 4. Create your first Workflow
 
 ```yaml
+# Walkthrough example: a code-graph instance (item 9's successor surface —
+# architecture renders from the store). The full template catalog lives in
+# Templates-and-Instances; the wiki-lint walkthrough this example replaced
+# retired with the arch-sync artifacts.
 apiVersion: harmostes.dev/v1alpha1
 kind: Workflow
 metadata:
-  name: my-project-docs
+  name: code-graph-harmostes
   namespace: harmostes
   labels:
     harmostes.dev/owner: your-username    # for UI multi-tenancy
 spec:
+  templateRef:
+    name: code-graph
   source:
     kind: git
     repo: https://github.com/your-org/your-project.git
     branch: main
-    language: go
-  workspaceRepo:
-    url: https://github.com/your-org/your-wiki.git
+  config:
+    repo: your-org/your-project   # push-arming scope (the webhook handler
+                                  # refuses pushes of OTHER repos)
     branch: main
-    tokenRef:
-      name: harmostes-git-token
-      key: GITHUB_TOKEN
-  prepare:
-    plugin:
-      name: rig-emit          # generates a code-graph RIG from the source
-    detect: changed           # only run the agent if the RIG changed
-  agent:
-    model: litellm/zai/anthropic/glm-5.3-flash
-    skill: /skills/wiki/SKILL.md
-    tools: [read, bash, edit, grep]
-    taskTemplate:
-      name: arch-sync
-      configMap: harmostes-tasks
-      key: arch-sync.txt
-    gate:
-      plugin:
-        name: wiki-lint       # validates the wiki (markdownlint, RIG compliance, …)
-    maxFixes: 3
-    timeout: 1800
-  deploy:
-    plugin:
-      name: git-push          # rebase + push the agent's commit
 ```
 
 Apply it:

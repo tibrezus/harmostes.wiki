@@ -116,17 +116,17 @@ spec:
     branch: master
     language: go
   prepare:
-    plugin: { name: rig-emit }
+    plugin: { name: pr-fetch }
     detect: changed
   agent:
     model: litellm/zai/anthropic/glm-5.3-flash
-    skill: /skills/wiki/SKILL.md
+    skill: /skills/pr-review/SKILL.md
     tools: [read, bash, edit, grep]
-    taskTemplate: { name: arch-sync, configMap: harmostes-tasks, key: arch-sync.txt }
-    gate: { plugin: { name: wiki-lint } }
-    maxFixes: 3
+    taskTemplate: { name: pr-review, configMap: harmostes-tasks, key: pr-review.txt }
+    gate: { plugin: { name: pr-review } }
+    maxFixes: 1
   deploy:
-    plugin: { name: git-push }
+    plugin: { name: post-review }
 ```
 
 The controller watches this CR. On schedule or webhook trigger, it publishes a
@@ -134,7 +134,9 @@ TriggerEvent to Dapr pub/sub. The worker pool consumes it and runs the
 pipeline: prepare → agent → gate → deploy. The result is recorded in the
 Workflow status and the Attempt history.
 
-> The example above is the **wiki-lint** gate archetype. Harmostes has four
+> The example above is the **pr-review** gate archetype. Harmostes has three
+live gate archetypes (wiki-lint retired with the arch-sync artifacts —
+item 9, ADR-0028 §4) — see [Gate Catalog](./Gate-Catalog).
 gates — see [Gate Catalog](./Gate-Catalog).
 
 ---

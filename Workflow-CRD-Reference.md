@@ -56,12 +56,12 @@ spec:
     skill: /skills/wiki/SKILL.md
     tools: [read, bash, edit, grep]
     taskTemplate:
-      name: arch-sync
+      name: pr-review
       configMap: harmostes-tasks
-      key: arch-sync.txt
+      key: pr-review.txt
     gate:
       plugin:
-        name: wiki-lint
+        name: pr-review
     maxFixes: 3
     timeout: 1800
   deploy:
@@ -171,9 +171,9 @@ Names the prompt text for the agent. The text lives in a ConfigMap:
 
 ```yaml
 taskTemplate:
-  name: arch-sync
+  name: pr-review
   configMap: harmostes-tasks
-  key: arch-sync.txt
+  key: pr-review.txt
 ```
 
 ### `spec.agent.gate`
@@ -183,7 +183,7 @@ References the gate plugin. **Exit 0 = green; stderr = feedback to the agent.**
 ```yaml
 gate:
   plugin:
-    name: wiki-lint
+    name: pr-review
 ```
 
 ---
