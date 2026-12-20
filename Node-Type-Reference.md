@@ -386,12 +386,16 @@ resolved link → relation (body `links`, See-Also `see-also`, catalog-page
 entries `catalogues`); frontmatter → flattened attributes. Fenced code is
 ignored; external/asset links are skipped; links to existing non-page
 files (`raw/` sources) are dropped, not counted dead. Dead links never
-become edges. Re-import **replaces** the structural edge kinds (stale
-edges are pruned, each prune logged in the audit chain).
+become edges. Re-import **replaces** the structural graph: stale edges
+of the structural kinds are pruned, and ghost page entities (a page
+deleted or renamed out of the wiki) are deleted — each prune logged in
+the audit chain. A ghost whose facts still reference it is NEVER
+deleted (facts are never deleted, ADR-0028 §5.2): it stays and the gate
+reports it.
 
 **Outputs:** `scope`, `repo`, `revision`, `inputSHA` (the deterministic
 content digest), `pages`, `entities`, `relations`, `links`, `seeAlso`,
-`catalogues`, `deadLinks`, `pruned`.
+`catalogues`, `deadLinks`, `pruned`, `removedEntities`, `staleEntities`.
 
 **Refusals (all loud):** no knowledge store opener, unresolvable config,
 callerless attempt, missing dir, **empty checkout**, and a scope that
@@ -422,10 +426,12 @@ inbound link from another page), `uncatalogued` (no catalog page lists
 it, when the wiki has a catalog), `type-mismatch` (frontmatter type vs
 ontology directory), `frontmatter` (unparsable block), `missing-entity`,
 `foreign-repo`, `store-drift` (the store's structural edges differ from
-the snapshot).
+the snapshot), `stale-entity` (a wiki entity in the scope that no
+snapshot page accounts for — a deleted/renamed page's ghost, kept only
+when facts reference it).
 
 **Outputs:** `scope`, `green`, `violations`, `deadLinks`, `orphans`,
-`uncatalogued`, `storeDrift`.
+`uncatalogued`, `storeDrift`, `staleEntities`.
 
 ---
 
