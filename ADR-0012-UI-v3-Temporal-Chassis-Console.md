@@ -543,3 +543,22 @@ the client snapshot-stack (Q3); saved cluster-native state undoes by
 reverting to a recorded revision — the `?rev=N` switcher machinery, no
 new store. CONTEXT.md gained **Cluster-Native Template** /
 **Repo-Delivered Template** and the Template entry now names both classes.
+
+### Grill conclusion (2026-12-16, owner-confirmed) — the human/repo boundary
+
+1. **Escape hatch retained.** Repo-delivered templates render as a view for
+   humans; the slices-1–4 MR-bridge propose stays as the human escape hatch
+   for deployed templates (precedent: the owner's own decision patches on
+   deployed pr-review). Agents are the expected change driver; humans keep
+   a tested path when they must act directly.
+2. **Cluster-native-first creation.** New-file authoring always lands a
+   cluster-native CR first — Save = CR write, test-loop available
+   immediately, revisions recording from the first save. **Export is the
+   sole UI path into the repository**, promoting a template that has
+   actually run; the 5b propose route survives verbatim as Export's
+   engine (same splice, uniqueness legs, bridge) and stops being a
+   creation shortcut.
+3. Cluster-native saves need no extra conflict machinery: the apiserver's
+   resourceVersion optimistic concurrency rejects interleaved writes with
+   a 409 the UI surfaces as reload-and-merge. Base Revision detection
+   (Q2) governs the repo half only — export and escape-hatch proposes.
