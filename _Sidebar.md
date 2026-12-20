@@ -33,11 +33,11 @@
 - [Gate Catalog](./Gate-Catalog)
 - [Fork Registry](./Fork-Registry)
 - [Runtime Environment](./Runtime-Environment-Reference)
+- [Requirements — pr-review](./Requirements-pr-review)
 
 **Explanation**
 - [How Harmostes Works](./How-Harmostes-Works)
 - [Overview](./Overview)
-- [Architecture](./Architecture)
 - [Design Principles](./Design-Principles)
 - [Fork Maintenance (model)](./Fork-Maintenance)
 - [PR Review design](./PR-Review-Workflow)

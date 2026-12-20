@@ -135,9 +135,8 @@ pipeline: prepare → agent → gate → deploy. The result is recorded in the
 Workflow status and the Attempt history.
 
 > The example above is the **pr-review** gate archetype. Harmostes has three
-live gate archetypes (wiki-lint retired with the arch-sync artifacts —
-item 9, ADR-0028 §4) — see [Gate Catalog](./Gate-Catalog).
-gates — see [Gate Catalog](./Gate-Catalog).
+three live gate archetypes (wiki-lint retired with the arch-sync
+artifacts — item 9, ADR-0028 §4) — see [Gate Catalog](./Gate-Catalog).
 
 ---
 
@@ -158,7 +157,7 @@ gates — see [Gate Catalog](./Gate-Catalog).
 | If you want to... | Go to |
 |---|---|
 | Understand the design philosophy | [Design Principles](./Design-Principles) |
-| Understand the components and execution model | [Architecture](./Architecture) |
+| Understand the components and execution model | [How Harmostes Works](./How-Harmostes-Works) |
 | Install Harmostes and create your first workflow | [Getting Started](./Getting-Started) |
 | See the full Workflow CRD field reference | [Workflow CRD Reference](./Workflow-CRD-Reference) |
 | Understand the gate-centric model | [Gate Catalog](./Gate-Catalog) |

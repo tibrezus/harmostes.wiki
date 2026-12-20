@@ -220,7 +220,7 @@ spec:
 - [Node Type Reference](./Node-Type-Reference) — all node types with config schemas
 - [Workflow CRD Reference](./Workflow-CRD-Reference) — the declarative form
 - [ADR-0001](./ADR-0001-graph-native-orchestration-kernel) — the kernel decision
-- [Architecture](./Architecture) — components and execution model
+- [How Harmostes Works](./How-Harmostes-Works) — components and execution model
 
 ---
 

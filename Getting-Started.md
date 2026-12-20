@@ -90,7 +90,9 @@ The agent reads its task prompt from a ConfigMap. Create one with the task text:
 > **Retired example (item 9, ADR-0028 §4):** the `arch-sync.txt` task
 > text and the `wiki-lint` template it drove retired with the rendered
 > architecture artifacts. Architecture renders from the Knowledge Store
-> in the UI; the wiki-maintenance successor arrives as phase 3 item 10.
+> in the UI; the successor is the graph-native `wiki-maintenance`
+> template (item 10) — a deterministic `clone → wiki-import →
+> store-validate` chain with no task text.
 
 
 ---

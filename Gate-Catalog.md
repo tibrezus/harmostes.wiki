@@ -67,8 +67,13 @@ prose → `wiki-lint` gate → `git-push`). It retired with the rendered
 architecture artifacts (`model.c4`, Mermaid views, the generated
 `Architecture.md`): architecture renders from the Knowledge Store in the
 UI (`/architecture`), agents query per-SHA graphs via `graph_query`.
-The fleet wiki's maintenance duties move to the phase 3 item 10
-`wiki-maintenance` template.
+
+**Successor (item 10):** the graph-native `wiki-maintenance` template
+replaces the wiki CI's *knowledge* duties — `wiki-import` (structural
+import into the Knowledge Store) → `store-validate` (the graph-grounded
+gate: dead links, orphans, catalog coverage, ontology fit, store drift).
+Formatting checks (markdownlint, page size, mermaid render) stay in the
+wiki repo's own CI; the mirror is one-way, so there is no publish stage.
 
 ---
 

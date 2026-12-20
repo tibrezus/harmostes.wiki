@@ -161,8 +161,8 @@ metrics flow through OTel into SigNoz. See
 ## Where to go next
 
 - **Operate**: [Managing Workflows](./Managing-Workflows) — the step-by-step
-- **Understand the machinery**: [Architecture](./Architecture) ·
-  [Execution Model](./Graph-Native-Workflows)
+- **Understand the machinery**: [Execution Model](./Graph-Native-Workflows) ·
+  [Templates and Instances](./Templates-and-Instances)
 - **Why it looks like this**: [Design Principles](./Design-Principles) ·
   [ADRs](./Home#adrs-architecture-decisions)
 - **Fields**: [Workflow CRD Reference](./Workflow-CRD-Reference) ·

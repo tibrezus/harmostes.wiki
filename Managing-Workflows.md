@@ -7,7 +7,7 @@ and removing harmostes workflows. It covers the full lifecycle from "I want to
 lint a repo's docs" to "the workflow is running and I can see its status."
 
 For the field-by-field CRD reference, see [Workflow CRD Reference](./Workflow-CRD-Reference).
-For the execution model, see [Architecture](./Architecture).
+For the execution model, see [Graph-Native Workflows](./Graph-Native-Workflows).
 
 ---
 
@@ -349,5 +349,5 @@ scope). The wiki-lint pattern this replaced retired with arch-sync
 - [Graph-Native Workflows](./Graph-Native-Workflows) — the graph form (`spec.graph`)
 - [Webhook Triggers](./Webhook-Triggers) — instant event-driven triggers
 - [Event-Driven Worker Pool](./Event-Driven-Worker-Pool) — how workflows are executed
-- [Architecture](./Architecture) — controller, worker, UI, Dapr components
+- [How Harmostes Works](./How-Harmostes-Works) — the complete model: components, execution, invariants
 - [Plugins](./Plugins) — the plugin contract and reference plugins

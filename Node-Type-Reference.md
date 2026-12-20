@@ -27,6 +27,8 @@ are raw JSON — type-specific validation happens at execution time.
 | [`knowledge-write`](#knowledge-write) | Pure orchestration | yes | One Knowledge Store mutation (ADR-0028) |
 | [`knowledge-read`](#knowledge-read) | Pure orchestration | yes | Query one Knowledge Scope (search/entity/stats) |
 | [`codegraph`](#codegraph) | Workload | yes | enola snapshot → receipt-verified import (per-SHA code graph) |
+| [`wiki-import`](#wiki-import) | Workload | yes | Deterministic wiki checkout → Knowledge Store (pages/links/frontmatter/catalog) |
+| [`store-validate`](#store-validate) | Workload | yes | Graph-grounded wiki gate (dead links, orphans, catalog, ontology, store drift) |
 
 > `http-call` and `human-gate` are planned but not yet implemented.
 
@@ -349,6 +351,81 @@ Parse errors are surfaced, never a rejection.
 Deterministic: same tree, same graph, same scope — re-import is upsert.
 Cluster mode rides free: enola auto-detects a folder of ≥2 repos and
 links them; the `matched-route` relations land like any other edge.
+
+---
+
+## wiki-import
+
+The **structural wiki importer** (KS item 10, ADR-0028 §3): parses a
+checked-out wiki repo deterministically and writes it into the repo's
+Knowledge Scope `wiki-<repo-slug>`. No LLM, no inference.
+
+```yaml
+- id: import
+  type: wiki-import
+  timeout: 5m
+  config:
+    repo: "{{ nodes.clone.outputs.repo }}"
+    dir: "{{ nodes.clone.outputs.dir }}"
+    revision: "{{ nodes.clone.outputs.revision }}"
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `repo` | string | yes | Canonical repo identity (`owner/name`, e.g. `Harmostes/harmostes.wiki`) — the scope slug's weight; stamped unfolded as `ingested_repo` |
+| `dir` | string | yes | Checked-out wiki dir (the clone node's output) |
+| `root` | string | no | Page root override; empty = auto (`wiki/` when present — the llm-wiki layout — else the checkout root, the flat GitHub-wiki layout) |
+| `revision` | string | no | The checkout's git SHA — recorded as provenance revision |
+
+**What it imports:** page file → entity (id `wiki/<path>`; kind from
+frontmatter `type` or the ontology directory, else `page`; name from
+frontmatter `title` or the H1; description from the first paragraph);
+resolved link → relation (body `links`, See-Also `see-also`, catalog-page
+entries `catalogues`); frontmatter → flattened attributes. Fenced code is
+ignored; external/asset links are skipped; links to existing non-page
+files (`raw/` sources) are dropped, not counted dead. Dead links never
+become edges. Re-import **replaces** the structural edge kinds (stale
+edges are pruned, each prune logged in the audit chain).
+
+**Outputs:** `scope`, `repo`, `revision`, `inputSHA` (the deterministic
+content digest), `pages`, `entities`, `relations`, `links`, `seeAlso`,
+`catalogues`, `deadLinks`, `pruned`.
+
+**Refusals (all loud):** no knowledge store opener, unresolvable config,
+callerless attempt, missing dir, **empty checkout**, and a scope that
+already holds a FOREIGN `ingested_repo` (slug-fold collision — the
+unfolded identity is the guard).
+
+## store-validate
+
+The **graph-grounded wiki gate** (KS item 10, ADR-0028 §3): parses the
+same checkout and verifies the scope's graph against it. Node semantics
+follow the gate contract — findings are a RED node with the findings as
+feedback (not a system error); the gate is a read (no evidence
+references).
+
+```yaml
+- id: validate
+  type: store-validate
+  timeout: 5m
+  config:
+    repo: "{{ nodes.clone.outputs.repo }}"
+    dir: "{{ nodes.clone.outputs.dir }}"
+```
+
+**Config schema:** `repo`, `dir`, `root` (as wiki-import).
+
+**Checks:** `dead-link` (a link resolves to no page), `orphan` (no
+inbound link from another page), `uncatalogued` (no catalog page lists
+it, when the wiki has a catalog), `type-mismatch` (frontmatter type vs
+ontology directory), `frontmatter` (unparsable block), `missing-entity`,
+`foreign-repo`, `store-drift` (the store's structural edges differ from
+the snapshot).
+
+**Outputs:** `scope`, `green`, `violations`, `deadLinks`, `orphans`,
+`uncatalogued`, `storeDrift`.
 
 ---
 

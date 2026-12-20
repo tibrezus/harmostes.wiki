@@ -274,7 +274,7 @@ ORDER BY timestamp DESC
 
 ## See also
 
-- [Architecture](./Architecture) — how telemetry fits into the component model
+- [How Harmostes Works](./How-Harmostes-Works) — how telemetry fits into the component model
 - [Deployment](./Deployment) — configuring observability in the Helm chart
 - [Concept: Harmostes Observability](https://github.com/rezuscloud/llm-wiki/blob/main/wiki/concepts/harmostes-observability.md) — detailed design (in the llm-wiki KB)
 - [Guide: OTLP Observability Deployment](https://github.com/rezuscloud/llm-wiki/blob/main/wiki/guides/otlp-observability-deployment.md) — deployment guide (in the llm-wiki KB)

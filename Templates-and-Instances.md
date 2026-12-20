@@ -69,9 +69,10 @@ the instance itself wins. The worker ignores the fixed fields when graph is
 set — declare one shape. The instance's `spec.config` (built by the
 creation handler from `spec.scope`) overlays the `.config` dialect of
 every PLUGIN node per-KEY; typed executors (agent/codegraph/branch) are
-never overlaid. Fleet example: `code-graph` (Harmostes/templates#7) —
+never overlaid. Fleet examples: `code-graph` (Harmostes/templates#7) —
 clone → snapshot, per-SHA code graphs into the Knowledge Store,
-push-armed.
+push-armed — and `wiki-maintenance` (item 10) — clone → wiki-import →
+store-validate, the human wiki layer imported and its graph validated.
 
 ### Example
 

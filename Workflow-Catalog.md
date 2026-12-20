@@ -28,10 +28,14 @@ cluster. Today the catalog is deliberately small.
 
 | Template | Gate | Semantics |
 |---|---|---|
-| `wiki-lint` | wiki-lint | documentation quality gates on a wiki repo |
+| `wiki-maintenance` | store-validate | wiki repo → Knowledge Store: structural import (`wiki-import`) + graph-grounded gate (`store-validate`); graph-native |
+| `code-graph` | — (receipt contract) | per-SHA enola snapshots into the Knowledge Store (`clone` → `codegraph`); graph-native, push-armed per instance |
 | `pr-review` | pr-review | fetch labeled PR → agent review → gate (output contract) → post |
 | `fork-maintenance` | fork-maintenance | engine sync for legacy-shape defs ([registry](./Fork-Registry)) |
 | `noop` | noop | explicit no-op (smoke tests, control experiments) |
+
+`wiki-lint` retired with the arch-sync artifacts (item 9) — its successor is
+`wiki-maintenance` (item 10).
 
 Application deploys (forgejo prod, platform-website, rezuscloud, rhesadox,
 signoz chart) are owned by **Flux HelmReleases + image automation** in

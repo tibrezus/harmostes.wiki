@@ -169,6 +169,6 @@ workerPool:
 
 ## See Also
 
-- [Architecture](Architecture)
+- [How Harmostes Works](./How-Harmostes-Works)
 - [Webhook-Triggers](Webhook-Triggers)
 - [Observability](Observability)

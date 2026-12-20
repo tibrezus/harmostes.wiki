@@ -64,12 +64,13 @@ Technical description of the machinery. No instruction — just facts.
 | [**WorkflowTemplate CRD**](./Graph-Native-Workflows) | The graph model, nodes, edges, edge conditions |
 | [**Node Type Reference**](./Node-Type-Reference) | All node types with config schemas and examples |
 | [**Plugins**](./Plugins) | The plugin contract, writing plugins, reference plugins |
-| [**Gate Catalog**](./Gate-Catalog) | The four gates (wiki-lint, pr-review, fork-maintenance, noop) and their structure |
+| [**Gate Catalog**](./Gate-Catalog) | The gates (pr-review, fork-maintenance, noop; wiki-lint retired) and the graph-native gate node types |
 | [**Observability Views**](./Observability) | The eight UI views — Map, Flows, Sessions, Attempts, Metrics, Live, Workflows, Templates |
 | [**Execution Model**](./Graph-Native-Workflows) | How a workflow runs end-to-end: trigger → controller → pub/sub → worker → pipeline |
 | [**Fork Registry**](./Fork-Registry) | Every fork's mapping table, transport, validation, images |
 | [**Workflow Catalog**](./Workflow-Catalog) | Every workflow that exists, where it lives, how it fires |
 | [**Configuration Contract**](./Configuration-Contract) | What is config (k8s-config) vs logic (kernel); mandatory parameters; decision log |
+| [**Requirements — pr-review**](./Requirements-pr-review) | The immutable hard requirements the pr-review workflow must satisfy |
 
 ## Explanation — understand why
 
@@ -79,7 +80,6 @@ Discursive accounts that illuminate the design.
 |---|---|
 | [**How Harmostes Works**](./How-Harmostes-Works) | **Start here** — the complete model in one page: template → instance → UI, lifecycle, invariants |
 | [**Overview**](./Overview) | What Harmostes is, core concepts in plain language, who it's for |
-| [**Architecture**](./Architecture) | Components (controller, worker, UI, Dapr), execution model, data flow |
 | [**Design Principles**](./Design-Principles) | The ten guiding principles — why harmostes works the way it does |
 | [**Fork Maintenance**](./Fork-Maintenance) | The generic model: mapping table, invariant `ours ⊇ theirs`, row operations |
 | [**PR Review**](./PR-Review-Workflow) | Why PR review is an agent behind gates, not a bot comment |
@@ -94,7 +94,8 @@ Each workflow is documented across all applicable Diátaxis quadrants:
 | fork-maintenance (self-hosted: forgejo) | [Track a Fork](./Tutorial-Track-a-Fork) | [Cut a release](./How-to-Cut-a-Stable-Release) · [Backport](./How-to-Backport-a-Fix) · [Add a line](./How-to-Add-a-Fork-Line) · [Resolve a conflict](./How-to-Resolve-a-Sync-Conflict) · [Pin prod](./How-to-Pin-Prod-to-a-Stable-Image) | [Fork Registry](./Fork-Registry) | [The model](./Fork-Maintenance) |
 | fork-maintenance (engine: dapr, signoz, llama-cpp) | — | [Add a line](./How-to-Add-a-Fork-Line) · [Backport](./How-to-Backport-a-Fix) | [Fork Registry](./Fork-Registry) | [The model](./Fork-Maintenance) |
 | pr-review | — | [Run PR Review](./How-to-Run-PR-Review) | [Gate Catalog](./Gate-Catalog) | [PR Review design](./PR-Review-Workflow) |
-| wiki-lint | — | [Update docs](./How-to-Update-Documentation) | [Gate Catalog](./Gate-Catalog) | — |
+| wiki-maintenance | — | [Update docs](./How-to-Update-Documentation) | [Gate Catalog](./Gate-Catalog) | — |
+| code-graph | — | — | [Node Types](./Node-Type-Reference) | — |
 | all workflows | [Getting Started](./Getting-Started) | [Managing Workflows](./Managing-Workflows) | [Workflow Catalog](./Workflow-Catalog) · [CRD](./Workflow-CRD-Reference) | [Execution Model](./Graph-Native-Workflows) |
 
 ## ADRs — architecture decisions
