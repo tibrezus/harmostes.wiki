@@ -193,7 +193,7 @@ This is why `fork-maintenance-forgejo` (gate plugin: `noop`, prepare plugin:
 
 **Builtins** (shipped in the worker image):
 - `noop` — always succeeds
-- `rig-emit` — extracts RIG JSON (the machine-graph emitter; CI publishing retires in #1108)
+- `rig-emit` — extracts RIG JSON (the machine-graph emitter; its CI publishing role retired with `arch.yml` in #1108 — the builtin stays for the `noop` smoke template)
 - `wiki-lint` — validates wiki conventions (loaded in the image; its archetype retired with arch-sync — no template uses it until the wiki-maintenance successor)
 - `git-push` — pushes commits
 

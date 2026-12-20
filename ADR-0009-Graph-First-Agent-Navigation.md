@@ -102,4 +102,9 @@ retires the static artifacts (`rig.db` as a shipped file, `Architecture.md`,
   kernel queries and never embeds store logic. `TestPiargsIsLeaf` and
   `TestExtensionsSingleSource` discipline continue to hold.
 - Project CIs stop publishing rig.db packages; the emit-rig action is retired
-  with the RIG standard's other machinery (ADR-0028 §4).
+  with the RIG standard's other machinery (ADR-0028 §4). **Landed (#1108):**
+  `Harmostes/harmostes`' `.github/workflows/arch.yml` (publish + kb stages) is
+  deleted once a prod `code-graph` instance ingests its main SHA
+  (`codegraph-harmostes-harmostes-<sha12>`, served via `graph_query` + the UI
+  `/architecture` views); the other watched repos flip once each has its own
+  armed code-graph instance.
