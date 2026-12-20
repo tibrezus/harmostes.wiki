@@ -512,3 +512,34 @@ misreading. With a deterministic layout (dagre) over a fixed shape,
 positions are stable across opens without persistence; persistence would
 buy something only for free-form topology, which this amendment rejects.
 Auto-layout remains engine-owned and automatic.
+
+### Amendment addendum (2026-12-16, later same session) — provenance classes are AUDIENCES (owner-confirmed)
+
+The cluster-native/repo-delivered split is not a delivery detail; it is an
+authoring-audience split:
+
+- **Cluster-native templates are human-driven.** Humans author through the
+  UI (canvas, inspector, raw YAML); Save = CR write — instant, revisioned
+  by the history recorder, functional immediately. Export to the template
+  repository is the explicit promotion step; when Flux first delivers the
+  exported file it ADOPTS the same-named CR (SSA — the !334 lesson, here
+  intentional), flipping its class to repo-delivered with no hand-off
+  migration.
+- **Repo-delivered templates are agentic-driven.** Agents author and
+  maintain these as code — they read `template.yaml`, payloads, and task
+  texts natively and reason over them better than over a rendered graph.
+  The live CR is Flux-owned; in-cluster CR edits are refused loudly,
+  naming the owner. The MR-bridge propose (slices 1–4) stays as the human
+  escape hatch for deployed templates; agents are the expected change
+  driver.
+
+The fast-loop ruling of 2026-12-14 ("save = the MR-bridge git loop, its
+minutes-latency accepted") is **revoked for the human class**: the human
+save path is the cluster write. The MR bridge remains exactly where it
+belongs — export/promotion for humans, the change substrate for agents.
+
+Undo resolves through the same split: the unsaved working document keeps
+the client snapshot-stack (Q3); saved cluster-native state undoes by
+reverting to a recorded revision — the `?rev=N` switcher machinery, no
+new store. CONTEXT.md gained **Cluster-Native Template** /
+**Repo-Delivered Template** and the Template entry now names both classes.
