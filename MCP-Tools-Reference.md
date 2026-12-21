@@ -107,9 +107,9 @@ mount.
 Arguments: `repo` (required — canonical repo identity), `sha` (revision
 pin, 7..40 hex — the scope key is the pin folded exactly as the
 importer folds the receipt's commit), `op` (`overview` default | `entity` | `search` | `routes`
-| `deps` | `callers` | `callees` | `impact` | `path` | `implementations`),
+| `deps` | `unresolved` | `callers` | `callees` | `impact` | `path` | `implementations`),
 `target` (entity id or exact name for
-`entity`/`deps`/`callers`/`callees`/`impact`/`path`/`implementations`;
+`entity`/`deps`/`unresolved`/`callers`/`callees`/`impact`/`path`/`implementations`;
 search query for `search`), `limit` (row cap, default 40, max 200),
 `reverse` (`deps` only — incoming edges, the blast radius), `depth`
 (`impact` only — reverse BFS depth 1..5, default 2), `to` (`path` only
@@ -192,10 +192,23 @@ refuses and lists the revisions that ARE available for the repo slug
 carried over from rig: only enola-indexed kinds are in the graph — a
 miss is not evidence of absence.
 
+**Edge evidence and parked edges** (#1135): every returned edge carries
+`attributes` — the evidence the importer recorded: `snapshot_id`,
+`target` (the peer's name), the matched-route trio (`confidence`,
+`method`, `route`), and any scalar wire extras the extractor emitted on
+the relation (e.g. `target_origin: stdlib`). An edge whose target is
+OUTSIDE this scope is **parked**, not dropped: `overview` reports
+`pendingRelationCount` (edges the scope holds that point into another
+scope), and `op=unresolved` with a `target` entity lists the parked
+edges touching it (both directions), with the external peer unresolved
+and the local endpoints as `entities`. Parking is promoted into a real
+relation when a later import into the same scope lands the target.
+
 Returns `{scope, repo, revision, op, ...}` plus the op's payload:
-`kindCounts` + `relationKindCounts` (overview), `entity` dossier with
-`relations` (entity), `entities` + `filters` (search), `relations` of kind
-`matched-route` (routes), `relations` from/to the target (deps),
+`kindCounts` + `relationKindCounts` + `pendingRelationCount` (overview),
+`entity` dossier with `relations` (entity), `entities` + `filters`
+(search), `relations` of kind `matched-route` (routes), `relations`
+from/to the target (deps), `relations` + `entities` (unresolved),
 `entities` + `relations` + `hops` (impact), `steps` + `entities`
 (path), `entities` + `relations` (callers/callees/implementations),
 and `note`, an honest qualifier on an empty or bounded answer.

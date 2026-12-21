@@ -340,7 +340,11 @@ Knowledge Scope `codegraph-<repo-slug>-<sha12>`.
 | `out` | string | no | Snapshot dir (default `<dir>/.enola`); explicit is better for cluster runs |
 
 **Outputs:** `scope`, `revision`, `factsSHA` (the evidence-chain join key),
-`entities`, `relations`, `routes`, `skipped`, `parseErrors`.
+`entities`, `relations`, `routes`, `skipped` (edges with no target id on
+the wire), `outOfSnapshot` (edges this snapshot parked because their
+target is outside it — kept in `pending_relations`, not dropped),
+`pending` (parked edges the scope holds after this import), `promoted`
+(parked edges that became real relations this import), `parseErrors`.
 
 **Refusals (all loud):** binary absent (non-worker image), source dir
 missing, unresolvable config, callerless attempt (`HARMOSTES_ATTEMPT`
