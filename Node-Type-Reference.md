@@ -352,6 +352,12 @@ Deterministic: same tree, same graph, same scope — re-import is upsert.
 Cluster mode rides free: enola auto-detects a folder of ≥2 repos and
 links them; the `matched-route` relations land like any other edge.
 
+The scope is read through `graph_query` / `harmostes graph query` —
+`overview`, `entity`, `search`, `routes`, `deps`, `callers`, `callees`,
+`impact`, `path`, `implementations` (traversal ops: BFS order fixed,
+`hops` on impact rows, `steps` + `note` on path, edge-kind `kinds`
+filter). The op contract lives in `MCP-Tools-Reference` §graph_query.
+
 ---
 
 ## wiki-import

@@ -107,9 +107,43 @@ mount.
 Arguments: `repo` (required — canonical repo identity), `sha` (revision
 pin, 7..40 hex — the scope key is the pin folded exactly as the
 importer folds the receipt's commit), `op` (`overview` default | `entity` | `search` | `routes`
-| `deps`), `target` (entity id or exact name for `entity`/`deps`; search
-term for `search`), `limit` (row cap, default 40, max 200), `reverse`
-(`deps` only — incoming edges, the blast radius).
+| `deps` | `callers` | `callees` | `impact` | `path` | `implementations`),
+`target` (entity id or exact name for
+`entity`/`deps`/`callers`/`callees`/`impact`/`path`/`implementations`;
+search term for `search`), `limit` (row cap, default 40, max 200),
+`reverse` (`deps` only — incoming edges, the blast radius), `depth`
+(`impact` only — reverse BFS depth 1..5, default 2), `to` (`path` only
+— the destination entity id or exact name), `kinds` (optional
+edge-kind allowlist for `callers`/`callees`/`impact`/`path`/
+`implementations`; empty = every kind).
+
+**Traversal ops** (deterministic — BFS order and tie-breaks are fixed,
+so repeated calls return identical JSON; they walk the relations the
+import actually landed, so a miss is not evidence of absence):
+
+- `callers` / `callees` — direct incoming / outgoing edges of `target`
+  (kind-filtered). Returns the kept `relations` plus their neighbour
+  `entities`, sorted by id (a capped edge list never resolves
+  neighbours it did not return).
+- `impact` — reverse BFS over incoming edges up to `depth` (the blast
+  radius). `entities` are the affected entities, each carrying `hops`
+  (distance from the target; the target itself is `entity`, not in
+  `entities`); `relations` are the BFS discovery edges (one per
+  affected entity). `limit` caps affected entities; `truncated` marks a
+  capped answer.
+- `path` — shortest directed path from `target` to `to` over the allowed
+  kinds (BFS over outgoing edges; ties broken by ascending endpoint
+  id). Returns `steps` (`{from, to, kind}` in traversal order) and
+  `entities` as the path's nodes in path order. No path is an honest
+  empty answer with a `note` naming the kinds searched — not an error.
+  `limit` does not cap a path (a half-path would be wrong); the walk
+  stops the first time it reaches `to`.
+- `implementations` — `implements` / `extends` / `overrides` neighbours
+  of `target` in either direction (a struct points at its interface, an
+  interface is pointed at by its implementations). When the snapshot's
+  relation vocabulary carries none of those kinds, the answer is empty
+  with a `note` naming the kinds that do exist — never a fabricated
+  match. A `kinds` filter narrows the set further.
 
 The scope is derived by the SAME functions the importer used
 (`SlugFor`/`ShortSHA` → `codegraph-<slug>-<sha12>`) — write and read
@@ -139,7 +173,10 @@ miss is not evidence of absence.
 Returns `{scope, repo, revision, op, ...}` plus the op's payload:
 `kindCounts` + `relationKindCounts` (overview), `entity` dossier with
 `relations` (entity), `entities` (search), `relations` of kind
-`matched-route` (routes), `relations` from/to the target (deps).
+`matched-route` (routes), `relations` from/to the target (deps),
+`entities` + `relations` + `hops` (impact), `steps` + `entities`
+(path), `entities` + `relations` (callers/callees/implementations),
+and `note`, an honest qualifier on an empty or bounded answer.
 `truncated` marks a capped answer.
 
 ## connectionprofile_list
