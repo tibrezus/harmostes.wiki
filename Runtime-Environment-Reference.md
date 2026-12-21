@@ -32,6 +32,7 @@ Extension code (e.g. review-post, pillar-todo)
 | `HARMOSTES_REVIEW_POST_TOKEN` | `harmostes-review-post-token` (BSM) | review attempts only | github.com posting half (the tools resolve it for github.com hosts) |
 | ~~`HARMOSTES_FORGEJO_BOT_TOKEN`~~ / ~~`HARMOSTES_REVIEW_POST_TOKEN_FJ`~~ | — | — | **RETIRED (owner ruling 2026-10-24)**: BSM item removed; the worker's bot env is optional and stays absent; native review events on author-owned PRs 422 (forge self-review rule, #480) — the trailer COMMENT is the binding verdict the gate consumes |
 | `LITELLM_URL` / `LITELLM_API_KEY` / `LITELLM_FALLBACKS` | `harmostes-litellm-token` + values | all sessions | model endpoint + key + fallback chains (#358/#359) |
+| `HARMOSTES_AGENT_MODEL` | values (not a secret) | attempt Jobs (allowlisted forward) | the deployment's generic model default — the THIRD tier of the run-model chain (AgentProfile windows → template windows/model → this); forwarded so an inactive profile window resolves to the default instead of an empty model (#1142). The worker pins the resolved value into the run's spec once: pi args, node config, session metadata and the agent label all carry it |
 | `PI_TOOL_BUDGET` / `_ALLOW` / `_NUDGE` | values (not secrets) | all sessions | turn-budget extension knobs (#484/#487); absent = inert |
 | `HARMOSTES_SKILLS_REPO` / `_REV` | values | all sessions | served-skills git pin |
 
