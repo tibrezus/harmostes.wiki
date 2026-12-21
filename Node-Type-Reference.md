@@ -352,6 +352,12 @@ Deterministic: same tree, same graph, same scope — re-import is upsert.
 Cluster mode rides free: enola auto-detects a folder of ≥2 repos and
 links them; the `matched-route` relations land like any other edge.
 
+Every imported entity carries the deterministic `generated` attribute —
+`*.pb.go`, `zz_generated*`, `*_gen.*`, a `vendor/`/`node_modules/`/
+`third_party/` path component, or enola's `synthetic` prop — set once at
+import (`IsGeneratedPath`); the `generated:` search filter and the search
+damping read that flag (one truth, no per-query path guesses).
+
 The scope is read through `graph_query` / `harmostes graph query` —
 `overview`, `entity`, `search`, `routes`, `deps`, `callers`, `callees`,
 `impact`, `path`, `implementations` (traversal ops: BFS order fixed,

@@ -110,12 +110,34 @@ importer folds the receipt's commit), `op` (`overview` default | `entity` | `sea
 | `deps` | `callers` | `callees` | `impact` | `path` | `implementations`),
 `target` (entity id or exact name for
 `entity`/`deps`/`callers`/`callees`/`impact`/`path`/`implementations`;
-search term for `search`), `limit` (row cap, default 40, max 200),
+search query for `search`), `limit` (row cap, default 40, max 200),
 `reverse` (`deps` only — incoming edges, the blast radius), `depth`
 (`impact` only — reverse BFS depth 1..5, default 2), `to` (`path` only
 — the destination entity id or exact name), `kinds` (optional
 edge-kind allowlist for `callers`/`callees`/`impact`/`path`/
 `implementations`; empty = every kind).
+
+**Search DSL** (`op=search`, shared by the CLI, the MCP tool and the UI
+search box — one parser in the store):
+
+- Free-text words are the FTS term (a LIKE sweep merges substring/
+  camelCase hits, the rig contract).
+- `kind:<entity kind>` — exact (`kind:route`).
+- `path:<prefix or glob>` — component-boundary prefix (`path:internal/graph`
+  matches `internal/graph/x.go`, never `internal/graphql/x.go`), or a
+  `path.Match` glob (`path:server/*.pb.go`; `*` does not cross `/`).
+- `language:<lang>` — exact entity attribute `language`, case-insensitive.
+- `generated:true|false` — the deterministic generated/vendored flag the
+  importer stamps on every entity (`*.pb.go`, `zz_generated*`, `*_gen.*`,
+  a `vendor/`/`node_modules/`/`third_party/` component, or enola's
+  `synthetic` prop). Generated matches are **damped**: every
+  non-generated match ranks before every generated one, each group
+  keeping its relevance order (FTS `rank`, then id).
+- An **unknown `key:` value** refuses naming the supported keys — a typo
+  never silently becomes an FTS phrase. Conditional conflicts
+  (`kind:route kind:symbol`) and a non-bool `generated:` refuse too.
+- The parsed filters are echoed in the result's `filters` map
+  (`kind`/`path`/`language`/`generated`); a plain text search echoes none.
 
 **Traversal ops** (deterministic — BFS order and tie-breaks are fixed,
 so repeated calls return identical JSON; they walk the relations the
@@ -172,7 +194,7 @@ miss is not evidence of absence.
 
 Returns `{scope, repo, revision, op, ...}` plus the op's payload:
 `kindCounts` + `relationKindCounts` (overview), `entity` dossier with
-`relations` (entity), `entities` (search), `relations` of kind
+`relations` (entity), `entities` + `filters` (search), `relations` of kind
 `matched-route` (routes), `relations` from/to the target (deps),
 `entities` + `relations` + `hops` (impact), `steps` + `entities`
 (path), `entities` + `relations` (callers/callees/implementations),
