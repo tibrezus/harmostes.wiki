@@ -61,6 +61,7 @@ Technical description of the machinery. No instruction — just facts.
 | [**Workflow CRD Reference**](./Workflow-CRD-Reference) | Every field of the Workflow spec (instance fields + declarative form) |
 | [**CLI Reference**](./CLI-Reference) | Every `harmostes` command, flag, and exit code |
 | [**MCP Tools Reference**](./MCP-Tools-Reference) | The eight tools served by `harmostes mcp` |
+| [**Code Graph Coverage**](./Code-Graph-Coverage) | What the pinned `enola` extractor produces per language/framework, and the CI matrix that keeps the claim honest |
 | [**WorkflowTemplate CRD**](./Graph-Native-Workflows) | The graph model, nodes, edges, edge conditions |
 | [**Node Type Reference**](./Node-Type-Reference) | All node types with config schemas and examples |
 | [**Plugins**](./Plugins) | The plugin contract, writing plugins, reference plugins |

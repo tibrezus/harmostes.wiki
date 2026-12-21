@@ -358,6 +358,9 @@ Every imported entity carries the deterministic `generated` attribute —
 import (`IsGeneratedPath`); the `generated:` search filter and the search
 damping read that flag (one truth, no per-query path guesses).
 
+The languages/frameworks the extractor covers (and the CI matrix that
+pins the claim) are in [Code Graph Coverage](./Code-Graph-Coverage).
+
 The scope is read through `graph_query` / `harmostes graph query` —
 `overview`, `entity`, `search`, `routes`, `deps`, `callers`, `callees`,
 `impact`, `path`, `implementations` (traversal ops: BFS order fixed,

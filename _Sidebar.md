@@ -28,6 +28,7 @@
 - [Workflow CRD](./Workflow-CRD-Reference)
 - [CLI Reference](./CLI-Reference)
 - [MCP Tools Reference](./MCP-Tools-Reference)
+- [Code Graph Coverage](./Code-Graph-Coverage)
 - [Node Types](./Node-Type-Reference)
 - [Plugins](./Plugins)
 - [Gate Catalog](./Gate-Catalog)
