@@ -69,6 +69,12 @@ the pass. Kernel mechanism: #1137.
   mtime), dry-run first, refuses a missing keep, protects mid-attempt
   revisions, never touches wiki scopes. The kernel holds the ceiling (500),
   not the number.
+- **2026-12-22** — retention decision landed in k8s-config MR !426 (issue #69):
+  prod + dev CronJob `knowledge-gc` runs daily 03:30 UTC with
+  `HARMOSTES_KNOWLEDGE_RETENTION_KEEP=20` on the worker image's
+  `/usr/local/bin/harmostes graph gc` as `harmostes-controller` over the
+  `harmostes-knowledge` PVC; `render-conformance (2g)` fails on a missing,
+  zero, or >500 keep, a lost PVC mount, or the wrong service account.
 
 - **2026-09-16/17** — deepseek-v4.1-flash (night window) failed to finalize;
   #536 pinned flash.
