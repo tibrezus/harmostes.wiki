@@ -366,10 +366,18 @@ The languages/frameworks the extractor covers (and the CI matrix that
 pins the claim) are in [Code Graph Coverage](./Code-Graph-Coverage).
 
 The scope is read through `graph_query` / `harmostes graph query` —
-`overview`, `entity`, `search`, `routes`, `deps`, `callers`, `callees`,
-`impact`, `path`, `implementations` (traversal ops: BFS order fixed,
-`hops` on impact rows, `steps` + `note` on path, edge-kind `kinds`
-filter). The op contract lives in `MCP-Tools-Reference` §graph_query.
+`overview`, `entity`, `search`, `routes`, `deps`, `unresolved`,
+`callers`, `callees`, `impact`, `path`, `implementations`, `context`
+(traversal ops: BFS order fixed, `hops` on impact rows, `steps` + `note`
+on path, edge-kind `kinds` filter). The `context` op / `graph_context`
+tool returns a budgeted neighbourhood dossier whose entities carry
+`file:line` **pointers** into the caller's own checkout — the store
+holds locations and descriptions, never source text, so nothing is
+sliced or pretended. Edge evidence (`attributes`: `snapshot_id`,
+`target`, matched-route `confidence`/`method`/`route`, wire extras) and
+parked edges (`pending_relations`, `pendingRelationCount`, `unresolved`)
+are documented in `MCP-Tools-Reference` §graph_query. The op contract
+lives in `MCP-Tools-Reference` §graph_query / §graph_context.
 
 ---
 

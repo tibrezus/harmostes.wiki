@@ -19,7 +19,7 @@ harmostes <command> [subcommand] [flags]
 workflow list|get|trigger
 attempt list|get|logs|wait
 template list|get
-graph query
+graph query|context
 connectionprofile list|get
 agentprofile list|get
 ```
@@ -67,7 +67,8 @@ unconsumed; `lastProcessedRevision` mirrors `status.lastProcessedRevision`.
 |---|---|
 | `template list` | WorkflowTemplates: name, prepare plugin, agent identity (skill path, else model id, else `—no agent—`), deploy plugin, age; sorted by name |
 | `template get <name>` | one template: description, prepare/agent/deploy identity, and the **declared scope params** (the instance-config surface the UI form renders from) |
-| `graph query <repo> <sha> [op]` | SHA-pinned code-graph query over the Knowledge Store — `overview` (kind counts), `entity` (dossier + edges), `search` (FTS over entity names; accepts the shared search DSL — free text plus `kind:` `path:` `language:` `generated:` filters, generated matches damped, unknown keys refuse), `routes` (matched-route edges), `deps` (entity edges, `--reverse` = blast radius; every edge carries its `attributes` — matched-route confidence/method/route, wire extras, target name), `unresolved` (the parked edges touching one entity — targets outside this scope; `overview` reports `pendingRelationCount`), `callers` / `callees` (direct kind-filterable edges with their neighbours), `impact` (reverse BFS, `--depth` 1..5 default 2, rows carry `hops`), `path` (shortest directed path to `--to`; no path prints a `note` naming the kinds searched), `implementations` (implements/extends/overrides neighbours — empty with a note when the snapshot carries none). Flags: `--target`, `--limit` (default 40), `--reverse`, `--depth`, `--to`, `--kinds` (comma-separated edge-kind allowlist), `--knowledge-root` (or `$HARMOSTES_KNOWLEDGE_DIR`). Refuses without a pin — never serves another revision's graph |
+| `graph query <repo> <sha> [op] [target]` | SHA-pinned code-graph query over the Knowledge Store — `overview` (kind counts), `entity` (dossier + edges), `search` (FTS over entity names; accepts the shared search DSL — free text plus `kind:` `path:` `language:` `generated:` filters, generated matches damped, unknown keys refuse), `routes` (matched-route edges), `deps` (entity edges, `--reverse` = blast radius; every edge carries its `attributes` — matched-route confidence/method/route, wire extras, target name), `unresolved` (the parked edges touching one entity — targets outside this scope; `overview` reports `pendingRelationCount`), `callers` / `callees` (direct kind-filterable edges with their neighbours), `impact` (reverse BFS, `--depth` 1..5 default 2, rows carry `hops`), `path` (shortest directed path to `--to`; no path prints a `note` naming the kinds searched), `implementations` (implements/extends/overrides neighbours — empty with a note when the snapshot carries none). Flags: `--target`, `--limit` (default 40), `--reverse`, `--depth`, `--to`, `--kinds` (comma-separated edge-kind allowlist), `--knowledge-root` (or `$HARMOSTES_KNOWLEDGE_DIR`). Flag `--budget N` sets the `context` op's character budget (500..20000, default 6000). Refuses without a pin — never serves another revision's graph |
+| `graph context <repo> <sha> <target> [--depth N] [--kinds k1,k2] [--budget N]` | CLI sugar for `graph query ... context`: the bounded neighbourhood dossier — subject + neighbours grouped by (direction, kind), fitted into a deterministic `--budget` (default 6000; `--depth` 1..2 default 1). Prints the dossier in table form (`in declares:` / `out calls:` groups, `budget <used>/<budget> chars`, truncation reason) or the `GraphQueryResult` JSON with `-o json`. Entities are `file:line` pointers, not source |
 
 ## `connectionprofile` — external systems
 

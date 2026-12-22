@@ -107,15 +107,16 @@ mount.
 Arguments: `repo` (required — canonical repo identity), `sha` (revision
 pin, 7..40 hex — the scope key is the pin folded exactly as the
 importer folds the receipt's commit), `op` (`overview` default | `entity` | `search` | `routes`
-| `deps` | `unresolved` | `callers` | `callees` | `impact` | `path` | `implementations`),
+| `deps` | `unresolved` | `callers` | `callees` | `impact` | `path` | `implementations` | `context`),
 `target` (entity id or exact name for
-`entity`/`deps`/`unresolved`/`callers`/`callees`/`impact`/`path`/`implementations`;
+`entity`/`deps`/`unresolved`/`callers`/`callees`/`impact`/`path`/`implementations`/`context`;
 search query for `search`), `limit` (row cap, default 40, max 200),
 `reverse` (`deps` only — incoming edges, the blast radius), `depth`
-(`impact` only — reverse BFS depth 1..5, default 2), `to` (`path` only
-— the destination entity id or exact name), `kinds` (optional
-edge-kind allowlist for `callers`/`callees`/`impact`/`path`/
-`implementations`; empty = every kind).
+(`impact` only — reverse BFS depth 1..5, default 2; `context` — 1..2,
+default 1), `to` (`path` only — the destination entity id or exact
+name), `kinds` (optional edge-kind allowlist for `callers`/`callees`/
+`impact`/`path`/`implementations`/`context`; empty = every kind),
+`budget` (`context` only — character budget 500..20000, default 6000).
 
 **Search DSL** (`op=search`, shared by the CLI, the MCP tool and the UI
 search box — one parser in the store):
@@ -204,6 +205,29 @@ edges touching it (both directions), with the external peer unresolved
 and the local endpoints as `entities`. Parking is promoted into a real
 relation when a later import into the same scope lands the target.
 
+**Context dossier** (`op=context`, also served by the dedicated
+[`graph_context`](#graph_context) tool): the subject entity plus its
+neighbours up to `depth`, grouped by (direction, relation kind) and
+fitted into a deterministic character budget.
+
+- `context.subject` is the target entity; `context.groups[]` each carry
+  `direction` (`out` = edges leaving the subject, `in` = edges pointing
+  at it), `kind`, `entities` (sorted non-generated first, then name,
+  then id) and the `edges` that reached them.
+- Groups are ordered by (direction, kind); truncation drops from the
+  tail of the last group, then whole groups from the end — a group
+  header never survives without an item.
+- `context.budget` echoes the requested budget; `context.usedChars` is
+  the canonical JSON length of the payload content (subject, groups,
+  depth, truncation markers) — the measure the budget is enforced on,
+  echo fields excluded. `context.depth` echoes the depth used.
+- `context.truncated` + `context.truncatedReason` say why anything was
+  cut: `budget` (items were dropped to fit) or `subject-exceeds-budget`
+  (even the subject alone overruns — it is returned anyway, marked).
+- Entities carry `file`/`line` POINTERS into the caller's own checkout:
+  the store holds locations and descriptions, never source text — read
+  the file at the returned `file:line`. Nothing here is source.
+
 Returns `{scope, repo, revision, op, ...}` plus the op's payload:
 `kindCounts` + `relationKindCounts` + `pendingRelationCount` (overview),
 `entity` dossier with `relations` (entity), `entities` + `filters`
@@ -211,8 +235,47 @@ Returns `{scope, repo, revision, op, ...}` plus the op's payload:
 from/to the target (deps), `relations` + `entities` (unresolved),
 `entities` + `relations` + `hops` (impact), `steps` + `entities`
 (path), `entities` + `relations` (callers/callees/implementations),
-and `note`, an honest qualifier on an empty or bounded answer.
-`truncated` marks a capped answer.
+`context` (context), and `note`, an honest qualifier on an empty or
+bounded answer. `truncated` marks a capped answer.
+
+## graph_context
+
+The bounded context dossier for ONE entity — the agent's "what is
+around this symbol" read, without the multi-round-trip of search +
+entity + deps. Same SHA-pin contract and scope/identity verification as
+[`graph_query`](#graph_query); same ops implementation behind it (CLI
+`graph context`, `graph query ... context`, MCP `graph_query`
+`op=context`) — the descriptions differ, the behaviour cannot.
+
+Arguments: `repo` (required), `sha` (revision pin 7..40 hex — required
+unless `RIG_EXPECTED_SHA` is armed), `target` (required — entity id or
+exact name), `depth` (neighbourhood depth 1..2, default 1), `kinds`
+(optional edge-kind allowlist; empty = every kind), `budget` (character
+budget 500..20000, default 6000 — out of range refuses, never clamps).
+
+Returns the `GraphQueryResult` envelope with `context` populated:
+`subject` + `groups[]` (`direction` `out`/`in`, `kind`, `entities`,
+`edges`) + `depth` + `budget` + `usedChars` + `truncated` +
+`truncatedReason` (`budget` | `subject-exceeds-budget`).
+
+Semantics:
+
+- **Pointers, not source.** Entities carry `file`/`line` into the
+  caller's own checkout; the store holds locations and descriptions,
+  never source text. Read the file at the returned `file:line`.
+- **Deterministic budget.** `usedChars` is the canonical JSON length of
+  the payload content; the budget is enforced on exactly that measure.
+  Truncation drops the tail item of the last group (groups ordered by
+  (direction, kind); entities inside a group by non-generated first,
+  then name, then id), then whole groups from the end. A group header
+  is never left without an item.
+- **Honest overrun.** If the subject alone exceeds the budget, it is
+  returned anyway with `truncated: true` and
+  `truncatedReason: "subject-exceeds-budget"` — never an error, never a
+  silent cut.
+- **No invented ranking.** Grouping and ordering come from the graph's
+  own edges only (no LLM, no vector score); the same input yields
+  identical JSON bytes.
 
 ## connectionprofile_list
 
