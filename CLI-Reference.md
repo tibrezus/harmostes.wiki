@@ -12,8 +12,10 @@ harmostes <command> [subcommand] [flags]
 > A resource added to the API without a surface turns the conformance
 > suite red; commands appear when the registry grows, hand-editing help
 > text is drift. This page is pinned to the registry by a CI drift gate:
-> every registry noun/verb line below must appear here verbatim, or CI
-> goes red.
+> every registry noun and verb must appear in the inventory below, or CI
+> goes red (this page is pushed ahead of the kernel and shared across
+> stacked PRs, so it may document a verb a branch's registry does not
+> declare yet — never the other way round).
 
 ```text
 workflow list|get|trigger
