@@ -27,6 +27,7 @@ are raw JSON — type-specific validation happens at execution time.
 | [`knowledge-write`](#knowledge-write) | Pure orchestration | yes | One Knowledge Store mutation (ADR-0028) |
 | [`knowledge-read`](#knowledge-read) | Pure orchestration | yes | Query one Knowledge Scope (search/entity/stats) |
 | [`codegraph`](#codegraph) | Workload | yes | enola snapshot → receipt-verified import (per-SHA code graph) |
+| [`codegraph-validate`](#codegraph-validate) | Workload | yes | code-graph import gate — cycles over the imported scope (RED findings, no evidence refs) |
 | [`wiki-import`](#wiki-import) | Workload | yes | Deterministic wiki checkout → Knowledge Store (pages/links/frontmatter/catalog) |
 | [`store-validate`](#store-validate) | Workload | yes | Graph-grounded wiki gate (dead links, orphans, catalog, ontology, store drift) |
 
@@ -382,6 +383,44 @@ sliced or pretended. Edge evidence (`attributes`: `snapshot_id`,
 parked edges (`pending_relations`, `pendingRelationCount`, `unresolved`)
 are documented in `MCP-Tools-Reference` §graph_query. The op contract
 lives in `MCP-Tools-Reference` §graph_query / §graph_context.
+
+---
+
+## codegraph-validate
+
+The **code-graph import gate** (follow-up to #1134): runs the deterministic
+`cycles` op over the Knowledge Scope the preceding `codegraph` node imported,
+through `ops.Core.GraphQuery` — all graph reads go through the one ops core
+(ADR-0024/ADR-0028). Node semantics follow the gate contract: a finding (one or
+more cycles) is a RED node with the findings as feedback, **not** a system
+error; the gate is a read (no claims, no evidence references). An op refusal
+(unpinned or unknown revision, no store root) is a system error and fails
+loudly.
+
+```yaml
+- id: validate
+  type: codegraph-validate
+  timeout: 5m
+  config:
+    repo: "{{ nodes.clone.outputs.repo }}"
+    sha: "{{ nodes.snapshot.outputs.revision }}"
+```
+
+**Config schema:**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `repo` | string | yes | Canonical repo identity (the scope slug's weight) |
+| `sha` | string | yes | Revision pin (full commit or ≥7-hex prefix); template it from the `codegraph` node's `revision` output so the gate checks the graph this run imported |
+
+**Outputs:** `scope`, `revision`, `green` (`true`/`false`), `cycles` (number
+of strongly connected components), `entities` (members inside cycles), `note`
+(when the snapshot carries no import/dependency relation kinds — an honest
+qualifier; an empty vocabulary is not a silent pass).
+
+**Findings:** the feedback lists each cycle as `cycle N (M entities): name
+(kind, file:line), …`, capped at 25 with `… and N more`; the outputs carry the
+total.
 
 ---
 

@@ -29,7 +29,7 @@ cluster. Today the catalog is deliberately small.
 | Template | Gate | Semantics |
 |---|---|---|
 | `wiki-maintenance` | store-validate | wiki repo → Knowledge Store: structural import (`wiki-import`) + graph-grounded gate (`store-validate`); graph-native |
-| `code-graph` | — (receipt contract) | per-SHA enola snapshots into the Knowledge Store (`clone` → `codegraph`); graph-native, push-armed per instance |
+| `code-graph` | `codegraph-validate` (cycles) | per-SHA enola snapshots into the Knowledge Store (`clone` → `codegraph` → `codegraph-validate`); graph-native, push-armed per instance |
 | `pr-review` | pr-review | fetch labeled PR → agent review → gate (output contract) → post |
 | `fork-maintenance` | fork-maintenance | engine sync for legacy-shape defs ([registry](./Fork-Registry)) |
 | `noop` | noop | explicit no-op (smoke tests, control experiments) |
