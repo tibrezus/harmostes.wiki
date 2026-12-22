@@ -71,6 +71,18 @@ serves deterministic infrastructure only (gate sweep, converge step).
    must still know the channel map (what the scoped credential can and
    cannot touch per host) so it never offers a 403-able path (#742).
 
+## Run-identity HOME and mount ownership
+
+Attempt Jobs run as uid 10001. The root `session-ownership` init creates the
+per-pod emptyDir HOME at `/home/<uid>` and must leave the **directory itself**
+owned by the run uid (`chown -R "$uid:$uid" "$home"`), not only the seeded
+`.gitconfig`: pi mkdirs `~/.pi/agent` at startup (trust lock, credential
+store, model catalog), and a root-owned 0755 home turns that mkdir into
+`EACCES` — pi then reports an empty model completion and every dispatch dies
+before turn one (#1142, fixed in the same init). The same ownership rule
+covers every mount the run must write: chown the directory, not just files
+inside it (#1147 tracks the `/attachments/sol-pi` repository-scoped mount).
+
 ## Rotation
 
 1. Update the value in BSM (the bitwarden skill wraps the CLI).
