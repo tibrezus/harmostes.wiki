@@ -26,6 +26,12 @@ connectionprofile list|get
 agentprofile list|get
 ```
 
+The `harmostes` binary also ships inside the worker image
+(`/usr/local/bin/harmostes`, dev + release recipes) so cluster-scheduled jobs
+— the knowledge retention CronJob in k8s-config (#1137) runs
+`harmostes graph gc --keep N` — execute the same CLI with the pod's service
+account.
+
 Global flags (valid on every command, before or after the noun — last one
 wins):
 
