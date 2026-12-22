@@ -184,6 +184,14 @@ foreign graph with satisfied-looking provenance. Pre-stamping scopes
 fail closed (re-run the workflow to query them). Every answer echoes
 `scope` + `revision` (the pin actually served).
 
+**Status first (`graph_status`)** when you do not know a pin: it lists
+the repo's ingested revisions (`sha12` + full stamped revision), their
+counts, stamps and import age, plus the code-graph workflows watching
+the repo. Refusals name the next step: an unpinned query points at
+`graph_status` for the `<sha12>` pins; an unknown revision lists the
+ingested ones and points at `graph_status` for the watching workflow;
+a repo with nothing ingested points at the code-graph workflow.
+
 **SHA-pin contract (the RIG_EXPECTED_SHA analog at the query layer):**
 with `RIG_EXPECTED_SHA` armed on the server, an omitted `sha` serves the
 armed revision, and a caller `sha` that does not prefix-match it is
@@ -291,6 +299,32 @@ from/to the target (deps), `relations` + `entities` (unresolved),
 (cycles), `entities` + `edges` + `hops` (affected), `diff` (diff), and
 `note`, an honest qualifier on an empty or bounded answer. `truncated`
 marks a capped answer.
+
+## graph_status
+
+What is ingested for one repo in the Knowledge Store and what watches
+it — the first call when you do not know a `<sha12>` pin. Same ops
+implementation behind CLI `graph status <repo>` and the MCP tool.
+
+Arguments: `repo` (required — canonical repo identity, `owner/name`).
+
+Returns `{repo, slug, revisions?, watching?, note?}`:
+
+- `revisions[]` — one per ingested code-graph scope, newest import
+  first: `scope`, `sha12` (the scope-key pin a query takes), `revision`
+  (the full commit the scope stamped; falls back to `sha12` on scopes
+  imported before the stamp existed), `entities`, `relations`,
+  `ingestedRepo`, `importedAt` (scope file mtime, RFC3339), `age`, and
+  `err` on the per-row degrade (an unreadable scope names its failure
+  instead of vanishing).
+- `watching[]` — the code-graph-template workflows whose `config.repo`
+  names the repo: `name`, `template`, `disabled`, `triggerPending`,
+  `lastAttempt{name, revision, phase, lastRunAt}` (newest attempt by
+  run time, then name).
+- `note` — the honest qualifier: no scope ingested for the repo, no
+  watching workflow, or a degraded cluster half (`workflow state
+  unavailable…`, `attempt state unavailable…`). An unknown repo is an
+  empty `revisions` with a note, never an error.
 
 ## graph_context
 
@@ -417,3 +451,13 @@ one `AgentProfileSummary` (same shape as the list above).
 
 Globals: `-n/--namespace`, `--context`, `--kubeconfig`. The server sees
 what the kubeconfig sees.
+
+The server populates the MCP **`Instructions`** field with a short
+truthful guide the client surfaces to its agent: the tool list
+(`graph_status` / `graph_query` / `graph_context` / `graph_diff` /
+`graph_gc`), the SHA-pin rule (pass a `<sha12>` from `graph_status`, or
+rely on the armed `RIG_EXPECTED_SHA` for the reviewed repo), that the
+store is co-located (no network), that `graph_context` returns
+`file:line` pointers and never source text, and the budget/truncation
+semantics (`truncated` + `truncatedReason`: `budget` |
+`subject-exceeds-budget`).

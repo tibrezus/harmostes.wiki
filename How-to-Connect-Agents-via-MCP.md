@@ -112,7 +112,13 @@ across namespaces by accident.
 | `attempt_list` / `attempt_get` | the canonical history; runs + node envelopes |
 | `attempt_logs` | a run's log tail; recycled pods → session-store pointer |
 | `attempt_wait` | block until terminal (`validated/superseded/failed`) |
-| `template_list` | what can run |
+| `template_list` / `template_get` | what can run + declared scope params |
+| `graph_status` | what is ingested for a repo + the code-graph workflow watching it (the pin source) |
+| `graph_query` / `graph_context` / `graph_diff` / `graph_gc` | SHA-pinned code-graph reads (ops, budgeted dossier, revision diff, retention) — see [MCP Tools Reference](./MCP-Tools-Reference) |
+
+The server's **`Instructions`** field carries a short guide the client
+surfaces to its agent (tools, SHA-pin rule, co-located store,
+pointers-not-source, budget/truncation semantics).
 
 Typed JSON in/out — the same shapes as `harmostes … -o json`. Not-found
 and other failures surface as MCP tool errors with the sentinel text
@@ -126,7 +132,8 @@ harmostes mcp -n harmostes   # starts silently on stdio — feed it JSON-RPC
 ```
 
 Smoke: send `initialize`, `notifications/initialized`, `tools/list` — you
-should get the eight tools. In pi, just ask the agent to
+should get every registry tool (the initialize response's `instructions`
+carries the graph contract). In pi, just ask the agent to
 "list harmostes workflows" — the tool call appears in the trace.
 
 ## Skills, not just tools
