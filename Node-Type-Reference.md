@@ -356,6 +356,10 @@ Deterministic: same tree, same graph, same scope — re-import is upsert.
 Cluster mode rides free: enola auto-detects a folder of ≥2 repos and
 links them; the `matched-route` relations land like any other edge.
 
+Scopes are immutable per revision and re-importable from a push; the
+retention pass (`harmostes graph gc`, #1137) keeps the newest N per repo
+(keep from k8s-config; wiki scopes are never GC'd).
+
 Every imported entity carries the deterministic `generated` attribute —
 `*.pb.go`, `zz_generated*`, `*_gen.*`, a `vendor/`/`node_modules/`/
 `third_party/` path component, or enola's `synthetic` prop — set once at

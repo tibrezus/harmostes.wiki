@@ -107,14 +107,16 @@ mount.
 Arguments: `repo` (required — canonical repo identity), `sha` (revision
 pin, 7..40 hex — the scope key is the pin folded exactly as the
 importer folds the receipt's commit), `op` (`overview` default | `entity` | `search` | `routes`
-| `deps` | `unresolved` | `callers` | `callees` | `impact` | `path` | `implementations` | `context` | `dead-code` | `cycles` | `affected`),
+| `deps` | `unresolved` | `callers` | `callees` | `impact` | `path` | `implementations` | `context` | `dead-code` | `cycles` | `affected` | `diff`),
 `target` (entity id or exact name for
 `entity`/`deps`/`unresolved`/`callers`/`callees`/`impact`/`path`/`implementations`/`context`;
-search query for `search`), `limit` (row cap, default 40, max 200),
-`reverse` (`deps` only — incoming edges, the blast radius), `depth`
+search query for `search`), `limit` (row cap, default 40, max 200; also
+caps each `diff` list), `reverse` (`deps` only — incoming edges, the
+blast radius), `depth`
 (`impact` only — reverse BFS depth 1..5, default 2; `context` — 1..2,
 default 1; `affected` — reverse reachability 1..5, default 1), `to`
-(`path` only — the destination entity id or exact name), `kinds`
+(`path` only — the destination entity id or exact name; `diff` — the
+OTHER revision to compare against, a sha 7..40 hex), `kinds`
 (optional allowlist: edge kinds for `callers`/`callees`/`impact`/`path`/
 `implementations`/`context`/`cycles`/`affected`; ENTITY kinds for
 `dead-code`, replacing the entry-kind policy), `budget` (`context`
@@ -266,6 +268,18 @@ relations the import actually landed; same input ⇒ identical JSON):
   `test`/`tests` path component. Unknown paths answer empty, not an
   error.
 
+**`diff`** (`op=diff`, also served by the dedicated
+[`graph_diff`](#graph_diff) tool / CLI `graph diff`): the pure set
+difference between two INGESTED revisions of one repo — `to` is the
+other revision (both go through the same existence/identity checks; a
+missing revision refuses and lists the ingested ones). `diff.addedEntities` /
+`diff.removedEntities` (entities by content-hash id — a move, same name
+with a changed file, shows as remove + add, never a rename),
+`diff.addedEdges` / `diff.removedEdges`, and `diff.addedCounts` /
+`diff.removedCounts` (entity kind counts per side). Lists are sorted
+(entities by kind, name, id; edges by from, to, kind) and EACH is capped
+by `limit` with `truncated`. Same revision → empty difference.
+
 Returns `{scope, repo, revision, op, ...}` plus the op's payload:
 `kindCounts` + `relationKindCounts` + `pendingRelationCount` (overview),
 `entity` dossier with `relations` (entity), `entities` + `filters`
@@ -274,9 +288,9 @@ from/to the target (deps), `relations` + `entities` (unresolved),
 `entities` + `relations` + `hops` (impact), `steps` + `entities`
 (path), `entities` + `relations` (callers/callees/implementations),
 `context` (context), `entities` + `reason` (dead-code), `cycles`
-(cycles), `entities` + `edges` + `hops` (affected), and `note`, an
-honest qualifier on an empty or bounded answer. `truncated` marks a
-capped answer.
+(cycles), `entities` + `edges` + `hops` (affected), `diff` (diff), and
+`note`, an honest qualifier on an empty or bounded answer. `truncated`
+marks a capped answer.
 
 ## graph_context
 
@@ -316,6 +330,56 @@ Semantics:
 - **No invented ranking.** Grouping and ordering come from the graph's
   own edges only (no LLM, no vector score); the same input yields
   identical JSON bytes.
+
+## graph_diff
+
+The revision-to-revision set difference of one repo's code graph — the
+deterministic "what did this push change in the graph" read (one
+immutable scope per SHA makes it a pure set difference). Same pin and
+identity checks as [`graph_query`](#graph_query) on both revisions; the
+same ops implementation behind it (CLI `graph diff`, MCP `graph_query`
+`op=diff`).
+
+Arguments: `repo` (required), `sha` (the BASE revision pin, 7..40 hex —
+required unless `RIG_EXPECTED_SHA` is armed), `to` (required — the other
+revision to compare against, 7..40 hex; both must be ingested or the
+refusal lists the ingested revisions), `limit` (cap per list, default
+40, max 200).
+
+Returns the `GraphQueryResult` envelope with `diff` populated: `from`,
+`to`, `addedEntities`, `removedEntities`, `addedEdges`, `removedEdges`,
+`addedCounts`, `removedCounts`. Entity ids are content hashes — a move
+shows as remove + add, never a rename. Each list is sorted
+deterministically and capped by `limit` (`truncated` marks a cut).
+
+## graph_gc
+
+Knowledge Scope retention: keep the newest `keep` code-graph scopes per
+repo and remove the rest. Every push creates a new immutable scope file
+(`/knowledge/codegraph-<slug>-<sha12>.db`) and nothing else pruned them.
+
+Arguments: `repo` (optional — limit to one repo: canonical identity,
+scope slug, or slug fold; empty = every repo), `keep` (REQUIRED, 1..500
+— a deployment decision value supplied by the k8s-config scheduled
+manifest, never a kernel default; out of range refuses), `dryRun`
+(optional — print the plan, delete nothing; do this first).
+
+Semantics:
+
+- Scopes group by repo (the unfolded `ingested_repo` stamp; legacy
+  unstamped scopes fall back to their slug) and order newest import
+  first (scope file mtime — the durable write-side timestamp — with the
+  revision as tie-break); everything past `keep` is removed.
+- A scope whose revision has an active (non-terminal) attempt is kept
+  regardless of rank and marked `protected` (best effort: an unavailable
+  API protects nothing).
+- Refuses `keep < 1`, `keep` above the kernel's safe ceiling (500), and
+  to plan over an unreadable scope (never act blind). A wiki scope is
+  never considered.
+- Returns `{keep, dryRun, scopes[{scope, repo?, revision, sizeBytes,
+  importedAt, kept, removed?, protected?}], removed, reclaimedBytes}` —
+  `removed` counts the scopes marked `removed` (in a dry run: the plan;
+  nothing is deleted), `reclaimedBytes` the bytes those removals free.
 
 ## connectionprofile_list
 

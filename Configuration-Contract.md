@@ -41,6 +41,18 @@ decision field. The authoritative list is what `required()` appears in the
 rendered templates; the kernel CI boundary guard fails a PR that reintroduces
 config literals into these fields.
 
+## Knowledge scope retention (decision value)
+
+Code-graph scopes are one immutable SQLite file per ingested revision
+(`codegraph-<slug>-<sha12>.db`). Retention is a **decision value** (invariant 3):
+the keep count lives in k8s-config's scheduled GC manifest (a periodic
+workflow/CronJob invoking `harmostes graph gc --keep N`, or the env form
+`HARMOSTES_KNOWLEDGE_RETENTION_KEEP`) — the kernel ships **no default that
+could silently delete**, only a safe ceiling (`keep` ≤ 500) and the refusal
+when neither flag nor env is given. Run `--dry-run` first; scopes whose
+revision has an active attempt are protected and an unreadable scope refuses
+the pass. Kernel mechanism: #1137.
+
 ## Not configuration (kernel-owned logic)
 
 - **Skills pin** (`values.skills.rev`) — supply-chain-verified code riding the
@@ -50,6 +62,13 @@ config literals into these fields.
 - **Plugins, gates, task prompts, tools lists** — what the logic *is*.
 
 ## Decision log
+
+- **2026-12-21** — **knowledge scope retention** (kernel #1137; the k8s-config
+  scheduled manifest is the decision carrier): `harmostes graph gc --keep N`
+  keeps the newest N code-graph scopes per repo (import time = scope file
+  mtime), dry-run first, refuses a missing keep, protects mid-attempt
+  revisions, never touches wiki scopes. The kernel holds the ceiling (500),
+  not the number.
 
 - **2026-09-16/17** — deepseek-v4.1-flash (night window) failed to finalize;
   #536 pinned flash.
