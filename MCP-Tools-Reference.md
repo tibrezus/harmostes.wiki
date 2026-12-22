@@ -107,16 +107,20 @@ mount.
 Arguments: `repo` (required — canonical repo identity), `sha` (revision
 pin, 7..40 hex — the scope key is the pin folded exactly as the
 importer folds the receipt's commit), `op` (`overview` default | `entity` | `search` | `routes`
-| `deps` | `unresolved` | `callers` | `callees` | `impact` | `path` | `implementations` | `context`),
+| `deps` | `unresolved` | `callers` | `callees` | `impact` | `path` | `implementations` | `context` | `dead-code` | `cycles` | `affected`),
 `target` (entity id or exact name for
 `entity`/`deps`/`unresolved`/`callers`/`callees`/`impact`/`path`/`implementations`/`context`;
 search query for `search`), `limit` (row cap, default 40, max 200),
 `reverse` (`deps` only — incoming edges, the blast radius), `depth`
 (`impact` only — reverse BFS depth 1..5, default 2; `context` — 1..2,
-default 1), `to` (`path` only — the destination entity id or exact
-name), `kinds` (optional edge-kind allowlist for `callers`/`callees`/
-`impact`/`path`/`implementations`/`context`; empty = every kind),
-`budget` (`context` only — character budget 500..20000, default 6000).
+default 1; `affected` — reverse reachability 1..5, default 1), `to`
+(`path` only — the destination entity id or exact name), `kinds`
+(optional allowlist: edge kinds for `callers`/`callees`/`impact`/`path`/
+`implementations`/`context`/`cycles`/`affected`; ENTITY kinds for
+`dead-code`, replacing the entry-kind policy), `budget` (`context`
+only — character budget 500..20000, default 6000), `files` (`affected`
+only — changed paths, e.g. `git diff --name-only`), `testsOnly`
+(`affected` only — keep test entities only).
 
 **Search DSL** (`op=search`, shared by the CLI, the MCP tool and the UI
 search box — one parser in the store):
@@ -228,6 +232,40 @@ fitted into a deterministic character budget.
   the store holds locations and descriptions, never source text — read
   the file at the returned `file:line`. Nothing here is source.
 
+**Analytics ops** (deterministic, no schema change — each walks the
+relations the import actually landed; same input ⇒ identical JSON):
+
+- `dead-code` — entities that are the target of NO relation, ordered
+  `(kind, name, id)`, each row carrying `reason: "no-incoming-relations"`.
+  Entry-point kinds `route`, `test`, `file`, `module` are excluded by
+  default (an unreferenced root is normal); a `kinds` filter names
+  ENTITY kinds and REPLACES that policy (`kinds: ["module"]` lists
+  unreferenced modules). `limit` caps rows, `truncated` marks the cut.
+  Parked edges never make an entity "referenced" (their target is
+  outside the scope).
+- `cycles` — strongly connected components over the import/dependency
+  relation family. With no `kinds` allowlist the family is derived from
+  the snapshot's ACTUAL relation census (`imports`, `import`,
+  `depends_on`, `depends`, `dependency`, `dependencies` — intersected
+  with what exists); a census carrying none of them answers empty with a
+  `note` naming the kinds that do exist. A component counts when it holds
+  more than one entity or a self-edge; cycles sort by (smallest entity
+  id, size), entities inside a cycle by id. `kinds` narrows the walk to
+  the relation kinds named. The ops core has no exit code — the CLI's
+  `--fail` turns the answer into a CI gate (exit 1, output still
+  printed).
+- `affected` — the entities a changed-file set touches: `files`
+  (required — the changed paths, e.g. `git diff --name-only`), seeds are
+  entities whose `file` attribute is one of those paths (`hops` 0,
+  omitted), expanded by REVERSE reachability (who points at what
+  changed) up to `depth` (default 1, max 5), kinds filterable, capped by
+  `limit` with `truncated`; `edges` are the BFS discovery edges and
+  each reached entity carries `hops`. `testsOnly` narrows the result to
+  test entities — the enola census kind `test` when present, else the
+  path fallback: the file base name containing `_test.` or a
+  `test`/`tests` path component. Unknown paths answer empty, not an
+  error.
+
 Returns `{scope, repo, revision, op, ...}` plus the op's payload:
 `kindCounts` + `relationKindCounts` + `pendingRelationCount` (overview),
 `entity` dossier with `relations` (entity), `entities` + `filters`
@@ -235,8 +273,10 @@ Returns `{scope, repo, revision, op, ...}` plus the op's payload:
 from/to the target (deps), `relations` + `entities` (unresolved),
 `entities` + `relations` + `hops` (impact), `steps` + `entities`
 (path), `entities` + `relations` (callers/callees/implementations),
-`context` (context), and `note`, an honest qualifier on an empty or
-bounded answer. `truncated` marks a capped answer.
+`context` (context), `entities` + `reason` (dead-code), `cycles`
+(cycles), `entities` + `edges` + `hops` (affected), and `note`, an
+honest qualifier on an empty or bounded answer. `truncated` marks a
+capped answer.
 
 ## graph_context
 
