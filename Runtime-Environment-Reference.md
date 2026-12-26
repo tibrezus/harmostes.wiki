@@ -79,9 +79,26 @@ owned by the run uid (`chown -R "$uid:$uid" "$home"`), not only the seeded
 `.gitconfig`: pi mkdirs `~/.pi/agent` at startup (trust lock, credential
 store, model catalog), and a root-owned 0755 home turns that mkdir into
 `EACCES` — pi then reports an empty model completion and every dispatch dies
-before turn one (#1142, fixed in the same init). The same ownership rule
-covers every mount the run must write: chown the directory, not just files
-inside it (#1147 tracks the `/attachments/sol-pi` repository-scoped mount).
+before turn one (#1142, fixed in the same init).
+
+The same ownership rule covers every persistent mount the run must write;
+chown the directory, not just files inside it. Both persistent mounts carry
+the run uid:
+
+- `/sessions` — the workflow lineage leaf (`SubPath` = the workflow name),
+  chowned whenever the workflow has a sessions claim.
+- `/attachments/sol-pi` — the repository-scoped sol-pi store leaf (`SubPath` =
+  `<sanitized-repo>-<hash>`; or the attachment's effective `mountPath`), mounted
+  into the init only when the workflow declares the repository-scoped
+  attachment and chowned before the run starts. Without this, a store created by
+  root before the uid flip makes uid 10001 log `scan INCOMPLETE:
+  /attachments/sol-pi/...: permission denied` and degrades research/coverage
+  writes (#1147).
+
+Both chowns are conditional on the mount existing, so plugin-only workflows
+with neither mount stay green. The init mounts only the SubPath **leaves**,
+never the claim root, so it cannot migrate another workflow's or repository's
+tree on the shared claim.
 
 ## Rotation
 

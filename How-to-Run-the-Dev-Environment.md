@@ -116,6 +116,13 @@ green) was verified live on 2026-09-11.
 
 ## Notes
 
+- **Run identity**: attempt Jobs run as uid 10001. The root
+  `session-ownership` init chowns both persistent mounts the run writes —
+  `/sessions` (the workflow lineage leaf) and `/attachments/sol-pi` (the
+  repository-scoped sol-pi store leaf) — plus the per-pod HOME, so a dev
+  attempt can read and write both across the uid flip. See
+  [Runtime-Environment-Reference](./Runtime-Environment-Reference) § Run-identity
+  HOME and mount ownership.
 - **Credentials**: dev carries the minimal chart-`credentials` set (LiteLLM,
   GitHub PAT) — BSM sync via the cluster-scoped `bitwarden` store needs no
   manual step.
