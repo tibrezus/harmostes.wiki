@@ -107,4 +107,9 @@ retires the static artifacts (`rig.db` as a shipped file, `Architecture.md`,
   deleted once a prod `code-graph` instance ingests its main SHA
   (`codegraph-harmostes-harmostes-<sha12>`, served via `graph_query` + the UI
   `/architecture` views); the other watched repos flip once each has its own
-  armed code-graph instance.
+  armed code-graph instance. **Flipped 2026-12-26:** `tibrez/rhesadox`
+  (`git.rezus.cloud`) got prod `code-graph-rhesadox` (created in the UI;
+  `host: git.rezus.cloud` clone; Forgejo `push` webhook), ingested main
+  `97f3507da73d` (`codegraph-tibrez-rhesadox-97f3507da73d`, 1839 entities /
+  2803 relations, validate 0 cycles), and rhesadox#3390 retired the arch
+  publish job (package/wiki/KB — compliance gate kept).
