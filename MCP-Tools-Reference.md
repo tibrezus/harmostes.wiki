@@ -217,7 +217,12 @@ OUTSIDE this scope is **parked**, not dropped: `overview` reports
 scope), and `op=unresolved` with a `target` entity lists the parked
 edges touching it (both directions), with the external peer unresolved
 and the local endpoints as `entities`. Parking is promoted into a real
-relation when a later import into the same scope lands the target.
+relation only when a writer lands a second snapshot into the **same** scope
+carrying the target. Current code-graph scopes are immutable per (repo, SHA)
+(`codegraph-<slug>-<sha12>`): a re-import is the same snapshot and cannot
+promote anything, so parked edges stay in `pendingRelationCount` /
+`unresolved` for now. Promotion is the forward seam for a future writer —
+`promoted=0` must not be read as "nothing was promotable".
 
 **Context dossier** (`op=context`, also served by the dedicated
 [`graph_context`](#graph_context) tool): the subject entity plus its

@@ -345,7 +345,11 @@ Knowledge Scope `codegraph-<repo-slug>-<sha12>`.
 the wire), `outOfSnapshot` (edges this snapshot parked because their
 target is outside it — kept in `pending_relations`, not dropped),
 `pending` (parked edges the scope holds after this import), `promoted`
-(parked edges that became real relations this import), `parseErrors`.
+(parked edges that became real relations this import — **0 in current
+per-SHA scopes**: a re-import is the same snapshot and can never promote a
+parked edge; the output is the forward seam for a writer landing a second
+snapshot into one scope — do not read `0` as "nothing was promotable"),
+`parseErrors`.
 
 **Refusals (all loud):** binary absent (non-worker image), source dir
 missing, unresolvable config, callerless attempt (`HARMOSTES_ATTEMPT`
@@ -357,8 +361,12 @@ Deterministic: same tree, same graph, same scope — re-import is upsert.
 Cluster mode rides free: enola auto-detects a folder of ≥2 repos and
 links them; the `matched-route` relations land like any other edge.
 
-Scopes are immutable per revision and re-importable from a push; the
-retention pass (`harmostes graph gc`, #1137) keeps the newest N per repo
+The scope is per (repo, SHA) (`codegraph-<slug>-<sha12>`) and immutable per
+revision: a push re-imports the SAME snapshot when the SHA is unchanged, and
+a new SHA is a new scope — no current writer lands a second snapshot into one
+scope, so parked edges remain parked (`pending` / `unresolved`) and
+`promoted` stays 0. Promotion is the forward seam for a writer that does.
+The retention pass (`harmostes graph gc`, #1137) keeps the newest N per repo
 (keep from k8s-config; wiki scopes are never GC'd).
 
 Every imported entity carries the deterministic `generated` attribute —
