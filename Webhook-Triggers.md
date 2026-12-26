@@ -36,6 +36,15 @@ One webhook per watched repo per workflow instance — the URL *is* the
 routing; the instance's `spec.config.repos` is the scope allowlist (a signed
 hook from an undeclared repo stands down).
 
+Push events are scoped to the watched **branch** as well: the handler checks
+`spec.source.branch` when set, and otherwise falls back to
+`spec.config.branch` (thin UI-created graph instances such as `code-graph`
+leave `source.branch` empty and carry the watched branch in `config`). Pushes
+to other branches are acknowledged (`202`) but never armed — without the
+config fallback a feature-branch push re-armed an import of the base branch's
+tip (#1129). The watched repo uses the same seam (`spec.source.repo` /
+`spec.config.repos`, or `spec.config.repo` for graph instances).
+
 ## Configuration
 
 ```yaml
